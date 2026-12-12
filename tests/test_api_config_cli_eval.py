@@ -342,7 +342,7 @@ def test_packaging_contract():
                       if key != "authors"} for section in parser.sections()}
     project = data["project"]
     assert project["name"] == "hallucination-cure" and project["version"] == "0.2.0"
-    assert project["dependencies"] == [] and project["requires-python"] == ">=3.9"
+    assert project["dependencies"] == [] and project["requires-python"] == ">=3.10"
     assert data["project.scripts"]["hallucination-cure"] == "hallucination_cure.cli:main"
     assert "data/lang/*.json" in data["tool.setuptools.package-data"]["hallucination_cure"]
 

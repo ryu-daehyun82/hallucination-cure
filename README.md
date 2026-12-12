@@ -8,7 +8,7 @@ LLM 응답의 주장을 등록된 근거에 비춰 **TRUE / FALSE / UNKNOWN**으
 
 ## 설치
 
-Python 3.9 이상, 핵심 실행 의존성은 표준 라이브러리뿐입니다.
+Python 3.10 이상, 핵심 실행 의존성은 표준 라이브러리뿐입니다.
 
 ```sh
 python -m pip install .
@@ -110,7 +110,7 @@ assert report.claims[0].is_true()
 my_plugin = "my_package:register"
 ```
 
-`my_package.register()`는 인수 없이 네 등록 함수 중 필요한 것을 호출합니다. 앱에서 `from hallucination_cure import load_plugins; load_plugins()`를 명시적으로 실행하세요. 외부 코드는 import 시 자동으로 실행하지 않습니다. entry point 조회는 Python 3.9와 이후 API를 지원합니다.
+`my_package.register()`는 인수 없이 네 등록 함수 중 필요한 것을 호출합니다. 앱에서 `from hallucination_cure import load_plugins; load_plugins()`를 명시적으로 실행하세요. 외부 코드는 import 시 자동으로 실행하지 않습니다. entry point 조회는 Python 3.10 이상의 API를 지원합니다.
 
 `language/kiwi.py`의 `KiwiAnalyzer`는 선택형 형태소 분석 지점입니다. `kiwipiepy`가 설치되면 토큰 분석을 사용하며 미설치면 데이터 기반 분석으로 동작합니다. `pack.analyzer = KiwiAnalyzer(pack)`으로 연결한 뒤 그 팩을 `LanguageManager(packs=[pack])`에 전달하세요. 모델 없는 기본 경로에서는 추가 패키지를 불러오지 않습니다.
 
@@ -252,6 +252,6 @@ Ollama의 OpenAI 호환 주소로 로컬 모델 두 개를 붙여 잰 결과입�
 - 출처에 없는 것은 판정할 수 없습니다. 등록 근거의 오류·상충과 언어 팩의 과도한 정규화는 결과에 영향을 줍니다. 새 규칙을 넣을 때 실제 사용 문항으로 검증해야 합니다.
 - LLM 판정기는 같은 내용어로 된 문장의 어순·역할·활용 차이만 풉니다. 동의어·반의어 추론(`larger↔smaller`)은 하지 않고 UNKNOWN으로 둡니다. 예를 들어 “Whole is larger than part”는 근거 “Part is smaller than whole”과 내용어가 달라 `term_mismatch`입니다. 가드를 통과해도 모델의 의미 이해 정확도가 보장되지는 않습니다.
 - annotate는 원문을 그대로 보존하므로 원문의 UNKNOWN 단정도 남습니다. 사용자에게 안전하게 노출하려면 판정 목록을 함께 보여주거나 strict 렌더링을 사용하세요. 원문 자체를 수정하지 않습니다.
-- 임베딩 재정렬은 실제 서버로 검증하지 않았습니다. 선택형 Kiwi는 미설치로 실행 검증하지 못했습니다. Python 3.9 문법과 metadata API 분기는 시험했으나 실제 실행 환경은 3.11입니다.
+- 임베딩 재정렬은 실제 서버로 검증하지 않았습니다. 선택형 Kiwi는 미설치로 실행 검증하지 못했습니다.
 
 MIT License. Copyright (c) 2025 dany.

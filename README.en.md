@@ -8,7 +8,7 @@ A pluggable **TRUE / FALSE / UNKNOWN** gate for claims in LLM responses. Verdict
 
 ## Installation and quick start
 
-Python 3.9 or later. The runtime uses only the standard library.
+Python 3.10 or later. The runtime uses only the standard library.
 
 ```sh
 python -m pip install .
@@ -102,7 +102,7 @@ An external package can declare:
 my_plugin = "my_package:register"
 ```
 
-Its zero-argument `register()` calls the registration functions. Call `load_plugins()` explicitly in the application before using those factories. Importing this package does not automatically execute external entry points. Both Python 3.9 and modern metadata interfaces are supported.
+Its zero-argument `register()` calls the registration functions. Call `load_plugins()` explicitly in the application before using those factories. Importing this package does not automatically execute external entry points. Metadata interfaces for Python 3.10 and later are supported.
 
 `language/kiwi.py` supplies the optional `KiwiAnalyzer`. With `kiwipiepy` installed it consults morphological tokens while preserving configured equivalences; otherwise it falls back to data analysis. Attach it using `pack.analyzer = KiwiAnalyzer(pack)`, then pass the pack to `LanguageManager(packs=[pack])`. The default path requires no extra dependency.
 
@@ -242,6 +242,6 @@ Warm in-memory structural throughput, median of three 20,000-query rounds: **187
 - Claims absent from the connected evidence cannot be verified. Incorrect evidence or overly broad language rules can cause errors. Test custom packs against representative cases.
 - The LLM judge only resolves order, role and inflection differences between sentences with the same content lemmas. It does not infer synonyms or antonyms (`larger↔smaller`); those cases remain UNKNOWN. For example, “Whole is larger than part” versus “Part is smaller than whole” yields `term_mismatch`. Passing guards does not guarantee model comprehension.
 - Annotate preserves the original verbatim, including any unverified assertions. Present the verdict list with it, or expose strict rendering when uncertain assertions must be qualified.
-- Embedding reranking was not verified against a real server. Kiwi was unavailable. Python 3.9 syntax and metadata compatibility branches were checked; execution used Python 3.11.
+- Embedding reranking was not verified against a real server. Kiwi was unavailable.
 
 MIT License. Copyright (c) 2025 dany.
