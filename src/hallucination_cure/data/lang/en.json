@@ -1,0 +1,75 @@
+{
+  "sentence_pattern": "[^\\n.!?。！？]+(?:[.!?。！？]+[\"”’\\x27]*|$)",
+  "terminal_pattern": "[.!?。！？]+[\"”’\\x27]*$",
+  "default_terminal": ".",
+  "symbols": {
+    "TRUE": "✓",
+    "FALSE": "✗",
+    "UNKNOWN": "?"
+  },
+  "ignore_case": true,
+  "token_pattern": "[\\w]+(?:['’][\\w]+)?",
+  "modality": {
+    "question": [
+      "[?？]"
+    ],
+    "conditional": [
+      "\\bif\\b",
+      "\\bunless\\b"
+    ],
+    "reported": [
+      "[\"“”]",
+      "\\b(?:said|says|say|told|reported|reports)\\b"
+    ]
+  },
+  "code": "en",
+  "detection_pattern": "[A-Za-z]",
+  "analysis": "ordered",
+  "compound_markers": [
+    "\\b(?:and|but|or|nor|yet)\\b"
+  ],
+  "scope_markers": {
+    "only": "\\bonly\\b",
+    "even": "\\beven\\b",
+    "also": "\\balso\\b",
+    "all": "^\\s*all\\b(?=\\s+\\w)",
+    "every": "^\\s*every\\b(?=\\s+\\w)",
+    "some": "^\\s*some\\b(?=\\s+\\w)",
+    "no": "^\\s*no\\b(?=\\s+\\w)"
+  },
+  "function_words": [],
+  "particles": {},
+  "endings": [],
+  "stems": {},
+  "negation_patterns": [
+    "n['’]t\\b",
+    "\\b(?:not|never|no)\\b"
+  ],
+  "ignored_words": [
+    "very",
+    "really",
+    "quite",
+    "extremely"
+  ],
+  "stopwords": [
+    "a",
+    "an",
+    "the",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "been",
+    "being"
+  ],
+  "replacements": [],
+  "templates": {
+    "terminated": "{text}{ending}",
+    "uncertain": "Unverified claim: {text}",
+    "correction": "That is not true. {correct}",
+    "false": "That is not true: {text}",
+    "annotated": "{symbol} {text}"
+  },
+  "detection_priority": 0
+}

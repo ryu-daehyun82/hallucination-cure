@@ -1,0 +1,45 @@
+{
+  "default_language": "ko",
+  "output_mode": "annotate",
+  "output_modes": [
+    "annotate",
+    "strict"
+  ],
+  "style_enabled": false,
+  "judge_confirm": true,
+  "judge_guard": "strict",
+  "llm": {
+    "timeout": 30
+  },
+  "thresholds": {
+    "matched_confidence": 1.0,
+    "judge_confidence": 1.0
+  },
+  "retrieval": {
+    "k": 5,
+    "token_weight": 1.0,
+    "bigram_weight": 0.25
+  },
+  "judge": {
+    "prompt": "judge.txt",
+    "confirm_prompt": "confirm.txt",
+    "completion_options": {
+      "temperature": 0
+    },
+    "verdicts": {
+      "SUPPORTED": true,
+      "REFUTED": false,
+      "NOT_ENOUGH_INFO": null
+    }
+  },
+  "language_files": [
+    "ko.json",
+    "en.json"
+  ],
+  "style_files": [
+    "ko.json",
+    "en.json"
+  ],
+  "text_glob": "**/*.md|**/*.txt",
+  "fallback_template_language": "en"
+}

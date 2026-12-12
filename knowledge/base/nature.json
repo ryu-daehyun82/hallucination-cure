@@ -1,0 +1,88 @@
+{
+  "category": "nature",
+  "description": "자연 현상의 기본 사실",
+  "data": [
+    {
+      "id": "nature_001",
+      "statement": {"ko": "물은 젖는다", "en": "Water is wet"},
+      "truth": 1.0
+    },
+    {
+      "id": "nature_002",
+      "statement": {"ko": "불은 뜨겁다", "en": "Fire is hot"},
+      "truth": 1.0
+    },
+    {
+      "id": "nature_003",
+      "statement": {"ko": "얼음은 차갑다", "en": "Ice is cold"},
+      "truth": 1.0
+    },
+    {
+      "id": "nature_004",
+      "statement": {"ko": "해는 밝다", "en": "Sun is bright"},
+      "truth": 1.0
+    },
+    {
+      "id": "nature_005",
+      "statement": {"ko": "밤은 어둡다", "en": "Night is dark"},
+      "truth": 1.0
+    },
+    {
+      "id": "nature_006",
+      "statement": {"ko": "돌은 단단하다", "en": "Stone is hard"},
+      "truth": 1.0
+    },
+    {
+      "id": "nature_007",
+      "statement": {"ko": "시간은 흐른다", "en": "Time flows"},
+      "truth": 1.0
+    },
+    {
+      "id": "nature_008",
+      "statement": {"ko": "하늘은 위에 있다", "en": "Sky is above"},
+      "truth": 1.0
+    },
+    {
+      "id": "nature_009",
+      "statement": {"ko": "땅은 아래에 있다", "en": "Ground is below"},
+      "truth": 1.0
+    },
+    {
+      "id": "nature_010",
+      "statement": {"ko": "바람은 분다", "en": "Wind blows"},
+      "truth": 1.0
+    }
+  ],
+  "negatives": [
+    {
+      "id": "nature_neg_001",
+      "statement": {"ko": "물은 마르다", "en": "Water is dry"},
+      "truth": 0.0,
+      "contradicts": "nature_001"
+    },
+    {
+      "id": "nature_neg_002",
+      "statement": {"ko": "불은 차갑다", "en": "Fire is cold"},
+      "truth": 0.0,
+      "contradicts": "nature_002"
+    },
+    {
+      "id": "nature_neg_003",
+      "statement": {"ko": "얼음은 뜨겁다", "en": "Ice is hot"},
+      "truth": 0.0,
+      "contradicts": "nature_003"
+    },
+    {
+      "id": "nature_neg_004",
+      "statement": {"ko": "해는 어둡다", "en": "Sun is dark"},
+      "truth": 0.0,
+      "contradicts": "nature_004"
+    },
+    {
+      "id": "nature_neg_005",
+      "statement": {"ko": "밤은 밝다", "en": "Night is bright"},
+      "truth": 0.0,
+      "contradicts": "nature_005"
+    }
+  ]
+}

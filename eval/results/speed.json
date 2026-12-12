@@ -1,0 +1,35 @@
+{
+  "measured_at": "2026-12-12T08:53:45.876305+00:00",
+  "python": "3.11.17",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "policy": "in-memory warm structural index; no model, network or result cache; source load excluded",
+  "base": {
+    "entries": 54,
+    "queries_per_round": 20000,
+    "rounds": 3,
+    "structural_index_seconds": 0.00045791605953127146,
+    "structural_rates": [
+      186915.7429225028,
+      196276.71303990667,
+      187906.64245227963
+    ],
+    "structural_median_per_second": 187906.64245227963,
+    "pipeline_per_second": 115828.43859952103,
+    "source_load_seconds": 0.0024837919045239687
+  },
+  "synthetic": {
+    "entries": 20000,
+    "queries_per_round": 20000,
+    "rounds": 3,
+    "structural_index_seconds": 0.09392708400264382,
+    "structural_rates": [
+      231272.91550569102,
+      231845.08130814933,
+      243706.4100654487
+    ],
+    "structural_median_per_second": 231845.08130814933,
+    "pipeline_per_second": 118707.45365327223,
+    "source_load_seconds": 0.1115064169280231
+  }
+}

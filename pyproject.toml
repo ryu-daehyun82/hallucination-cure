@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hallucination-cure"
+version = "0.2.0"
+description = "Evidence-bound three-valued claim verification"
+requires-python = ">=3.9"
+authors = [{name = "dany"}]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+hallucination-cure = "hallucination_cure.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hallucination_cure = ["data/*.json", "data/lang/*.json", "data/style/*.json", "data/prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=.pytest_tmp"

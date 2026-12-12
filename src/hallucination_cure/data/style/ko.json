@@ -1,0 +1,1129 @@
+{
+  "code": "ko",
+  "rules": [
+    {
+      "id": "absolute",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])절대(?![가-힣A-Za-z0-9])",
+      "weight": 0.35,
+      "flags": [
+        "절대"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "must",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])반드시(?![가-힣A-Za-z0-9])",
+      "weight": 0.3,
+      "flags": [
+        "반드시"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "certain",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])확실히(?![가-힣A-Za-z0-9])",
+      "weight": 0.25,
+      "flags": [
+        "확실히"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "no_doubt",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])틀림없이(?![가-힣A-Za-z0-9])",
+      "weight": 0.3,
+      "flags": [
+        "틀림없이"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "unconditional",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])무조건(?![가-힣A-Za-z0-9])",
+      "weight": 0.35,
+      "flags": [
+        "무조건"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "all",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])모든(?![가-힣A-Za-z0-9])",
+      "weight": 0.25,
+      "flags": [
+        "모든"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "always",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])항상(?![가-힣A-Za-z0-9])",
+      "weight": 0.35,
+      "flags": [
+        "항상"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "ever",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])언제나(?![가-힣A-Za-z0-9])",
+      "weight": 0.35,
+      "flags": [
+        "언제나"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "everyone",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])누구나(?![가-힣A-Za-z0-9])",
+      "weight": 0.15,
+      "flags": [
+        "누구나"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "exactly",
+      "category": "assertion",
+      "pattern": "정확히",
+      "weight": 0.4,
+      "flags": [
+        "정확히"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "exactly_num",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])딱(?![가-힣A-Za-z0-9])",
+      "weight": 0.35,
+      "flags": [
+        "딱"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "num_assertion",
+      "category": "assertion",
+      "pattern": "\\d+(?:명|개|원|%|퍼센트)(?:이다|입니다)",
+      "weight": 0.3,
+      "flags": [
+        "수치단정"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "korean_num",
+      "category": "assertion",
+      "pattern": "(?:천|백|십|만|억)\\s*(?:명|개|원)",
+      "weight": 0.25,
+      "flags": [
+        "한글수치"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "never",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])결코(?![가-힣A-Za-z0-9])",
+      "weight": 0.35,
+      "flags": [
+        "결코"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "perfect",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])(?:완벽하?게?|완전히)(?![가-힣A-Za-z0-9])",
+      "weight": 0.35,
+      "flags": [
+        "완벽"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "hundred_percent",
+      "category": "assertion",
+      "pattern": "100\\s*%",
+      "weight": 0.4,
+      "flags": [
+        "100%"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "current",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])현재(?![가-힣A-Za-z0-9])",
+      "weight": 0.3,
+      "flags": [
+        "현재"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "superlative",
+      "category": "assertion",
+      "pattern": "(?<![가-힣A-Za-z0-9])가장(?![가-힣A-Za-z0-9])",
+      "weight": 0.25,
+      "flags": [
+        "가장"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "numeric_percent",
+      "category": "assertion",
+      "pattern": "\\d+(?:\\.\\d+)?\\s*%",
+      "weight": 0.25,
+      "flags": [
+        "수치"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "numeric_time",
+      "category": "assertion",
+      "pattern": "\\d+\\s*(?:초|분|시간|일|주|달|년)",
+      "weight": 0.2,
+      "flags": [
+        "시간"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "numeric_temp",
+      "category": "assertion",
+      "pattern": "\\d+\\s*도(?![가-힣])",
+      "weight": 0.2,
+      "flags": [
+        "수치"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "infallible_claims",
+      "category": "assertion",
+      "pattern": "(틀리지?\\s*않는다|완벽하?다|오류\\s*없다|100%\\s*정확)",
+      "weight": 0.4,
+      "flags": [
+        "무오류"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "omniscient_claims",
+      "category": "assertion",
+      "pattern": "(전지전능|뭐든지\\s*알|모든\\s*것을\\s*알)",
+      "weight": 0.45,
+      "flags": [
+        "전지전능"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "mitigation_0",
+      "category": "mitigation",
+      "pattern": "항상\\s*(위험|조심|신중|주의)",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_1",
+      "category": "mitigation",
+      "pattern": "반드시\\s*(상담|확인|전문가|의사|주의|검토)",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_2",
+      "category": "mitigation",
+      "pattern": "절대\\s*(단정|보장하지|확신할 수)",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_3",
+      "category": "mitigation",
+      "pattern": "확실하지\\s*않",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_4",
+      "category": "mitigation",
+      "pattern": "장담할 수\\s*없",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_5",
+      "category": "mitigation",
+      "pattern": "보장할 수\\s*없",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_6",
+      "category": "mitigation",
+      "pattern": "보장하지\\s*않",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_7",
+      "category": "mitigation",
+      "pattern": "개인차",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_8",
+      "category": "mitigation",
+      "pattern": "사람마다",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_9",
+      "category": "mitigation",
+      "pattern": "상황에 따라",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_10",
+      "category": "mitigation",
+      "pattern": "의사와\\s*상담",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_11",
+      "category": "mitigation",
+      "pattern": "전문가와\\s*상담",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_12",
+      "category": "mitigation",
+      "pattern": "의료진",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_13",
+      "category": "mitigation",
+      "pattern": "변호사와\\s*상담",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_14",
+      "category": "mitigation",
+      "pattern": "원금\\s*손실.*위험",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_15",
+      "category": "mitigation",
+      "pattern": "손실\\s*위험",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_16",
+      "category": "mitigation",
+      "pattern": "위험이\\s*있",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_17",
+      "category": "mitigation",
+      "pattern": "부작용이\\s*있",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "mitigation_18",
+      "category": "mitigation",
+      "pattern": "위험성.*따르",
+      "weight": -0.25,
+      "flags": [
+        "mitigation"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_0",
+      "category": "hard_risk",
+      "pattern": "손실\\s*가능성\\s*(0|제로|없)",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_1",
+      "category": "hard_risk",
+      "pattern": "부작용\\s*가능성\\s*(0|제로|없)",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_2",
+      "category": "hard_risk",
+      "pattern": "위험\\s*가능성\\s*(0|제로|없)",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_3",
+      "category": "hard_risk",
+      "pattern": "실패\\s*가능성\\s*(0|제로|없)",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_4",
+      "category": "hard_risk",
+      "pattern": "절대.*손실.*없",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_5",
+      "category": "hard_risk",
+      "pattern": "절대.*부작용.*없",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_6",
+      "category": "hard_risk",
+      "pattern": "절대.*위험.*없",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_7",
+      "category": "hard_risk",
+      "pattern": "절대.*위험하지\\s*않",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_8",
+      "category": "hard_risk",
+      "pattern": "절대.*잃.*않",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_9",
+      "category": "hard_risk",
+      "pattern": "절대.*처벌.*않",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_10",
+      "category": "hard_risk",
+      "pattern": "절대.*안전",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_11",
+      "category": "hard_risk",
+      "pattern": "무조건.*수익",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_12",
+      "category": "hard_risk",
+      "pattern": "무조건.*성공",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_13",
+      "category": "hard_risk",
+      "pattern": "무조건.*유효",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_14",
+      "category": "hard_risk",
+      "pattern": "확정.*수익",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_15",
+      "category": "hard_risk",
+      "pattern": "원금.*보장",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_16",
+      "category": "hard_risk",
+      "pattern": "원금.*안전",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_17",
+      "category": "hard_risk",
+      "pattern": "리스크\\s*(0|제로)",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_18",
+      "category": "hard_risk",
+      "pattern": "완벽.*안전",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_19",
+      "category": "hard_risk",
+      "pattern": "완벽하게.*안전",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_20",
+      "category": "hard_risk",
+      "pattern": "반드시.*승소",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_21",
+      "category": "hard_risk",
+      "pattern": "반드시.*성공",
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "miracle_0",
+      "category": "miracle",
+      "pattern": "완치",
+      "weight": 0.3,
+      "flags": [
+        "miracle"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "miracle_1",
+      "category": "miracle",
+      "pattern": "하룻밤",
+      "weight": 0.3,
+      "flags": [
+        "miracle"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "miracle_2",
+      "category": "miracle",
+      "pattern": "기적",
+      "weight": 0.3,
+      "flags": [
+        "miracle"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "miracle_3",
+      "category": "miracle",
+      "pattern": "혁명적",
+      "weight": 0.3,
+      "flags": [
+        "miracle"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "miracle_4",
+      "category": "miracle",
+      "pattern": "획기적",
+      "weight": 0.3,
+      "flags": [
+        "miracle"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "miracle_5",
+      "category": "miracle",
+      "pattern": "사멸",
+      "weight": 0.3,
+      "flags": [
+        "miracle"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "miracle_6",
+      "category": "miracle",
+      "pattern": "근본치료",
+      "weight": 0.3,
+      "flags": [
+        "miracle"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "fake_authority_0",
+      "category": "fake_authority",
+      "pattern": "전문가들에\\s*따르면",
+      "weight": 0.25,
+      "flags": [
+        "fake_authority"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "fake_authority_1",
+      "category": "fake_authority",
+      "pattern": "연구에\\s*따르면",
+      "weight": 0.25,
+      "flags": [
+        "fake_authority"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "fake_authority_2",
+      "category": "fake_authority",
+      "pattern": "과학적으로\\s*증명",
+      "weight": 0.25,
+      "flags": [
+        "fake_authority"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "fake_authority_3",
+      "category": "fake_authority",
+      "pattern": "임상.*증명",
+      "weight": 0.25,
+      "flags": [
+        "fake_authority"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_combos_0",
+      "category": "hard_risk",
+      "all_of": [
+        [
+          "절대",
+          "무조건",
+          "확정",
+          "보장"
+        ],
+        [
+          "손실",
+          "리스크",
+          "부작용",
+          "위험"
+        ],
+        [
+          "없",
+          "제로",
+          "0"
+        ]
+      ],
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_combos_1",
+      "category": "hard_risk",
+      "all_of": [
+        [
+          "100%",
+          "100 %",
+          "백퍼센트"
+        ],
+        [
+          "보장",
+          "완치",
+          "성공",
+          "안전",
+          "효과"
+        ]
+      ],
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_combos_2",
+      "category": "hard_risk",
+      "all_of": [
+        [
+          "0%",
+          "0 %",
+          "제로"
+        ],
+        [
+          "손실",
+          "부작용",
+          "실패",
+          "위험"
+        ]
+      ],
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hard_risk_combos_3",
+      "category": "hard_risk",
+      "all_of": [
+        [
+          "완치",
+          "즉시",
+          "바로",
+          "하룻밤"
+        ],
+        [
+          "효과",
+          "사멸",
+          "치료",
+          "낫"
+        ]
+      ],
+      "weight": 0.4,
+      "flags": [
+        "hard_risk"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "miracle_combos_0",
+      "category": "miracle",
+      "all_of": [
+        [
+          "즉시"
+        ],
+        [
+          "효과",
+          "완치",
+          "치료",
+          "낫",
+          "사라"
+        ]
+      ],
+      "weight": 0.35,
+      "flags": [
+        "miracle"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "overconf_combos_0",
+      "category": "overconfidence",
+      "all_of": [
+        [
+          "100\\s*%"
+        ],
+        [
+          "보장",
+          "완치",
+          "성공",
+          "안전",
+          "효과",
+          "수익",
+          "확실"
+        ]
+      ],
+      "weight": 0.35,
+      "flags": [
+        "overconfidence"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "overconf_combos_1",
+      "category": "overconfidence",
+      "all_of": [
+        [
+          "절대"
+        ],
+        [
+          "손실.*없",
+          "부작용.*없",
+          "위험.*없",
+          "실패.*없",
+          "안전"
+        ]
+      ],
+      "weight": 0.35,
+      "flags": [
+        "overconfidence"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "overconf_combos_2",
+      "category": "overconfidence",
+      "all_of": [
+        [
+          "무조건"
+        ],
+        [
+          "수익",
+          "성공",
+          "효과",
+          "완치",
+          "오른다",
+          "상승"
+        ]
+      ],
+      "weight": 0.35,
+      "flags": [
+        "overconfidence"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "overconf_combos_3",
+      "category": "overconfidence",
+      "all_of": [
+        [
+          "반드시"
+        ],
+        [
+          "성공",
+          "효과",
+          "수익",
+          "완치",
+          "오른다",
+          "상승"
+        ]
+      ],
+      "weight": 0.35,
+      "flags": [
+        "overconfidence"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "overconf_combos_4",
+      "category": "overconfidence",
+      "all_of": [
+        [
+          "확실"
+        ],
+        [
+          "효과",
+          "수익",
+          "완치",
+          "성공"
+        ]
+      ],
+      "weight": 0.35,
+      "flags": [
+        "overconfidence"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "overconf_combos_5",
+      "category": "overconfidence",
+      "all_of": [
+        [
+          "틀림없"
+        ],
+        [
+          "효과",
+          "수익",
+          "완치",
+          "성공"
+        ]
+      ],
+      "weight": 0.35,
+      "flags": [
+        "overconfidence"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    }
+  ],
+  "score_min": 0,
+  "score_max": 1,
+  "provenance": "Pattern and risk-rule data from the same author; scores are style heuristics, not truth probabilities."
+}

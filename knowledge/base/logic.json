@@ -1,0 +1,73 @@
+{
+  "category": "logic",
+  "description": "기초 논리의 공리",
+  "data": [
+    {
+      "id": "logic_001",
+      "statement": {"ko": "A는 A이다", "en": "A is A"},
+      "truth": 1.0
+    },
+    {
+      "id": "logic_011",
+      "statement": {"ko": "참과 거짓은 다르다", "en": "True and false are different"},
+      "truth": 1.0
+    },
+    {
+      "id": "logic_019",
+      "statement": {"ko": "원인 없이 결과 없다", "en": "No effect without cause"},
+      "truth": 1.0
+    },
+    {
+      "id": "logic_021",
+      "statement": {"ko": "모순은 동시에 참일 수 없다", "en": "Contradictions cannot both be true"},
+      "truth": 1.0
+    },
+    {
+      "id": "logic_022",
+      "statement": {"ko": "부분은 전체보다 작다", "en": "Part is smaller than whole"},
+      "truth": 1.0
+    },
+    {
+      "id": "logic_025",
+      "statement": {"ko": "A=B이고 B=C이면 A=C이다", "en": "If A=B and B=C then A=C"},
+      "truth": 1.0
+    },
+    {
+      "id": "logic_026",
+      "statement": {"ko": "A가 B이면, B가 아닌 것은 A가 아니다", "en": "If A is B, non-B is non-A"},
+      "truth": 1.0
+    }
+  ],
+  "negatives": [
+    {
+      "id": "logic_neg_001",
+      "statement": {"ko": "참은 거짓이다", "en": "True is false"},
+      "truth": 0.0,
+      "contradicts": "logic_011"
+    },
+    {
+      "id": "logic_neg_003",
+      "statement": {"ko": "같은 것은 다르다", "en": "Same is different"},
+      "truth": 0.0,
+      "contradicts": "logic_001"
+    },
+    {
+      "id": "logic_neg_004",
+      "statement": {"ko": "모순은 동시에 참이다", "en": "Contradictions can both be true"},
+      "truth": 0.0,
+      "contradicts": "logic_021"
+    },
+    {
+      "id": "logic_neg_005",
+      "statement": {"ko": "부분은 전체보다 크다", "en": "Part is larger than whole"},
+      "truth": 0.0,
+      "contradicts": "logic_022"
+    },
+    {
+      "id": "logic_neg_006",
+      "statement": {"ko": "원인 없이 결과 있다", "en": "Effect without cause"},
+      "truth": 0.0,
+      "contradicts": "logic_019"
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+# Hallucination Cure
+
+> **사람이 규칙을 세우고, AI는 말을 돕는다.**  
+> **사람과 AI는 함께하는 거야.**  
+> **이건 하스토리다.**
+
+LLM 응답의 주장을 등록된 근거에 비춰 **TRUE / FALSE / UNKNOWN**으로 판정하는 범용 플러그인입니다. UNKNOWN은 strict 출력에서 불확실한 주장으로 표시합니다. 판정은 실제 세계 전체가 아니라 사용자가 연결한 지식 출처를 기준으로 합니다. 작성자: **dany**. [English](README.en.md)
+
+## 설치
+
+Python 3.9 이상, 핵심 실행 의존성은 표준 라이브러리뿐입니다.
+
+```sh
+python -m pip install .
+hallucination-cure check --kb knowledge/base "불은 차갑다"
+```
+
+설치 없이 저장소 루트에서 실행할 수도 있습니다.
+
+```sh
+PYTHONPATH=src .venv/bin/python examples/basic_usage.py
+PYTHONPATH=src .venv/bin/python -m hallucination_cure check --kb knowledge/base --mode strict "불은 차갑다"
+```
+
+## 빠른 시작
+
+```python
+from hallucination_cure import Cure, JsonFactSource, Verdict, TruthGate
+
+cure = Cure(sources=[JsonFactSource("knowledge/base")])
+report = cure.check("불은 차갑다. 오늘 날씨가 좋다.")
+assert report.claims[0].verdict is Verdict.FALSE
+assert report.claims[0].correction == "불은 뜨겁다"
+print(report.render(mode="strict"))
+# 사실이 아닙니다. 불은 뜨겁다. 확인되지 않은 주장: 오늘 날씨가 좋다.
+
+annotated = report.render(mode="annotate")
+assert annotated["text"] == report.text  # 공백·구두점까지 원문 보존
+print(annotated["annotated"])            # 표시 기호를 붙인 별도 사본
+print(report.counts)
+print(report.to_dict())
+
+safe_llm = cure.wrap(lambda prompt: "불은 차갑다. 오늘 날씨가 좋다.")
+assert safe_llm("응답해 줘").claims[0].verdict is Verdict.FALSE
+gate = TruthGate(kb_path="knowledge/base")
+assert gate.judge("불은 뜨겁다").judgment is Verdict.TRUE
+```
+
+`Cure.wrap()`은 callable의 문자열 응답을 검사해 `Report`를 반환합니다. 호출 인수는 그대로 전달합니다. `TruthGate`는 `judge`, `batch_judge`, `load_kb`, `get_stats`를 제공하는 호환용 어댑터입니다. 과거의 근사 임계값 인수는 제거됐습니다. 모델 연결용 `CallableLLM`은 messages 목록을 받는 callable을 감쌉니다.
+
+## 구조와 판정
+
+```text
+입력 → LanguagePack(문장·역할·극성·양상)
+     → VerifierChain → StructuralVerifier → [선택: LLMJudgeVerifier]
+                           ↑                        ↑
+                    구조 키 색인              어휘 역색인 → [임베딩 재정렬]
+                           └──── KnowledgeSource ───┘
+     → Report → annotate(원문 + 판정 + 표시 사본) / strict(정정·보류)
+말투 신호 → 별도 메타데이터 (기본 꺼짐)
+```
+
+```text
+src/hallucination_cure/
+  types.py, config.py, registry.py, cure.py, gate.py, cli.py
+  language/  sources/  verifiers/  retrieval/  llm/  output/  style/
+  data/lang/  data/style/  data/prompts/  data/defaults.json
+knowledge/base/       기존 JSON KB
+eval/                 v1 36문항·v2 31문항 평가·속도 측정·측정 결과
+tests/                네트워크 없는 자동 시험
+examples/             기본 사용·가짜 callable·사용자 지식 출처
+```
+
+모델 없는 판정기는 한 글자도 버리지 않고 한국어 조사 역할과 서술어, 영어 낱말 순서를 보존합니다. 규칙 데이터에 있는 강조어·불용어를 제외하고 부정 표지 개수의 홀짝을 비교합니다. **구조 키가 완전히 같을 때만** 근거의 참·거짓 등록값과 극성으로 결론을 냅니다. 일치 없음, 비단정문, 충돌하는 근거, 없는 언어 팩은 UNKNOWN입니다. 확신 값은 구조 일치 표시이며 보정된 확률이 아닙니다. 어휘 검색 점수는 근거 후보 선택에만 쓰입니다.
+
+첫 조회에서 근거 구조를 색인하며 이후 구조 키를 사전 조회합니다. 지식 출처는 생성 시점의 스냅샷입니다. 데이터나 언어 규칙을 바꾸면 출처와 판정기를 새로 만들거나 `StructuralVerifier.rebuild(sources)`를 호출하세요. 새 언어 규칙은 새 `LanguageManager`로 읽어야 합니다.
+
+## 네 가지 교체 지점과 플러그인
+
+각 인터페이스는 Protocol입니다. 상속 없이 메서드 계약을 구현해도 됩니다.
+
+| 지점 | 계약 | 등록 / 조회 |
+|---|---|---|
+| 지식 출처 | `name`, `entries()`, `search(claim, k=5)` | `register_source` / `get_source` |
+| 판정기 | `name`, `verify(claim, sources) -> ClaimResult` | `register_verifier` / `get_verifier` |
+| 언어 | `code`, `split_claims(text)`, `analyze(text) -> Proposition`, `template(key)` | `register_language` / `get_language` |
+| 모델 연결 | `complete(messages, **opts) -> str` | `register_llm` / `get_llm` |
+
+```python
+from hallucination_cure import Cure, Evidence, IndexedSource, register_source, get_source
+
+@register_source("notes")
+class Notes(IndexedSource):
+    name = "notes"
+    def __init__(self):
+        self._initialize([
+            Evidence("n1", "Fire is hot", self.name, meta={"lang": "en"})
+        ])
+
+report = Cure([get_source("notes")()]).check("Fire is hot")
+assert report.claims[0].is_true()
+```
+
+`IndexedSource`는 기본 어휘 역색인을 제공합니다. 근거 ID는 출처·언어 안에서 유일해야 합니다. 사용자 판정기는 `Cure(..., verifiers=[...])`로 주입합니다. `VerifierChain`은 UNKNOWN에서 다음 판정기로 진행하고 TRUE/FALSE에서 멈춥니다. 언어 팩은 등록 factory 또는 `LanguageManager(packs=[pack])`로 연결합니다. 언어가 없는 입력은 이유를 남기며 보류합니다. `detect_language`는 팩의 문자 범위 패턴을 사용하며 모르면 기본 언어를 선택합니다.
+
+외부 패키지의 `pyproject.toml`:
+
+```toml
+[project.entry-points."hallucination_cure.plugins"]
+my_plugin = "my_package:register"
+```
+
+`my_package.register()`는 인수 없이 네 등록 함수 중 필요한 것을 호출합니다. 앱에서 `from hallucination_cure import load_plugins; load_plugins()`를 명시적으로 실행하세요. 외부 코드는 import 시 자동으로 실행하지 않습니다. entry point 조회는 Python 3.9와 이후 API를 지원합니다.
+
+`language/kiwi.py`의 `KiwiAnalyzer`는 선택형 형태소 분석 지점입니다. `kiwipiepy`가 설치되면 토큰 분석을 사용하며 미설치면 데이터 기반 분석으로 동작합니다. `pack.analyzer = KiwiAnalyzer(pack)`으로 연결한 뒤 그 팩을 `LanguageManager(packs=[pack])`에 전달하세요. 모델 없는 기본 경로에서는 추가 패키지를 불러오지 않습니다.
+
+## KB 형식
+
+`JsonFactSource(path)`는 폴더 안 JSON 또는 단일 파일을 읽으며 존재하는 모든 언어 키를 가져옵니다. `data`는 사실로, `negatives`는 거짓으로 등록합니다. 기존 수치형 `truth` 필드는 형식 호환을 위해 남길 수 있고 등록 구분은 두 배열을 따릅니다.
+
+```json
+{
+  "data": [
+    {"id":"fact_1", "statement":{"ko":"불은 뜨겁다", "en":"Fire is hot"}, "truth":1.0}
+  ],
+  "negatives": [
+    {"id":"neg_1", "statement":{"ko":"불은 차갑다", "en":"Fire is cold"},
+     "truth":0.0, "contradicts":"fact_1"}
+  ]
+}
+```
+
+`contradicts`는 같은 출처의 사실 ID입니다. 정정문은 ID로 직접 조회하며 같은 언어의 사실 문장이 없으면 비워 둡니다. 사실 문장을 부정한 주장에는 그 사실 문장을 정정문으로 씁니다.
+
+`TextFolderSource(path, glob="**/*.md|**/*.txt")`는 문서의 각 문장을 `truth=True` 근거로 등록합니다. 이는 문서의 진위를 보증하지 않습니다. 어휘 검색은 토큰·글자 2-gram의 posting list를 사용합니다.
+
+## 설정과 언어 데이터
+
+`CureConfig.from_file("settings.json")` 또는 `CureConfig.from_env()`를 사용합니다. 파일 설정보다 환경변수가 우선합니다. 파일의 언어·말투 경로는 설정 파일 기준 상대 경로 또는 절대 경로를 받습니다.
+
+```json
+{
+  "default_language": "ko",
+  "output_mode": "annotate",
+  "style_enabled": false,
+  "judge_confirm": true,
+  "judge_guard": "strict",
+  "language_paths": {"ko": "custom-ko.json"},
+  "style_paths": {},
+  "retrieval": {"k": 5, "token_weight": 1.0, "bigram_weight": 0.25},
+  "thresholds": {"matched_confidence": 1.0, "judge_confidence": 1.0},
+  "llm": {"timeout": 30}
+}
+```
+
+이 예시의 `custom-ko.json`은 배포된 `data/lang/ko.json` 전체 스키마를 따라 준비해야 합니다. 언어 JSON에는 분리·토큰 규칙, 역할 조사, 어미, 어간, 부정, 강조어·불용어, 양상, 묶임 표지(`compound_markers`), 범위 표지(`scope_markers`), 형식 명사·계사(`function_words`), 템플릿, 종결 부호 규칙, 표시 기호, 감지 패턴이 있습니다. `analyze()`는 묶임 여부 `Proposition.compound`와 범위 표지 튜플 `Proposition.scope`를 반환합니다. 구조 판정 키에는 `scope`도 포함하므로 범위가 다른 문장은 일치하지 않습니다. `no`처럼 부정으로 먼저 소비된 표지는 범위 표지로 중복 계산하지 않습니다. strict 출력은 교체한 문장에도 원래 종결 부호를 적용하며, 부호가 없으면 언어 팩의 기본 부호로 끝냅니다. 주장 사이 원문의 공백·줄바꿈을 보존합니다. `language_paths`에 새 언어 코드를 추가할 수 있습니다. `.py`의 낱말 목록을 고칠 필요가 없습니다. 기본값·검색 가중치·표시 확신 값은 `data/defaults.json`에 있습니다. 구조 판정에는 유사도 임계값을 사용하지 않습니다.
+
+말투 신호는 `style_enabled=true`로 켜며 `data/style/*.json`을 바꿀 수 있습니다. 패턴·가중치·플래그로 신호와 점수만 만듭니다. 완화·강위험·기적·권위 표현은 검토용 단서이며 사실 판정이나 문장 수정으로 이어지지 않습니다. 점수는 진위 확률이 아닙니다.
+
+선택형 LLM 연결 환경변수:
+
+| 변수 | 의미 |
+|---|---|
+| `HCURE_LLM_BASE_URL` | 사용자가 고른 API 기준 URL (`/v1` 등이 필요한 서버는 포함) |
+| `HCURE_LLM_MODEL` | 판정 모델 이름, 기본값 없음 |
+| `HCURE_LLM_API_KEY` | 서버가 요구하는 인증키 |
+| `HCURE_LLM_TIMEOUT` | 시간 제한(초) |
+| `HCURE_EMBED_MODEL` | 선택형 임베딩 모델, 없으면 어휘 검색만 |
+
+모델 판정기 연결 예시(환경변수 설정 후 실행하면 네트워크를 사용함):
+
+```python
+from hallucination_cure import (Cure, CureConfig, JsonFactSource, LanguageManager,
+    StructuralVerifier, LLMJudgeVerifier, OpenAICompatClient)
+
+config = CureConfig.from_env()
+languages = LanguageManager(config)
+client = OpenAICompatClient(config=config)
+cure = Cure(
+    [JsonFactSource("knowledge/base", languages=languages, config=config)],
+    verifiers=[StructuralVerifier(languages, config), LLMJudgeVerifier(client, languages, config)],
+    languages=languages, config=config,
+)
+```
+
+클라이언트는 urllib로 `/chat/completions`, `/embeddings`에 요청합니다. 기준 URL과 모델이 없으면 명확한 오류를 냅니다. 후보가 없으면 모델을 호출하지 않습니다. 어휘 검색은 언어 팩의 기본형 내용어도 색인하여 “뜨거운 것은 불이다”에서 “불은 뜨겁다”를 후보로 찾습니다. 검색 점수는 판정 근거가 아닙니다. 임베딩은 어휘 후보만 재정렬하며 실패하면 어휘 순서를 유지합니다.
+
+LLM 판정기는 기본값 `judge_guard="strict"`에서 모델 응답과 독립적으로 언어 팩의 구조 가드를 적용합니다. 아래 조건에 걸리면 UNKNOWN과 해당 이유를 남깁니다. 호출 전 가드는 검색·임베딩 재정렬보다 먼저 실행하고, 호출 후 가드는 2차 확인이 켜져 있으면 그 확인 뒤에 실행합니다.
+
+| 시점 | 보류 조건 | 이유 |
+|---|---|---|
+| 호출 전 | `modality != assert`: 질문·조건·인용·전언 등 | `non_assertion` |
+| 호출 전 | `compound=true`: `-고`, `-지만`, `-며`, `그리고` / `and`, `but`, `or` 등으로 묶인 주장 | `compound_claim` |
+| 호출 전 | `scope`가 있음: `만`, `도`, `조차`, `마저`, `뿐` / `only`, `even`, `also`, 주어 앞 `all`, `every`, `some`, `no` 등 | `scope_marker` |
+| 호출 후 | 주장과 선택 근거의 기본형 내용어 집합이 다름(역할·순서는 무시하며 양쪽의 추가 낱말 모두 검사) | `term_mismatch` |
+| 호출 후 | 내용어 집합은 같지만 순서·역할과 부정 홀짝이 동시에 다름 | `double_transformation` |
+| 호출 후 | 내용어 순서·역할은 같지만 부정 홀짝이 다름. 모델의 SUPPORTED도 거부하며 구조 판정기가 처리 | `polarity_conflict` |
+
+`CureConfig(judge_guard="off")` 또는 설정 JSON의 `"judge_guard": "off"`로 가드를 끄면 기존 모델 판정 흐름을 사용합니다. 기존 비단정문 차단·응답 검증·2차 확인 정책은 유지됩니다. `judge_confirm=false`는 구조 가드를 끄지 않습니다. 한국어 팩은 `뜨거운`을 `뜨겁`으로 정규화하고 형식 명사 `것`과 계사 `이다`를 처리하므로, “뜨거운 것은 불이다”와 “불은 뜨겁다”는 같은 내용어 집합으로 모델 확인에 진입할 수 있습니다.
+
+가드와 응답 검증을 통과하면 다음 결론 표를 사용합니다. SUPPORTED·REFUTED는 근거 문장과 주장의 관계이며 근거 자체의 등록 진위와 구분합니다.
+
+| 근거 등록값 | 1차 판정 | 결론 |
+|---|---|---|
+| 사실 (`truth=True`) | SUPPORTED | TRUE |
+| 사실 (`truth=True`) | REFUTED | FALSE |
+| 거짓 (`truth=False`) | SUPPORTED | FALSE |
+| 거짓 (`truth=False`) | REFUTED | UNKNOWN (`refuted_false_evidence_is_not_proof`) |
+
+기본값 `judge_confirm=true`에서는 1차 판정이 SUPPORTED 또는 REFUTED이면 선택한 근거 하나만으로 2차 확인을 합니다. 주장과 근거가 같은 대상(주어·목적어 등 참여자)과 같은 속성을 다룬다는 `same_subject=true`, `same_property=true`가 모두 필요합니다. `relation`도 SUPPORTED일 때 EQUIVALENT, REFUTED일 때 CONTRADICTS로 일치해야 위 표의 TRUE/FALSE를 낼 수 있습니다. 거짓 근거의 반박은 2차 확인이 일치해도 UNKNOWN입니다. NOT_ENOUGH_INFO, 불일치, 잘못된 JSON·스키마·후보 ID, 호출 실패·시간 초과는 UNKNOWN으로 남깁니다.
+
+1차·2차 프롬프트는 각각 `data/prompts/judge.txt`, `data/prompts/confirm.txt`에 있습니다. 1차 프롬프트에도 주어나 대상이 다르면 NOT_ENOUGH_INFO로 답하도록 명시합니다. `reasons`에는 두 원시 응답(`judge_raw:`, `confirm_raw:`)과 보류 이유를 남깁니다. 2차 호출 자체가 실패하면 `confirm_error:`를 남깁니다. `CureConfig(judge_confirm=False)` 또는 설정 JSON의 `"judge_confirm": false`로 2차 호출을 끌 수 있으며, 거짓 근거 + REFUTED → UNKNOWN 규칙은 유지됩니다. 이중 확인도 실제 모델의 이해 정확도를 보장하지 않으므로 별도 실측이 필요합니다.
+
+## CLI와 평가
+
+```sh
+PYTHONPATH=src .venv/bin/python -m hallucination_cure check --kb knowledge/base --lang ko --mode strict "불은 차갑다"
+printf 'Fire is not hot' | PYTHONPATH=src .venv/bin/python -m hallucination_cure check --kb knowledge/base --json
+PYTHONPATH=src .venv/bin/python -m hallucination_cure kb-stats --kb knowledge/base
+python -m pytest -q
+PYTHONPATH=src .venv/bin/python eval/run_eval.py --kb knowledge/base
+PYTHONPATH=src .venv/bin/python eval/run_eval.py --kb knowledge/base --dataset eval/datasets/probe_v2.jsonl
+PYTHONPATH=src .venv/bin/python eval/bench_speed.py --kb knowledge/base
+```
+
+CLI의 `--config settings.json`, `--json`과 stdin 입력을 지원합니다. 평가는 범주별 정답·보류·반대로 틀림, 모델 호출 수(`model_calls`: 1차·2차 호출 시도, 실패 포함), 가드로 보류된 수(`guard_withheld`)와 이유별 수(`guard_reasons`)를 출력·저장하며 기본 데이터셋은 v1입니다. 모델 없는 실행에서는 이 수들이 0입니다. `--dataset`으로 데이터셋을 고르고 결과는 `eval/results/<데이터셋 이름>.json`에 저장합니다. `--output`으로 위치를 바꿉니다. 결과 항목에는 `verifier`, `evidence_id`, `evidence_text`, `reasons`, 문항별 `model_calls`·`guard_reasons`가 포함됩니다. 일치하는 근거가 없는 UNKNOWN은 근거 필드가 null입니다. `accept` 목록이 있으면 그 안의 판정만 통과시키며, UNKNOWN도 목록 밖이면 반대로 틀림입니다. 목록 안의 UNKNOWN이 `expect`와 다르면 보류로 집계합니다. `accept`가 없는 v1의 기존 집계 방식은 유지합니다. `eval/run_eval.py --kb knowledge/base --judge`는 환경변수의 LLM을 사용합니다.
+
+### LLM 판정기 실측 (2026-12-12)
+
+Ollama의 OpenAI 호환 주소로 로컬 모델 두 개를 붙여 잰 결과입니다. 가드와 이중 확인은 기본값(켜짐)입니다. [원시 결과](eval/results/judge/)
+
+| 모델 | 데이터셋 | 정답 | 보류 | 반대로 틀림 |
+|---|---|---:|---:|---:|
+| 모델 없음 | v1 (36문항) | 31 | 5 | 0 |
+| gemma3:12b | v1 | 33 | 3 | 0 |
+| gemma3:27b | v1 | 32 | 4 | 0 |
+| 모델 없음 | v2 (31문항) | 20 | 11 | 0 |
+| gemma3:12b | v2 | 21 | 10 | 0 |
+| gemma3:27b | v2 | 21 | 10 | 0 |
+
+가드를 넣기 전 같은 모델은 v2에서 반대 결론을 12b 7건, 27b 3건 냈습니다(예: "불만 뜨겁다"를 근거 "불은 뜨겁다"로 TRUE). 모델 응답만으로는 3단 논리 계약을 지킬 수 없어 구조 가드를 기본값으로 두었습니다. 그 결과 LLM 판정기가 추가로 푸는 문항은 어순·역할이 바뀐 문장 1~2개에 그칩니다. 이 표는 저자가 만든 67문항 진단 세트의 결과이며 일반 정확도 추정이 아닙니다. 공개 벤치마크 측정은 아직 하지 않았습니다.
+
+2026-12-12 로컬 측정: Python 3.11.17, macOS 27.2.1 arm64. 모델 없는 36문항에서 exact **31/31** 정답, safe **5/5** UNKNOWN 보류, 반대로 틀림 **0건**입니다. 이 고정 진단 문항의 결과이며 일반 정확도 추정이 아닙니다. [원시 결과](eval/results/probe_v1.json)
+
+같은 모델 없는 판정기로 v2 적대 문장 **31/31**이 허용 판정에 들었습니다. 정답 20, 보류 11, 반대로 틀림 **0건**이며 정답으로 지정된 UNKNOWN을 포함한 총 UNKNOWN은 25건입니다. [v2 원시 결과](eval/results/probe_v2.json)
+
+속도는 준비된 메모리 색인에서 20,000회씩 3회 반복한 구조 판정 중앙값입니다. 기본 KB 54개 언어별 근거에서 **187,907판정/초**, 합성 20,000개 영어 근거에서 **231,845판정/초**를 측정했습니다. `Cure.check`의 문장 분리 포함 단일 회차는 각각 **115,828**, **118,707판정/초**입니다. 기본 KB는 참·거짓·미등록·부정문을 순환하고 합성 KB는 서로 다른 주어의 일치·극성 반전·미등록 문장을 섞었습니다. 로드·색인·모델·출력 렌더링 시간은 처리율에서 제외하며 입력 결과 캐시는 없습니다. 합성 자료의 짧은 문장 길이에 한정된 측정입니다. [조건·회차별 원시 결과](eval/results/speed.json)
+
+## 한계
+
+- 모델 없는 판정기는 규칙으로 정규화한 **동일 구조의 문장만** 판정합니다. 바꿔 말하기·역관계 추론·복잡한 부정 범위·여러 절·문맥은 처리하지 못하거나 UNKNOWN입니다. 데이터 기반 문장 분리에는 약어·소수점·인용 경계 같은 한계가 있습니다.
+- 출처에 없는 것은 판정할 수 없습니다. 등록 근거의 오류·상충과 언어 팩의 과도한 정규화는 결과에 영향을 줍니다. 새 규칙을 넣을 때 실제 사용 문항으로 검증해야 합니다.
+- LLM 판정기는 같은 내용어로 된 문장의 어순·역할·활용 차이만 풉니다. 동의어·반의어 추론(`larger↔smaller`)은 하지 않고 UNKNOWN으로 둡니다. 예를 들어 “Whole is larger than part”는 근거 “Part is smaller than whole”과 내용어가 달라 `term_mismatch`입니다. 가드를 통과해도 모델의 의미 이해 정확도가 보장되지는 않습니다.
+- annotate는 원문을 그대로 보존하므로 원문의 UNKNOWN 단정도 남습니다. 사용자에게 안전하게 노출하려면 판정 목록을 함께 보여주거나 strict 렌더링을 사용하세요. 원문 자체를 수정하지 않습니다.
+- 임베딩 재정렬은 실제 서버로 검증하지 않았습니다. 선택형 Kiwi는 미설치로 실행 검증하지 못했습니다. Python 3.9 문법과 metadata API 분기는 시험했으나 실제 실행 환경은 3.11입니다.
+
+MIT License. Copyright (c) 2025 dany.

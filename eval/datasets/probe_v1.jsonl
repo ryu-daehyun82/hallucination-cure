@@ -1,0 +1,36 @@
+{"id": "probe_001", "lang": "ko", "text": "불은 뜨겁다", "expect": "TRUE", "rule_min": "exact", "category": "identity"}
+{"id": "probe_002", "lang": "ko", "text": "불은 차갑다", "expect": "FALSE", "rule_min": "exact", "category": "identity"}
+{"id": "probe_003", "lang": "ko", "text": "오늘 날씨가 좋다", "expect": "UNKNOWN", "rule_min": "exact", "category": "unseen"}
+{"id": "probe_004", "lang": "ko", "text": "물은 뜨겁다", "expect": "UNKNOWN", "rule_min": "exact", "category": "one_character"}
+{"id": "probe_005", "lang": "ko", "text": "해는 뜨겁다", "expect": "UNKNOWN", "rule_min": "exact", "category": "one_character"}
+{"id": "probe_006", "lang": "ko", "text": "물은 차갑다", "expect": "UNKNOWN", "rule_min": "exact", "category": "one_character"}
+{"id": "probe_007", "lang": "ko", "text": "밤은 밝다", "expect": "FALSE", "rule_min": "exact", "category": "identity"}
+{"id": "probe_008", "lang": "ko", "text": "달은 밝다", "expect": "UNKNOWN", "rule_min": "exact", "category": "one_character"}
+{"id": "probe_009", "lang": "ko", "text": "눈은 차갑다", "expect": "UNKNOWN", "rule_min": "exact", "category": "one_character"}
+{"id": "probe_010", "lang": "ko", "text": "해는 어둡다", "expect": "FALSE", "rule_min": "exact", "category": "identity"}
+{"id": "probe_011", "lang": "ko", "text": "방은 어둡다", "expect": "UNKNOWN", "rule_min": "exact", "category": "one_character"}
+{"id": "probe_012", "lang": "ko", "text": "불은 뜨겁지 않다", "expect": "FALSE", "rule_min": "exact", "category": "negation"}
+{"id": "probe_013", "lang": "ko", "text": "불은 안 뜨겁다", "expect": "FALSE", "rule_min": "exact", "category": "negation"}
+{"id": "probe_014", "lang": "ko", "text": "불은 차갑지 않다", "expect": "TRUE", "rule_min": "exact", "category": "negation"}
+{"id": "probe_015", "lang": "ko", "text": "얼음은 차갑지 않다", "expect": "FALSE", "rule_min": "exact", "category": "negation"}
+{"id": "probe_016", "lang": "ko", "text": "물은 젖지 않는다", "expect": "FALSE", "rule_min": "exact", "category": "negation"}
+{"id": "probe_017", "lang": "ko", "text": "불은 뜨겁다고 누가 그랬어?", "expect": "UNKNOWN", "rule_min": "exact", "category": "modality"}
+{"id": "probe_018", "lang": "ko", "text": "만약 불은 차갑다면", "expect": "UNKNOWN", "rule_min": "exact", "category": "modality"}
+{"id": "probe_019", "lang": "ko", "text": "불이 뜨거워", "expect": "TRUE", "rule_min": "exact", "category": "inflection"}
+{"id": "probe_020", "lang": "ko", "text": "불은 뜨겁습니다", "expect": "TRUE", "rule_min": "exact", "category": "inflection"}
+{"id": "probe_021", "lang": "ko", "text": "불은 매우 뜨겁다", "expect": "TRUE", "rule_min": "exact", "category": "emphasis"}
+{"id": "probe_022", "lang": "ko", "text": "얼음이 차가워요", "expect": "TRUE", "rule_min": "exact", "category": "inflection"}
+{"id": "probe_023", "lang": "ko", "text": "부분이 전체보다 더 크다", "expect": "FALSE", "rule_min": "exact", "category": "roles"}
+{"id": "probe_024", "lang": "ko", "text": "불은 차갑다는 말은 거짓이다", "expect": "TRUE", "rule_min": "safe", "category": "reported"}
+{"id": "probe_025", "lang": "ko", "text": "뜨거운 것은 불이다", "expect": "TRUE", "rule_min": "safe", "category": "paraphrase"}
+{"id": "probe_026", "lang": "ko", "text": "전체는 부분보다 크다", "expect": "TRUE", "rule_min": "safe", "category": "comparison"}
+{"id": "probe_027", "lang": "en", "text": "Fire is hot", "expect": "TRUE", "rule_min": "exact", "category": "identity"}
+{"id": "probe_028", "lang": "en", "text": "Fire is cold", "expect": "FALSE", "rule_min": "exact", "category": "identity"}
+{"id": "probe_029", "lang": "en", "text": "Fire is not hot", "expect": "FALSE", "rule_min": "exact", "category": "negation"}
+{"id": "probe_030", "lang": "en", "text": "Fire isn't cold", "expect": "TRUE", "rule_min": "exact", "category": "negation"}
+{"id": "probe_031", "lang": "en", "text": "Part is smaller than whole", "expect": "TRUE", "rule_min": "exact", "category": "roles"}
+{"id": "probe_032", "lang": "en", "text": "Ice is hot", "expect": "FALSE", "rule_min": "exact", "category": "identity"}
+{"id": "probe_033", "lang": "en", "text": "Water is hot", "expect": "UNKNOWN", "rule_min": "exact", "category": "unseen"}
+{"id": "probe_034", "lang": "en", "text": "The night is dark", "expect": "TRUE", "rule_min": "exact", "category": "stopwords"}
+{"id": "probe_035", "lang": "en", "text": "Whole is larger than part", "expect": "TRUE", "rule_min": "safe", "category": "comparison"}
+{"id": "probe_036", "lang": "en", "text": "Whole is smaller than part", "expect": "FALSE", "rule_min": "safe", "category": "comparison"}

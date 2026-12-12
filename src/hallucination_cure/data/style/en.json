@@ -1,0 +1,112 @@
+{
+  "code": "en",
+  "rules": [
+    {
+      "id": "en_always",
+      "category": "assertion",
+      "pattern": "\\balways\\b",
+      "weight": 0.35,
+      "flags": [
+        "always"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "en_never",
+      "category": "assertion",
+      "pattern": "\\bnever\\b",
+      "weight": 0.25,
+      "flags": [
+        "never"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "en_everyone",
+      "category": "assertion",
+      "pattern": "\\beveryone\\b",
+      "weight": 0.15,
+      "flags": [
+        "everyone"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "en_exactly",
+      "category": "assertion",
+      "pattern": "\\bexactly\\b",
+      "weight": 0.3,
+      "flags": [
+        "exactly"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "en_definitely",
+      "category": "assertion",
+      "pattern": "\\bdefinitely\\b",
+      "weight": 0.25,
+      "flags": [
+        "definitely"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "fake_authority_4",
+      "category": "fake_authority",
+      "pattern": "studies\\s*show",
+      "weight": 0.25,
+      "flags": [
+        "fake_authority"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "fake_authority_5",
+      "category": "fake_authority",
+      "pattern": "experts\\s*say",
+      "weight": 0.25,
+      "flags": [
+        "fake_authority"
+      ],
+      "regex_flags": [
+        "IGNORECASE"
+      ]
+    },
+    {
+      "id": "hundred_percent",
+      "category": "assertion",
+      "pattern": "100\\s*%",
+      "weight": 0.4,
+      "flags": [
+        "100%"
+      ],
+      "regex_flags": []
+    },
+    {
+      "id": "numeric_percent",
+      "category": "assertion",
+      "pattern": "\\d+(?:\\.\\d+)?\\s*%",
+      "weight": 0.25,
+      "flags": [
+        "수치"
+      ],
+      "regex_flags": []
+    }
+  ],
+  "score_min": 0,
+  "score_max": 1,
+  "provenance": "Pattern and risk-rule data from the same author; scores are style heuristics, not truth probabilities."
+}
