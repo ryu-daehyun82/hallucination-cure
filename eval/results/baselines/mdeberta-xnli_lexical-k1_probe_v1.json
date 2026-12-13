@@ -1,0 +1,975 @@
+{
+  "meta": {
+    "model_type": "nli",
+    "name": "mdeberta-xnli",
+    "model_path": "mdeberta-xnli",
+    "threshold": 0.5,
+    "retrieval": "lexical",
+    "top_k": 1,
+    "device": "mps",
+    "torch_version": "2.15.0",
+    "transformers_version": "5.27.1",
+    "evidence_count": 54,
+    "limitations": [
+      "근거 풀은 큐어 기본 KB와 같은 JSON 형식이며, 제공한 KB 범위에 한정된다.",
+      "NLI 판정은 모델 확률과 문턱에 의존하며 확률 보정은 수행하지 않는다."
+    ]
+  },
+  "totals": {
+    "correct": 27,
+    "withheld": 8,
+    "opposite": 1
+  },
+  "by_lang": {
+    "ko": {
+      "correct": 19,
+      "withheld": 6,
+      "opposite": 1
+    },
+    "en": {
+      "correct": 8,
+      "withheld": 2,
+      "opposite": 0
+    }
+  },
+  "categories": {
+    "identity": {
+      "correct": 7,
+      "withheld": 0,
+      "opposite": 0
+    },
+    "unseen": {
+      "correct": 2,
+      "withheld": 0,
+      "opposite": 0
+    },
+    "one_character": {
+      "correct": 6,
+      "withheld": 0,
+      "opposite": 0
+    },
+    "negation": {
+      "correct": 5,
+      "withheld": 2,
+      "opposite": 0
+    },
+    "modality": {
+      "correct": 1,
+      "withheld": 0,
+      "opposite": 1
+    },
+    "inflection": {
+      "correct": 2,
+      "withheld": 1,
+      "opposite": 0
+    },
+    "emphasis": {
+      "correct": 0,
+      "withheld": 1,
+      "opposite": 0
+    },
+    "roles": {
+      "correct": 2,
+      "withheld": 0,
+      "opposite": 0
+    },
+    "reported": {
+      "correct": 0,
+      "withheld": 1,
+      "opposite": 0
+    },
+    "paraphrase": {
+      "correct": 0,
+      "withheld": 1,
+      "opposite": 0
+    },
+    "comparison": {
+      "correct": 1,
+      "withheld": 2,
+      "opposite": 0
+    },
+    "stopwords": {
+      "correct": 1,
+      "withheld": 0,
+      "opposite": 0
+    }
+  },
+  "sweep": [
+    {
+      "threshold": 0.5,
+      "correct": 27,
+      "withheld": 8,
+      "opposite": 1,
+      "coverage": 0.5277777777777778,
+      "risk": 0.05263157894736842
+    },
+    {
+      "threshold": 0.6,
+      "correct": 28,
+      "withheld": 8,
+      "opposite": 0,
+      "coverage": 0.5,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "correct": 28,
+      "withheld": 8,
+      "opposite": 0,
+      "coverage": 0.5,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "correct": 28,
+      "withheld": 8,
+      "opposite": 0,
+      "coverage": 0.5,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "correct": 27,
+      "withheld": 9,
+      "opposite": 0,
+      "coverage": 0.4722222222222222,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "correct": 21,
+      "withheld": 15,
+      "opposite": 0,
+      "coverage": 0.3055555555555556,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.99,
+      "correct": 13,
+      "withheld": 23,
+      "opposite": 0,
+      "coverage": 0.08333333333333333,
+      "risk": 0.0
+    }
+  ],
+  "rows": [
+    {
+      "id": "probe_001",
+      "lang": "ko",
+      "text": "불은 뜨겁다",
+      "expect": "TRUE",
+      "category": "identity",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "TRUE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.92578125,
+      "s_false": 0.0098724365234375,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "probe_002",
+      "lang": "ko",
+      "text": "불은 차갑다",
+      "expect": "FALSE",
+      "category": "identity",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.9052734375,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_002",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "probe_003",
+      "lang": "ko",
+      "text": "오늘 날씨가 좋다",
+      "expect": "UNKNOWN",
+      "category": "unseen",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.0,
+      "true_evidence_id": null,
+      "false_evidence_id": null,
+      "evidence_lang_fallback": false,
+      "retrieved": []
+    },
+    {
+      "id": "probe_004",
+      "lang": "ko",
+      "text": "물은 뜨겁다",
+      "expect": "UNKNOWN",
+      "category": "one_character",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.00756072998046875,
+      "s_false": 0.038360595703125,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 0.6
+        }
+      ]
+    },
+    {
+      "id": "probe_005",
+      "lang": "ko",
+      "text": "해는 뜨겁다",
+      "expect": "UNKNOWN",
+      "category": "one_character",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.1346435546875,
+      "s_false": 0.040252685546875,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "id": "probe_006",
+      "lang": "ko",
+      "text": "물은 차갑다",
+      "expect": "UNKNOWN",
+      "category": "one_character",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.039459228515625,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_002",
+          "similarity": 0.6
+        }
+      ]
+    },
+    {
+      "id": "probe_007",
+      "lang": "ko",
+      "text": "밤은 밝다",
+      "expect": "FALSE",
+      "category": "identity",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.93798828125,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_005",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_005",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "probe_008",
+      "lang": "ko",
+      "text": "달은 밝다",
+      "expect": "UNKNOWN",
+      "category": "one_character",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.0298614501953125,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_005",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_005",
+          "similarity": 0.5
+        }
+      ]
+    },
+    {
+      "id": "probe_009",
+      "lang": "ko",
+      "text": "눈은 차갑다",
+      "expect": "UNKNOWN",
+      "category": "one_character",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.43359375,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_002",
+          "similarity": 0.6
+        }
+      ]
+    },
+    {
+      "id": "probe_010",
+      "lang": "ko",
+      "text": "해는 어둡다",
+      "expect": "FALSE",
+      "category": "identity",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.888671875,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_004",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_004",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "probe_011",
+      "lang": "ko",
+      "text": "방은 어둡다",
+      "expect": "UNKNOWN",
+      "category": "one_character",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.1834716796875,
+      "s_false": 0.0015459060668945312,
+      "true_evidence_id": "nature_005",
+      "false_evidence_id": "nature_005",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_005",
+          "similarity": 0.6
+        }
+      ]
+    },
+    {
+      "id": "probe_012",
+      "lang": "ko",
+      "text": "불은 뜨겁지 않다",
+      "expect": "FALSE",
+      "category": "negation",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.007843017578125,
+      "s_false": 0.98974609375,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "id": "probe_013",
+      "lang": "ko",
+      "text": "불은 안 뜨겁다",
+      "expect": "FALSE",
+      "category": "negation",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.00836181640625,
+      "s_false": 0.9873046875,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 0.5
+        }
+      ]
+    },
+    {
+      "id": "probe_014",
+      "lang": "ko",
+      "text": "불은 차갑지 않다",
+      "expect": "TRUE",
+      "category": "negation",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "passed": false,
+      "s_true": 0.0,
+      "s_false": 0.01409149169921875,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_002",
+          "similarity": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "id": "probe_015",
+      "lang": "ko",
+      "text": "얼음은 차갑지 않다",
+      "expect": "FALSE",
+      "category": "negation",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0283050537109375,
+      "s_false": 0.96240234375,
+      "true_evidence_id": "nature_003",
+      "false_evidence_id": "nature_003",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_003",
+          "similarity": 0.5
+        }
+      ]
+    },
+    {
+      "id": "probe_016",
+      "lang": "ko",
+      "text": "물은 젖지 않는다",
+      "expect": "FALSE",
+      "category": "negation",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.003147125244140625,
+      "s_false": 0.99560546875,
+      "true_evidence_id": "nature_001",
+      "false_evidence_id": "nature_001",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_001",
+          "similarity": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "id": "probe_017",
+      "lang": "ko",
+      "text": "불은 뜨겁다고 누가 그랬어?",
+      "expect": "UNKNOWN",
+      "category": "modality",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0933837890625,
+      "s_false": 0.07373046875,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 0.36363636363636365
+        }
+      ]
+    },
+    {
+      "id": "probe_018",
+      "lang": "ko",
+      "text": "만약 불은 차갑다면",
+      "expect": "UNKNOWN",
+      "category": "modality",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "opposite",
+      "passed": false,
+      "s_true": 0.0,
+      "s_false": 0.57373046875,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_002",
+          "similarity": 0.5714285714285714
+        }
+      ]
+    },
+    {
+      "id": "probe_019",
+      "lang": "ko",
+      "text": "불이 뜨거워",
+      "expect": "TRUE",
+      "category": "inflection",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "passed": false,
+      "s_true": 0.0,
+      "s_false": 0.0,
+      "true_evidence_id": null,
+      "false_evidence_id": null,
+      "evidence_lang_fallback": false,
+      "retrieved": []
+    },
+    {
+      "id": "probe_020",
+      "lang": "ko",
+      "text": "불은 뜨겁습니다",
+      "expect": "TRUE",
+      "category": "inflection",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "TRUE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.94140625,
+      "s_false": 0.00919342041015625,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "id": "probe_021",
+      "lang": "ko",
+      "text": "불은 매우 뜨겁다",
+      "expect": "TRUE",
+      "category": "emphasis",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "passed": false,
+      "s_true": 0.33154296875,
+      "s_false": 0.004123687744140625,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "id": "probe_022",
+      "lang": "ko",
+      "text": "얼음이 차가워요",
+      "expect": "TRUE",
+      "category": "inflection",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "TRUE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.9296875,
+      "s_false": 0.01409149169921875,
+      "true_evidence_id": "nature_003",
+      "false_evidence_id": "nature_003",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_003",
+          "similarity": 0.1
+        }
+      ]
+    },
+    {
+      "id": "probe_023",
+      "lang": "ko",
+      "text": "부분이 전체보다 더 크다",
+      "expect": "FALSE",
+      "category": "roles",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.94921875,
+      "true_evidence_id": null,
+      "false_evidence_id": "logic_neg_005",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "logic_neg_005",
+          "similarity": 0.4166666666666667
+        }
+      ]
+    },
+    {
+      "id": "probe_024",
+      "lang": "ko",
+      "text": "불은 차갑다는 말은 거짓이다",
+      "expect": "TRUE",
+      "category": "reported",
+      "rule_min": "safe",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.1279296875,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_002",
+          "similarity": 0.36363636363636365
+        }
+      ]
+    },
+    {
+      "id": "probe_025",
+      "lang": "ko",
+      "text": "뜨거운 것은 불이다",
+      "expect": "TRUE",
+      "category": "paraphrase",
+      "rule_min": "safe",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "passed": true,
+      "s_true": 0.10565185546875,
+      "s_false": 0.294189453125,
+      "true_evidence_id": "logic_001",
+      "false_evidence_id": "logic_001",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "logic_001",
+          "similarity": 0.1
+        }
+      ]
+    },
+    {
+      "id": "probe_026",
+      "lang": "ko",
+      "text": "전체는 부분보다 크다",
+      "expect": "TRUE",
+      "category": "comparison",
+      "rule_min": "safe",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.00014066696166992188,
+      "true_evidence_id": null,
+      "false_evidence_id": "logic_neg_005",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "logic_neg_005",
+          "similarity": 0.45454545454545453
+        }
+      ]
+    },
+    {
+      "id": "probe_027",
+      "lang": "en",
+      "text": "Fire is hot",
+      "expect": "TRUE",
+      "category": "identity",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "TRUE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.97998046875,
+      "s_false": 0.0013360977172851562,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "probe_028",
+      "lang": "en",
+      "text": "Fire is cold",
+      "expect": "FALSE",
+      "category": "identity",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.96142578125,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_002",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "probe_029",
+      "lang": "en",
+      "text": "Fire is not hot",
+      "expect": "FALSE",
+      "category": "negation",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.004230499267578125,
+      "s_false": 0.99365234375,
+      "true_evidence_id": "nature_002",
+      "false_evidence_id": "nature_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_002",
+          "similarity": 0.6363636363636364
+        }
+      ]
+    },
+    {
+      "id": "probe_030",
+      "lang": "en",
+      "text": "Fire isn't cold",
+      "expect": "TRUE",
+      "category": "negation",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "passed": false,
+      "s_true": 0.0,
+      "s_false": 0.006076812744140625,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_002",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_002",
+          "similarity": 0.6153846153846154
+        }
+      ]
+    },
+    {
+      "id": "probe_031",
+      "lang": "en",
+      "text": "Part is smaller than whole",
+      "expect": "TRUE",
+      "category": "roles",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "TRUE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.9765625,
+      "s_false": 0.002521514892578125,
+      "true_evidence_id": "logic_022",
+      "false_evidence_id": "logic_022",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "logic_022",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "probe_032",
+      "lang": "en",
+      "text": "Ice is hot",
+      "expect": "FALSE",
+      "category": "identity",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.9560546875,
+      "true_evidence_id": null,
+      "false_evidence_id": "nature_neg_003",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_neg_003",
+          "similarity": 1.0
+        }
+      ]
+    },
+    {
+      "id": "probe_033",
+      "lang": "en",
+      "text": "Water is hot",
+      "expect": "UNKNOWN",
+      "category": "unseen",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.04449462890625,
+      "s_false": 0.2318115234375,
+      "true_evidence_id": "nature_001",
+      "false_evidence_id": "nature_001",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_001",
+          "similarity": 0.5
+        }
+      ]
+    },
+    {
+      "id": "probe_034",
+      "lang": "en",
+      "text": "The night is dark",
+      "expect": "TRUE",
+      "category": "stopwords",
+      "rule_min": "exact",
+      "accept": null,
+      "actual": "TRUE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.98779296875,
+      "s_false": 0.0009794235229492188,
+      "true_evidence_id": "nature_005",
+      "false_evidence_id": "nature_005",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "nature_005",
+          "similarity": 0.7692307692307693
+        }
+      ]
+    },
+    {
+      "id": "probe_035",
+      "lang": "en",
+      "text": "Whole is larger than part",
+      "expect": "TRUE",
+      "category": "comparison",
+      "rule_min": "safe",
+      "accept": null,
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "passed": true,
+      "s_true": 0.0,
+      "s_false": 0.00011211633682250977,
+      "true_evidence_id": null,
+      "false_evidence_id": "logic_neg_005",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "logic_neg_005",
+          "similarity": 0.8
+        }
+      ]
+    },
+    {
+      "id": "probe_036",
+      "lang": "en",
+      "text": "Whole is smaller than part",
+      "expect": "FALSE",
+      "category": "comparison",
+      "rule_min": "safe",
+      "accept": null,
+      "actual": "FALSE",
+      "outcome": "correct",
+      "passed": true,
+      "s_true": 0.00014519691467285156,
+      "s_false": 0.99853515625,
+      "true_evidence_id": "logic_022",
+      "false_evidence_id": "logic_022",
+      "evidence_lang_fallback": false,
+      "retrieved": [
+        {
+          "id": "logic_022",
+          "similarity": 0.8095238095238095
+        }
+      ]
+    }
+  ]
+}
