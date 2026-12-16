@@ -52,7 +52,7 @@ assert gate.judge("불은 뜨겁다").judgment is Verdict.TRUE
 
 ```text
 입력 → LanguagePack(문장·역할·극성·양상)
-     → VerifierChain → StructuralVerifier → [선택: LLMJudgeVerifier]
+     → VerifierChain → StructuralVerifier → [선택: LLMJudgeVerifier (기본 consensus: LLM + NLI)]
                            ↑                        ↑
                     구조 키 색인              어휘 역색인 → [임베딩 재정렬]
                            └──── KnowledgeSource ───┘
@@ -143,6 +143,10 @@ my_plugin = "my_package:register"
   "default_language": "ko",
   "output_mode": "annotate",
   "style_enabled": false,
+  "judge_mode": "consensus",
+  "consensus_min_judges": 2,
+  "nli_model_path": "models/local-nli",
+  "nli_threshold": 0.5,
   "judge_confirm": true,
   "judge_guard": "strict",
   "language_paths": {"ko": "custom-ko.json"},
@@ -166,6 +170,12 @@ my_plugin = "my_package:register"
 | `HCURE_LLM_API_KEY` | 서버가 요구하는 인증키 |
 | `HCURE_LLM_TIMEOUT` | 시간 제한(초) |
 | `HCURE_EMBED_MODEL` | 선택형 임베딩 모델, 없으면 어휘 검색만 |
+| `HCURE_JUDGE_MODE` | `consensus`(기본) / `quote` / `legacy` |
+| `HCURE_NLI_MODEL_PATH` | 이미 준비된 로컬 NLI 모델 폴더, 기본값 없음 |
+| `HCURE_NLI_THRESHOLD` | NLI 판정 문턱, 기본 0.5 |
+| `HCURE_CONSENSUS_MIN_JUDGES` | 필요한 최소 판정 수, 기본 2 |
+| `HCURE_QUOTE_MIN_CHARS` | 정규화한 인용의 최소 글자 수, 기본 8 |
+| `HCURE_REFUTE_CONFIRM` | 반박만 재확인, `true`/`false` 또는 `on`/`off`, 기본 true |
 
 모델 판정기 연결 예시(환경변수 설정 후 실행하면 네트워크를 사용함):
 
@@ -173,6 +183,7 @@ my_plugin = "my_package:register"
 from hallucination_cure import (Cure, CureConfig, JsonFactSource, LanguageManager,
     StructuralVerifier, LLMJudgeVerifier, OpenAICompatClient)
 
+# HCURE_NLI_MODEL_PATH에 로컬 NLI 폴더도 지정해야 합니다.
 config = CureConfig.from_env()
 languages = LanguageManager(config)
 client = OpenAICompatClient(config=config)
@@ -185,31 +196,28 @@ cure = Cure(
 
 클라이언트는 urllib로 `/chat/completions`, `/embeddings`에 요청합니다. 기준 URL과 모델이 없으면 명확한 오류를 냅니다. 후보가 없으면 모델을 호출하지 않습니다. 어휘 검색은 언어 팩의 기본형 내용어도 색인하여 “뜨거운 것은 불이다”에서 “불은 뜨겁다”를 후보로 찾습니다. 검색 점수는 판정 근거가 아닙니다. 임베딩은 어휘 후보만 재정렬하며 실패하면 어휘 순서를 유지합니다.
 
-LLM 판정기는 기본값 `judge_guard="strict"`에서 모델 응답과 독립적으로 언어 팩의 구조 가드를 적용합니다. 아래 조건에 걸리면 UNKNOWN과 해당 이유를 남깁니다. 호출 전 가드는 검색·임베딩 재정렬보다 먼저 실행하고, 호출 후 가드는 2차 확인이 켜져 있으면 그 확인 뒤에 실행합니다.
+### LLM 판정기: 독립 판정자 합의가 기본값 (0.3.0)
 
-| 시점 | 보류 조건 | 이유 |
-|---|---|---|
-| 호출 전 | `modality != assert`: 질문·조건·인용·전언 등 | `non_assertion` |
-| 호출 전 | `compound=true`: `-고`, `-지만`, `-며`, `그리고` / `and`, `but`, `or` 등으로 묶인 주장 | `compound_claim` |
-| 호출 전 | `scope`가 있음: `만`, `도`, `조차`, `마저`, `뿐` / `only`, `even`, `also`, 주어 앞 `all`, `every`, `some`, `no` 등 | `scope_marker` |
-| 호출 후 | 주장과 선택 근거의 기본형 내용어 집합이 다름(역할·순서는 무시하며 양쪽의 추가 낱말 모두 검사) | `term_mismatch` |
-| 호출 후 | 내용어 집합은 같지만 순서·역할과 부정 홀짝이 동시에 다름 | `double_transformation` |
-| 호출 후 | 내용어 순서·역할은 같지만 부정 홀짝이 다름. 모델의 SUPPORTED도 거부하며 구조 판정기가 처리 | `polarity_conflict` |
+`LLMJudgeVerifier`의 기본값은 `judge_mode="consensus"`입니다. LLM 관계 판정과 로컬 NLI 판정을 각각 수행하고, **판정을 낸 판정자 모두의 결론이 같으며 `consensus_min_judges`개 이상이 판정한 경우에만** TRUE/FALSE를 냅니다. 기본 구성은 `LLMRelationJudge` + `NLIJudge`, 최소 판정 수는 2입니다. TRUE/FALSE가 섞이면 UNKNOWN(`judges_disagree`), 판정 수가 모자라면 UNKNOWN(`judge_abstained`), 후보 근거가 없으면 UNKNOWN(`no_evidence`)입니다. 비단정문은 모델 호출 없이 `not_a_claim`로 보류합니다. 위 예시처럼 `StructuralVerifier`를 앞에 두면 구조로 판정할 수 있는 주장은 모델 없이 끝납니다.
 
-`CureConfig(judge_guard="off")` 또는 설정 JSON의 `"judge_guard": "off"`로 가드를 끄면 기존 모델 판정 흐름을 사용합니다. 기존 비단정문 차단·응답 검증·2차 확인 정책은 유지됩니다. `judge_confirm=false`는 구조 가드를 끄지 않습니다. 한국어 팩은 `뜨거운`을 `뜨겁`으로 정규화하고 형식 명사 `것`과 계사 `이다`를 처리하므로, “뜨거운 것은 불이다”와 “불은 뜨겁다”는 같은 내용어 집합으로 모델 확인에 진입할 수 있습니다.
+실제 NLI 실행 환경에는 선택 의존성 `hallucination-cure[nli]`(torch·transformers·sentencepiece·protobuf)가 필요합니다. 실행 전에 로컬에 모델을 준비하고 `CureConfig(nli_model_path="models/local-nli")` 또는 `HCURE_NLI_MODEL_PATH`로 지정하세요. 기본 모델 경로는 없습니다. LLM 판정기를 구성할 때 NLI 경로가 없거나 판정자가 두 개 미만이면 해결 방법을 담은 오류를 냅니다. 모델 없는 기본 `Cure`는 이 설정이 필요 없습니다. NLI 로더는 `local_files_only=True`, `trust_remote_code=False`만 사용하며 모델을 내려받지 않습니다. 이 라이브러리들은 패키지 import만으로 불러오지 않습니다.
 
-가드와 응답 검증을 통과하면 다음 결론 표를 사용합니다. SUPPORTED·REFUTED는 근거 문장과 주장의 관계이며 근거 자체의 등록 진위와 구분합니다.
+- `LLMRelationJudge`는 `judge_relation.txt`로 한 번 호출합니다. 근거·주장을 데이터로 취급하고 외부 지식을 금지하며, JSON의 SUPPORTED/REFUTED/NOT_ENOUGH_INFO 한 관계 라벨을 받습니다. 결정적 라벨에는 근거 번호 `evidence_id`를 요청해 등록 진위와 정정문을 연결합니다. 인용 대조와 재확인은 하지 않습니다. 라벨만 응답한 경우 모든 후보의 등록 진위가 같을 때만 수용하며, 진위가 섞인 후보는 유효한 번호가 필요합니다.
+- `NLIJudge`는 `config.id2label`에서 함의·중립·모순 위치를 읽습니다. 참 근거의 entail 최댓값이 S_T이고, 참 근거의 contra 및 거짓 근거의 entail 최댓값이 S_F입니다. 두 점수가 모두 `nli_threshold`(기본 0.5) 미만이면 UNKNOWN, 아니면 큰 쪽이며 동점은 TRUE입니다. 근거 문장별 확률을 쓰므로 여러 문장을 결합해야 하는 추론에는 한계가 있습니다.
+- `RelationJudge` Protocol(`name`, `judge(claim, evidences) -> (verdict, evidence, meta)`)을 구현한 판정자들을 `ConsensusVerifier([...])` 또는 `LLMJudgeVerifier(..., judges=[...])`에 주입할 수 있습니다. 서로 다른 이름과 인스턴스가 필요하며, 독립성의 실제 확보는 구성자의 책임입니다. 이 인터페이스의 verdict는 등록 진위 변환이 끝난 값이며, 사용자 판정자는 공통 함수 `registered_relation`으로 같은 계약을 적용할 수 있습니다.
 
-| 근거 등록값 | 1차 판정 | 결론 |
+기존 근거 등록 진위 계약을 그대로 따릅니다. 관계 라벨은 근거 텍스트와 주장의 관계입니다.
+
+| 근거 등록값 | 관계 | 결론 |
 |---|---|---|
 | 사실 (`truth=True`) | SUPPORTED | TRUE |
 | 사실 (`truth=True`) | REFUTED | FALSE |
 | 거짓 (`truth=False`) | SUPPORTED | FALSE |
 | 거짓 (`truth=False`) | REFUTED | UNKNOWN (`refuted_false_evidence_is_not_proof`) |
 
-기본값 `judge_confirm=true`에서는 1차 판정이 SUPPORTED 또는 REFUTED이면 선택한 근거 하나만으로 2차 확인을 합니다. 주장과 근거가 같은 대상(주어·목적어 등 참여자)과 같은 속성을 다룬다는 `same_subject=true`, `same_property=true`가 모두 필요합니다. `relation`도 SUPPORTED일 때 EQUIVALENT, REFUTED일 때 CONTRADICTS로 일치해야 위 표의 TRUE/FALSE를 낼 수 있습니다. 거짓 근거의 반박은 2차 확인이 일치해도 UNKNOWN입니다. NOT_ENOUGH_INFO, 불일치, 잘못된 JSON·스키마·후보 ID, 호출 실패·시간 초과는 UNKNOWN으로 남깁니다.
+FALSE의 정정문은 선택한 참 근거 원문 또는 거짓 근거의 `contradicts` ID로 같은 출처·언어에서 찾습니다. UNKNOWN confidence는 0, 결정 confidence는 `thresholds.judge_confidence`이며 확률이 아닙니다. reasons는 사유 코드와 `judge:<name>=<TRUE|FALSE|UNKNOWN>`, 주장별 `model_calls:`를 기록합니다. 합의 경로의 호출 수는 LLM completion 및 NLI forward 배치 시도 수의 합이며 실패도 포함합니다. NLI는 기본 배치 32개라 근거 수가 많으면 문장당 여러 번 호출될 수 있습니다. 합의가 실제 정확도를 보증하지는 않으며 판정자들의 공통 오류가 남을 수 있습니다.
 
-1차·2차 프롬프트는 각각 `data/prompts/judge.txt`, `data/prompts/confirm.txt`에 있습니다. 1차 프롬프트에도 주어나 대상이 다르면 NOT_ENOUGH_INFO로 답하도록 명시합니다. `reasons`에는 두 원시 응답(`judge_raw:`, `confirm_raw:`)과 보류 이유를 남깁니다. 2차 호출 자체가 실패하면 `confirm_error:`를 남깁니다. `CureConfig(judge_confirm=False)` 또는 설정 JSON의 `"judge_confirm": false`로 2차 호출을 끌 수 있으며, 거짓 근거 + REFUTED → UNKNOWN 규칙은 유지됩니다. 이중 확인도 실제 모델의 이해 정확도를 보장하지 않으므로 별도 실측이 필요합니다.
+**선택 모드:** `judge_mode="quote"`는 기존 `QuoteCheckJudgeVerifier`의 인용 대조·SUPPORTED 숫자 대조·선택형 REFUTED 재확인(`quote_min_chars=8`, `refute_confirm=True`)을 사용합니다. `judge_mode="legacy"`는 기존 구조 가드(`judge_guard="strict"`)와 양방향 재확인(`judge_confirm=True`)을 사용합니다. 기존 프롬프트와 진위·정정 계약은 유지합니다. quote·legacy 설정은 consensus에 적용하지 않습니다. 모드별 재현·RAG 출력 평가 방법은 [외부 평가 안내](eval/external/README.md)를 참고하세요.
 
 ## CLI와 평가
 
@@ -227,6 +235,8 @@ CLI의 `--config settings.json`, `--json`과 stdin 입력을 지원합니다. �
 
 ### LLM 판정기 실측 (2026-12-12)
 
+아래 표는 **legacy 모드의 결과**입니다.
+
 Ollama의 OpenAI 호환 주소로 로컬 모델 두 개를 붙여 잰 결과입니다. 가드와 이중 확인은 기본값(켜짐)입니다. [원시 결과](eval/results/judge/)
 
 | 모델 | 데이터셋 | 정답 | 보류 | 반대로 틀림 |
@@ -238,7 +248,7 @@ Ollama의 OpenAI 호환 주소로 로컬 모델 두 개를 붙여 잰 결과입�
 | gemma3:12b | v2 | 21 | 10 | 0 |
 | gemma3:27b | v2 | 21 | 10 | 0 |
 
-가드를 넣기 전 같은 모델은 v2에서 반대 결론을 12b 7건, 27b 3건 냈습니다(예: "불만 뜨겁다"를 근거 "불은 뜨겁다"로 TRUE). 모델 응답만으로는 3단 논리 계약을 지킬 수 없어 구조 가드를 기본값으로 두었습니다. 그 결과 LLM 판정기가 추가로 푸는 문항은 어순·역할이 바뀐 문장 1~2개에 그칩니다. 이 표는 저자가 만든 67문항 진단 세트의 결과이며 일반 정확도 추정이 아닙니다. 공개 벤치마크 측정은 아직 하지 않았습니다.
+가드를 넣기 전 같은 모델은 v2에서 반대 결론을 12b 7건, 27b 3건 냈습니다(예: "불만 뜨겁다"를 근거 "불은 뜨겁다"로 TRUE). 모델 응답만으로는 3단 논리 계약을 지킬 수 없어 구조 가드를 기본값으로 두었습니다. 그 결과 LLM 판정기가 추가로 푸는 문항은 어순·역할이 바뀐 문장 1~2개에 그칩니다. 이 표는 저자가 만든 67문항 진단 세트의 결과이며 일반 정확도 추정이 아닙니다. 아래 수치는 해당 진단 세트 범위에 한정됩니다.
 
 2026-12-12 로컬 측정: Python 3.11.17, macOS 27.2.1 arm64. 모델 없는 36문항에서 exact **31/31** 정답, safe **5/5** UNKNOWN 보류, 반대로 틀림 **0건**입니다. 이 고정 진단 문항의 결과이며 일반 정확도 추정이 아닙니다. [원시 결과](eval/results/probe_v1.json)
 
@@ -262,7 +272,7 @@ Ollama의 OpenAI 호환 주소로 로컬 모델 두 개를 붙여 잰 결과입�
 - NLI 결과는 문턱과 근거 선택에 따라 크게 달라집니다. 문턱 0.5에서는 v2에서 6건을 반대로 틀리고, 근거를 상위 3개로 넓히면 문턱 0.5 기준 10건으로 늘어납니다. 근거를 고르지 않고 KB 전체에 대해 최댓값을 쓰면 무관한 근거에 높은 모순 확률을 주어 v1 15건, v2 16건을 반대로 틀립니다(예: 주장 "불은 뜨겁다", 근거 "얼음은 차갑다").
 - MiniCheck은 영어 모델이라 한국어 45문항을 대부분 보류했고, 참 근거와의 모순은 검출하지 못합니다. 영어 문항만의 결과는 원시 결과의 `by_lang`에 있습니다.
 
-이 비교의 한계: NLI의 문턱 0.9는 이 문항들의 결과를 본 뒤에 고른 값이라 NLI에 유리합니다. 67문항은 1~4건 차이를 구분하기에 적습니다. 근거 선택 방식은 한 가지만 썼습니다. 공개 벤치마크 측정은 아직 하지 않았습니다. 이 표는 "큐어가 기존 방법보다 많이 맞힌다"는 근거가 아니며, 확인된 것은 문턱 조정 없이 반대로 틀림이 0건이라는 점입니다.
+이 비교의 한계: NLI의 문턱 0.9는 이 문항들의 결과를 본 뒤에 고른 값이라 NLI에 유리합니다. 67문항은 1~4건 차이를 구분하기에 적습니다. 근거 선택 방식은 한 가지만 썼습니다. 아래 수치는 해당 진단 세트 범위에 한정됩니다. 이 표는 "큐어가 기존 방법보다 많이 맞힌다"는 근거가 아니며, 확인된 것은 문턱 조정 없이 반대로 틀림이 0건이라는 점입니다.
 
 측정 환경: Python 3.11, torch 2.15.0, transformers 5.27.1, Apple MPS. 모델은 `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7`(MIT), `lytang/MiniCheck-Flan-T5-Large`(MIT)입니다.
 
@@ -270,7 +280,7 @@ Ollama의 OpenAI 호환 주소로 로컬 모델 두 개를 붙여 잰 결과입�
 
 - 모델 없는 판정기는 규칙으로 정규화한 **동일 구조의 문장만** 판정합니다. 바꿔 말하기·역관계 추론·복잡한 부정 범위·여러 절·문맥은 처리하지 못하거나 UNKNOWN입니다. 데이터 기반 문장 분리에는 약어·소수점·인용 경계 같은 한계가 있습니다.
 - 출처에 없는 것은 판정할 수 없습니다. 등록 근거의 오류·상충과 언어 팩의 과도한 정규화는 결과에 영향을 줍니다. 새 규칙을 넣을 때 실제 사용 문항으로 검증해야 합니다.
-- LLM 판정기는 같은 내용어로 된 문장의 어순·역할·활용 차이만 풉니다. 동의어·반의어 추론(`larger↔smaller`)은 하지 않고 UNKNOWN으로 둡니다. 예를 들어 “Whole is larger than part”는 근거 “Part is smaller than whole”과 내용어가 달라 `term_mismatch`입니다. 가드를 통과해도 모델의 의미 이해 정확도가 보장되지는 않습니다.
+- LLM consensus는 판정자들의 공통 오류를 거르지 못할 수 있습니다. 선택형 quote 모드의 인용 대조는 인용의 존재와 숫자 토큰을 확인하며 의미 관계는 모델에 의존합니다. 복수 문장을 결합해야 하는 근거를 하나의 인용으로 증명하지 못할 수 있습니다. legacy의 strict 가드는 내용어가 다른 동의어·반의어 추론을 `term_mismatch`로 보류합니다. 두 방식 모두 모델의 의미 이해 정확도를 보장하지 않습니다.
 - annotate는 원문을 그대로 보존하므로 원문의 UNKNOWN 단정도 남습니다. 사용자에게 안전하게 노출하려면 판정 목록을 함께 보여주거나 strict 렌더링을 사용하세요. 원문 자체를 수정하지 않습니다.
 - 임베딩 재정렬은 실제 서버로 검증하지 않았습니다. 선택형 Kiwi는 미설치로 실행 검증하지 못했습니다.
 

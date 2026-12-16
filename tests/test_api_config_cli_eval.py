@@ -236,7 +236,8 @@ def test_evaluator_records_both_judge_stages(languages):
     source._initialize([Evidence("hot", "Fire is hot", "fake", meta={"lang": "en"})], languages)
     replies = iter(['{"verdict":"SUPPORTED","evidence_id":"hot"}',
                     '{"same_subject":false,"same_property":true,"relation":"DIFFERENT"}'])
-    judge = LLMJudgeVerifier(CallableLLM(lambda messages, **opts: next(replies)), languages)
+    judge = LLMJudgeVerifier(CallableLLM(lambda messages, **opts: next(replies)), languages,
+                             CureConfig(judge_mode="legacy"))
     cure = Cure([source], verifiers=[judge], languages=languages)
     result = evaluate(cure, [{"id": "judge", "lang": "en", "text": "Water is hot",
                              "expect": "UNKNOWN", "rule_min": "exact", "category": "unseen"}])
@@ -271,7 +272,7 @@ def test_evaluator_saves_and_prints_fake_model_calls_and_guard_reasons(tmp_path,
         return json.dumps({"same_subject": True, "same_property": True,
                            "relation": "CONTRADICTS" if inverted else "EQUIVALENT"})
     monkeypatch.setattr(run_eval, "OpenAICompatClient", lambda **kwargs: CallableLLM(respond))
-    monkeypatch.setattr(run_eval.CureConfig, "from_env", classmethod(lambda cls: CureConfig()))
+    monkeypatch.setattr(run_eval.CureConfig, "from_env", classmethod(lambda cls: CureConfig(judge_mode="legacy")))
     output = tmp_path / "fake_results.json"
     assert run_eval.main(["--kb", "knowledge/base", "--judge", "--dataset", str(path),
                           "--output", str(output)]) == 0
@@ -292,7 +293,8 @@ def test_evaluator_stats_are_per_run_and_include_failed_calls(languages):
     source._initialize([Evidence("hot", "Fire is hot", "fake", meta={"lang": "en"})], languages)
     replies = iter(['{"verdict":"SUPPORTED","evidence_id":"hot"}',
                     '{"same_subject":true,"same_property":true,"relation":"EQUIVALENT"}'])
-    judge = LLMJudgeVerifier(CallableLLM(lambda messages, **opts: next(replies)), languages)
+    judge = LLMJudgeVerifier(CallableLLM(lambda messages, **opts: next(replies)), languages,
+                             CureConfig(judge_mode="legacy"))
     cure = Cure([source], verifiers=[judge], languages=languages)
     polarity = {"id": "polarity", "lang": "en", "text": "Fire is not hot",
                 "expect": "UNKNOWN", "rule_min": "exact", "category": "guard"}
@@ -318,7 +320,7 @@ def test_src_policy_is_data_driven():
     # The root package must not shadow src, even without editable installation.
     import hallucination_cure
     assert Path(hallucination_cure.__file__).resolve().is_relative_to(ROOT / "src")
-    assert hallucination_cure.__version__ == "0.2.0" and hallucination_cure.__author__ == "dany"
+    assert hallucination_cure.__version__ == "0.3.0" and hallucination_cure.__author__ == "dany"
     forbidden_strings = ["localhost", "gpt-", "/Users/"]
     for path in (ROOT / "src").rglob("*.py"):
         text = path.read_text()
@@ -341,7 +343,7 @@ def test_packaging_contract():
     data = {section: {key: ast.literal_eval(value) for key, value in parser[section].items()
                       if key != "authors"} for section in parser.sections()}
     project = data["project"]
-    assert project["name"] == "hallucination-cure" and project["version"] == "0.2.0"
+    assert project["name"] == "hallucination-cure" and project["version"] == "0.3.0"
     assert project["dependencies"] == [] and project["requires-python"] == ">=3.10"
     assert data["project.scripts"]["hallucination-cure"] == "hallucination_cure.cli:main"
     assert "data/lang/*.json" in data["tool.setuptools.package-data"]["hallucination_cure"]
@@ -357,4 +359,4 @@ def test_python39_single_child_resources(monkeypatch):
     monkeypatch.setattr(config.resources, "files", lambda package: SingleChildPath(ROOT / "src/hallucination_cure"))
     assert LanguageManager().get("ko") is not None
     assert StyleSignalDetector().detect("always", "en")["signals"]
-    assert LLMJudgeVerifier(None).prompt
+    assert LLMJudgeVerifier(None, config=CureConfig(judge_mode="legacy")).prompt

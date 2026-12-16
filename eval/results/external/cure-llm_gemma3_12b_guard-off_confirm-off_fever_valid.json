@@ -1,0 +1,7048 @@
+{
+  "meta": {
+    "method": "cure-llm",
+    "name": "cure-llm_gemma3_12b_guard-off_confirm-off",
+    "dataset": "fever",
+    "split": "valid",
+    "sample_file": "fever_valid_seed13_n2000.json",
+    "n": 300,
+    "sample_n": 2000,
+    "limited": true,
+    "sample_seed": 13,
+    "source_count": 15935,
+    "source_files": [
+      {
+        "file": "copenlu__fever_gold_evidence/valid.jsonl",
+        "sha256": "5da0ccc0ccf77f974611de13f8aac6f78c6bba6293912835099eb6029baa85d9"
+      }
+    ],
+    "threshold": null,
+    "device": null,
+    "versions": {
+      "python": "3.11.17",
+      "hallucination_cure": "0.2.0"
+    },
+    "batch_size": null,
+    "data_load_seconds": 0.06468133302405477,
+    "scorer_setup_seconds": 0.00022924994118511677,
+    "limitations": [
+      "문항별 제공 근거만 참으로 간주한다. 검색 성능이나 실제 세계의 진위를 평가하지 않는다.",
+      "언어·데이터셋별 성능이며 서로 다른 데이터셋의 점수를 직접 비교할 수 없다.",
+      "95% CI는 문항 단위 iid 부트스트랩이다. 관련 문항의 군집 의존성은 반영하지 않는다.",
+      "시간은 워밍업 없는 문항별 생성·판정 시간이며 파일 읽기·모델 초기화·지표 계산은 별도다.",
+      "문턱 옵션은 Cure에 적용하지 않는다. 구조 confidence는 확률이 아니다.",
+      "구조 판정 후 문항별 근거의 앞 최대 5개를 LLM 판정기에 제공한다. 임베딩 재정렬은 사용하지 않는다.",
+      "로컬 모델 한 종류·표본 일부·프롬프트 한 가지로 얻은 결과는 다른 모델·전체 모집단·프롬프트로 일반화할 수 없다.",
+      "모델 오류가 한 번이라도 난 문항은 전체 UNKNOWN으로 처리한다. 오류 메시지와 원시 응답은 저장하지 않는다.",
+      "문턱·장치·배치 옵션은 LLM 방법에 적용하지 않는다. 모델 실행 장치는 서버 설정을 따른다."
+    ],
+    "claim_count_total": 312,
+    "claim_count_distribution": {
+      "1": 292,
+      "2": 4,
+      "3": 4
+    },
+    "multi_claim_items": 8,
+    "zero_claim_items": 0,
+    "setup_seconds": 0.14276257751043886,
+    "check_seconds": 212.48840025416575,
+    "index_seconds": 0.011507163988426328,
+    "index_timing": "StructuralVerifier.rebuild (included in check_seconds)",
+    "model": "gemma3:12b",
+    "llm_local": true,
+    "llm_timeout": 60,
+    "model_calls": 310,
+    "decisions_by_verifier": {
+      "structural": 0,
+      "llm_judge": 183,
+      "none": 117
+    },
+    "guard_reason_counts": {},
+    "model_error": 0,
+    "model_error_counts": {
+      "format_error": 0,
+      "request_error": 0,
+      "timeout": 0
+    },
+    "judge_guard": "off",
+    "judge_confirm": false,
+    "retrieval_k": 5,
+    "metrics_seconds": 0.018418791936710477
+  },
+  "metrics": {
+    "n": 300,
+    "confusion_matrix": {
+      "TRUE": {
+        "TRUE": 89,
+        "FALSE": 0,
+        "UNKNOWN": 6
+      },
+      "FALSE": {
+        "TRUE": 10,
+        "FALSE": 63,
+        "UNKNOWN": 30
+      },
+      "UNKNOWN": {
+        "TRUE": 17,
+        "FALSE": 4,
+        "UNKNOWN": 81
+      }
+    },
+    "confusion_axes": {
+      "rows": "expect",
+      "columns": "actual"
+    },
+    "label_distribution": {
+      "UNKNOWN": 102,
+      "TRUE": 95,
+      "FALSE": 103
+    },
+    "outcomes": {
+      "correct": 233,
+      "withheld": 36,
+      "opposite": 31
+    },
+    "accuracy": 0.7766666666666666,
+    "coverage": 0.61,
+    "risk": 0.16939890710382513,
+    "total_seconds": 212.63784023420885,
+    "mean_seconds_per_item": 0.7087928007806962,
+    "mean_seconds_per_decided_item": 0.6819514157148739,
+    "ci95": {
+      "method": "item_percentile",
+      "confidence": 0.95,
+      "iterations": 1000,
+      "seed": 13,
+      "accuracy": {
+        "low": 0.7299166666666667,
+        "high": 0.8233333333333334,
+        "defined_resamples": 1000
+      },
+      "coverage": {
+        "low": 0.56,
+        "high": 0.6666666666666666,
+        "defined_resamples": 1000
+      },
+      "risk": {
+        "low": 0.11796926635822869,
+        "high": 0.22658261057440038,
+        "defined_resamples": 1000
+      }
+    }
+  },
+  "sweep": [],
+  "rows": [
+    {
+      "id": "0e598ed22ba4f63f7a29ea15046dfb14",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.002349124988541007,
+      "check_seconds": 0.6689053330337629,
+      "index_seconds": 6.675010081380606e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6712847499875352
+    },
+    {
+      "id": "082d28c418afcc79faea3c0956d77507",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004932909505441785,
+      "check_seconds": 0.6181421250803396,
+      "index_seconds": 4.324992187321186e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6186626249691471
+    },
+    {
+      "id": "123dc266e9044588b471cefc82aae0ff",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004510829458013177,
+      "check_seconds": 0.6948900839779526,
+      "index_seconds": 2.4833017960190773e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6953672079835087
+    },
+    {
+      "id": "9cf7ca611d59abf6a4d7e91be03f1547",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005305840168148279,
+      "check_seconds": 0.6965336250141263,
+      "index_seconds": 3.4791999496519566e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6970954590942711
+    },
+    {
+      "id": "4bd14722ac3fde00e6b346bc6e68d736",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 4,
+      "claim_count": 1,
+      "setup_seconds": 0.0005762910004705191,
+      "check_seconds": 0.7435449589975178,
+      "index_seconds": 0.00014100002590566874,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7441471249330789
+    },
+    {
+      "id": "259f56a3e8cf4eccd3560bddadd4048e",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00047270802315324545,
+      "check_seconds": 0.6328680840088055,
+      "index_seconds": 2.2332998923957348e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6333695830544457
+    },
+    {
+      "id": "ddea627bf248bb28dc68ae02b501c88b",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004877080209553242,
+      "check_seconds": 0.6440884169423953,
+      "index_seconds": 3.116601146757603e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6445967080071568
+    },
+    {
+      "id": "9b4f2c63a71273de891d2e30c71ad317",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000454624998383224,
+      "check_seconds": 0.6290636248886585,
+      "index_seconds": 2.5666900910437107e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.629541291971691
+    },
+    {
+      "id": "88b675642d3f41ce5b3138541809b6c2",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00041416706517338753,
+      "check_seconds": 0.7120722079416737,
+      "index_seconds": 4.0082959458231926e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7125035830540583
+    },
+    {
+      "id": "17615bd92a7205f5151a76dff35b8a06",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003673749743029475,
+      "check_seconds": 0.7137818749761209,
+      "index_seconds": 2.4084001779556274e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7141680000349879
+    },
+    {
+      "id": "ed291820d0a44e94c184718974d87a24",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004574169870465994,
+      "check_seconds": 0.6512019170913845,
+      "index_seconds": 4.783400800079107e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6516789169982076
+    },
+    {
+      "id": "cf56ba49b80aa17c0f0913eb119e22e1",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000449791899882257,
+      "check_seconds": 0.6493558750953525,
+      "index_seconds": 3.370794001966715e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6498246249975637
+    },
+    {
+      "id": "1afa1c7c748feb2cde50fa513f78c614",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043820799328386784,
+      "check_seconds": 0.6654102079337463,
+      "index_seconds": 2.9542017728090286e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6658695410005748
+    },
+    {
+      "id": "622c0f2b76d2e1d3c04cd5ad438418c0",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 2,
+      "setup_seconds": 0.00041779107414186,
+      "check_seconds": 1.4287556249182671,
+      "index_seconds": 2.050003968179226e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0,
+          0.0
+        ]
+      },
+      "model_calls": 2,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 1.4291943750577047
+    },
+    {
+      "id": "27676c0d9c9794f60302004a4a3652e6",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00039916601963341236,
+      "check_seconds": 0.7223404590040445,
+      "index_seconds": 2.508307807147503e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7227997080190107
+    },
+    {
+      "id": "dce083f338760da69a0c2f61a52b948d",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004928330890834332,
+      "check_seconds": 0.7255066669313237,
+      "index_seconds": 2.975005190819502e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7260187080828473
+    },
+    {
+      "id": "af0589d2b4a72b86752eee59d8403483",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004036249592900276,
+      "check_seconds": 0.6758526670746505,
+      "index_seconds": 3.591598942875862e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.676275625010021
+    },
+    {
+      "id": "fc668627e1a350426bb6ba00b852ebd3",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00038129196036607027,
+      "check_seconds": 0.6714171660132706,
+      "index_seconds": 6.458396092057228e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6718217079760507
+    },
+    {
+      "id": "a24c4d5366970f93d47faeb9e10c7025",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005409999284893274,
+      "check_seconds": 0.6781350000528619,
+      "index_seconds": 3.679096698760986e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.678706374950707
+    },
+    {
+      "id": "bd6e727a8497f149353f4b9652cdcb2b",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006280409870669246,
+      "check_seconds": 0.7907776249339804,
+      "index_seconds": 0.00012770795729011297,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7914325409801677
+    },
+    {
+      "id": "e89555035e71b05b81f35882020c23dd",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005559170385822654,
+      "check_seconds": 0.6604088749736547,
+      "index_seconds": 2.4333014152944088e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6609902500640601
+    },
+    {
+      "id": "03f87ea9a0187e40ceb40668aad02798",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005282500060275197,
+      "check_seconds": 0.652491332963109,
+      "index_seconds": 5.9999991208314896e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6530454169260338
+    },
+    {
+      "id": "232534fa122dc9dbe6e3b1bd0fa7ab3a",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006273329490795732,
+      "check_seconds": 0.6718517920235172,
+      "index_seconds": 7.079192437231541e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6725022080354393
+    },
+    {
+      "id": "c072ba8572f82b738bc8b193525f8924",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004784580087289214,
+      "check_seconds": 0.721227541915141,
+      "index_seconds": 4.5791035518050194e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7217340829083696
+    },
+    {
+      "id": "baaf8c5ee292d1fcdc7656b9b3c7bd23",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006062500178813934,
+      "check_seconds": 0.6500298749888316,
+      "index_seconds": 4.475004971027374e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6506596669787541
+    },
+    {
+      "id": "a8243e70eee31595d99bc1c23b8870fc",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000557083054445684,
+      "check_seconds": 0.651656916947104,
+      "index_seconds": 4.383397754281759e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6522386249853298
+    },
+    {
+      "id": "e1e6e7b0f7e471d32bb18ee262dd0560",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000516457948833704,
+      "check_seconds": 0.6750747500918806,
+      "index_seconds": 5.2625080570578575e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6756137920310721
+    },
+    {
+      "id": "5c51cd4093aaf3263b5ddd4faa91d9a1",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004806669894605875,
+      "check_seconds": 5.9292069636285305e-05,
+      "index_seconds": 0.0,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 0,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.0005517500685527921
+    },
+    {
+      "id": "28ed23d1571a67322cfa11bc63f05315",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00033324991818517447,
+      "check_seconds": 0.6692182910628617,
+      "index_seconds": 5.4999953135848045e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6695722499862313
+    },
+    {
+      "id": "651fe439c46d953ed6d07914e2e745bf",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000390209024772048,
+      "check_seconds": 0.6655584160471335,
+      "index_seconds": 2.9375078156590462e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6659681670134887
+    },
+    {
+      "id": "f084425f889fcc076b64dd785556522a",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040033389814198017,
+      "check_seconds": 0.7262711660005152,
+      "index_seconds": 3.1041097827255726e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7266914589563385
+    },
+    {
+      "id": "7c92eb25a355532d46754ddef7e68d5a",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00044595799408853054,
+      "check_seconds": 0.6576292919926345,
+      "index_seconds": 3.941706381738186e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6580929999472573
+    },
+    {
+      "id": "267e686910354add422c2318324acd5d",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003951670369133353,
+      "check_seconds": 0.656311042024754,
+      "index_seconds": 2.116698306053877e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.656725125038065
+    },
+    {
+      "id": "82a68d2cf6926e681764180dd4c62659",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00042316701728850603,
+      "check_seconds": 0.6520912080304697,
+      "index_seconds": 2.65840208157897e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6525430829497054
+    },
+    {
+      "id": "86c475e5736d608ff9f9ed532c787f3f",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0006449170177802444,
+      "check_seconds": 0.6639445410110056,
+      "index_seconds": 0.00010800000745803118,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6646099169738591
+    },
+    {
+      "id": "3d134f20f4fbe6944fdfa9bbf8bbd4cf",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004355419659987092,
+      "check_seconds": 0.6568519580177963,
+      "index_seconds": 3.2082898542284966e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6573088750010356
+    },
+    {
+      "id": "959f31d88bdc5d96501fdf6b1015a497",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005074170185253024,
+      "check_seconds": 0.6562571659451351,
+      "index_seconds": 2.5165965780615807e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6567860000068322
+    },
+    {
+      "id": "e237277f88ae3d04f99182cf4f377421",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043712498154491186,
+      "check_seconds": 0.7348299999721348,
+      "index_seconds": 3.8125086575746536e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7352868329035118
+    },
+    {
+      "id": "35689e6626a1d52aaff49e8f97faf5fc",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004380829632282257,
+      "check_seconds": 0.6835306669818237,
+      "index_seconds": 2.2542080841958523e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.683990666992031
+    },
+    {
+      "id": "247e07132f277a223b78baa239d1dba7",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005026250146329403,
+      "check_seconds": 0.6866531670093536,
+      "index_seconds": 2.5999965146183968e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6871768339769915
+    },
+    {
+      "id": "1962bf56af69b3c5876f44cbb8f0afc5",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00041379197500646114,
+      "check_seconds": 0.6743668750859797,
+      "index_seconds": 4.604097921401262e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6748032079776749
+    },
+    {
+      "id": "902340c19d26804421684e7734809329",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004491250729188323,
+      "check_seconds": 0.7862488749669865,
+      "index_seconds": 6.874999962747097e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7867249170085415
+    },
+    {
+      "id": "83486c9f58b99edf6676a94280a0666d",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005326659884303808,
+      "check_seconds": 0.6743286669952795,
+      "index_seconds": 6.574997678399086e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6748825829708949
+    },
+    {
+      "id": "376debe83be3e0e6aa8c3a0b511b3edb",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004463329678401351,
+      "check_seconds": 0.7333376250462607,
+      "index_seconds": 1.6333069652318954e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7338082499336451
+    },
+    {
+      "id": "2308ece053c481923e137caf34ac86f1",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00046854198444634676,
+      "check_seconds": 0.6661264579743147,
+      "index_seconds": 2.133403904736042e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.666620249976404
+    },
+    {
+      "id": "87a1c16d675d3d4c06ff11093373bbda",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005541660357266665,
+      "check_seconds": 0.7430051249684766,
+      "index_seconds": 2.120796125382185e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7435805409913883
+    },
+    {
+      "id": "77e837348288c6220663cfcd00b9f708",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043416605331003666,
+      "check_seconds": 0.7474090839968994,
+      "index_seconds": 2.4292035959661007e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7478665410308167
+    },
+    {
+      "id": "7541555c98a9743aebb0f15f42ca158a",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004958329955115914,
+      "check_seconds": 0.7525099170161411,
+      "index_seconds": 2.4541979655623436e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7530271660070866
+    },
+    {
+      "id": "d2e4959bc24e5c3bd84c7ddb9fde1a4c",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045783305540680885,
+      "check_seconds": 0.7547829590039328,
+      "index_seconds": 3.545801155269146e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7552589169936255
+    },
+    {
+      "id": "27fcaf6fddd6e540cdefc9eef371632a",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00039604201447218657,
+      "check_seconds": 0.7539445420261472,
+      "index_seconds": 1.808302477002144e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7543642920209095
+    },
+    {
+      "id": "562dc4fe2bd4764e7244cd86c1b54041",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005492920754477382,
+      "check_seconds": 0.6800335419829935,
+      "index_seconds": 4.129100125283003e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6806029590079561
+    },
+    {
+      "id": "e16ae5a2663abc79720dd1c844989a59",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004303749883547425,
+      "check_seconds": 0.6744081670185551,
+      "index_seconds": 2.8667040169239044e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6748597089899704
+    },
+    {
+      "id": "b1b689cadd4a81a4a48b5efed32dd7b4",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045116699766367674,
+      "check_seconds": 0.7483174579683691,
+      "index_seconds": 3.391597419977188e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7487899579573423
+    },
+    {
+      "id": "43c469f4982a1fbbde02371c70a3bc68",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043637503404170275,
+      "check_seconds": 0.6839019999606535,
+      "index_seconds": 1.6125035472214222e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.684356875019148
+    },
+    {
+      "id": "7267854de75d5bb3b0ec9d484e2bc704",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004238330293446779,
+      "check_seconds": 0.742563333013095,
+      "index_seconds": 1.783308107405901e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7430063750362024
+    },
+    {
+      "id": "6ab05e7000cabe3d65133937ccaf7724",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00041274994146078825,
+      "check_seconds": 0.7460240829968825,
+      "index_seconds": 5.283299833536148e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7464553749887273
+    },
+    {
+      "id": "f95abb2c1bf9634b287eb25477cfc40f",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000408667023293674,
+      "check_seconds": 0.68153754202649,
+      "index_seconds": 2.7833040803670883e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6819629169767722
+    },
+    {
+      "id": "e731b1b817fda7885cdb5a6a0ffdf233",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003712499747052789,
+      "check_seconds": 0.6845337500562891,
+      "index_seconds": 3.487500362098217e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.684927333961241
+    },
+    {
+      "id": "85f1e3209f5b7b93b5045b2af6bfdf4a",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00046733301132917404,
+      "check_seconds": 0.6627980839693919,
+      "index_seconds": 4.8083020374178886e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6632849170127884
+    },
+    {
+      "id": "e625a5ea8c44f47c7ea7bd6ebe5998ce",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004819169407710433,
+      "check_seconds": 0.6769448750419542,
+      "index_seconds": 3.750005271285772e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6774454169208184
+    },
+    {
+      "id": "fa32d6bdd5dd1721e59b398a5b45c2be",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00038841692730784416,
+      "check_seconds": 0.6777800830313936,
+      "index_seconds": 4.6042026951909065e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6781873749569058
+    },
+    {
+      "id": "54f446072f88a949f72826d5bf19ba9a",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040379201527684927,
+      "check_seconds": 0.7226733750430867,
+      "index_seconds": 1.4041084796190262e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7230967500945553
+    },
+    {
+      "id": "8d11a506009e2cac4d4c493a870eff6e",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004431669367477298,
+      "check_seconds": 0.7241371250711381,
+      "index_seconds": 1.85410026460886e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7245988749200478
+    },
+    {
+      "id": "e28855713c9471a111cf9706289233a2",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003861250588670373,
+      "check_seconds": 0.7364049169700593,
+      "index_seconds": 3.0166003853082657e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7368100000312552
+    },
+    {
+      "id": "cd5d2b526a948ae2cf82b09ec4295f95",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004154159687459469,
+      "check_seconds": 0.6684185840422288,
+      "index_seconds": 2.770894207060337e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6688576659653336
+    },
+    {
+      "id": "5326cad2a423c352f32bb85d19120d60",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045608298387378454,
+      "check_seconds": 0.6930579170584679,
+      "index_seconds": 3.6665936931967735e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6935337500181049
+    },
+    {
+      "id": "31c1a12412f5eae3f594b1106a7b9cff",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004332909593358636,
+      "check_seconds": 0.6762265840079635,
+      "index_seconds": 3.666698466986418e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6766828750260174
+    },
+    {
+      "id": "5a39bcdf3a7f57c4b8787a604e50bef0",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0004920830251649022,
+      "check_seconds": 0.7567905830219388,
+      "index_seconds": 3.3958000130951405e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7573069160571322
+    },
+    {
+      "id": "3d291a9e91e84af82d4300f6d7f6b1ac",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005983329610899091,
+      "check_seconds": 0.6848807081114501,
+      "index_seconds": 2.775003667920828e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6855018750065938
+    },
+    {
+      "id": "0b761eb292a6a7cd1f73db8d910be4af",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00047804100904613733,
+      "check_seconds": 0.7097794170258567,
+      "index_seconds": 3.424996975809336e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.710280291037634
+    },
+    {
+      "id": "d467ed7fb3b9386464bee259001db338",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004746250342577696,
+      "check_seconds": 0.6943944169906899,
+      "index_seconds": 3.929098602384329e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6948923750314862
+    },
+    {
+      "id": "b248f18be0c72abbf0b8220b865bab64",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004972090246155858,
+      "check_seconds": 0.7697289580246434,
+      "index_seconds": 4.737498238682747e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7702479170402512
+    },
+    {
+      "id": "379f95fc42feec1a62ea49bfa4fadf58",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005376660265028477,
+      "check_seconds": 0.724804750061594,
+      "index_seconds": 5.0875009037554264e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7253634160151705
+    },
+    {
+      "id": "e1b81987a0f478f4e7acb79125582950",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004925410030409694,
+      "check_seconds": 0.7021528749028221,
+      "index_seconds": 3.4791999496519566e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7026665830053389
+    },
+    {
+      "id": "adb90c2de00cd25e0edc43adb9bf6cde",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004129160661250353,
+      "check_seconds": 0.6762860839953646,
+      "index_seconds": 3.175006713718176e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.676717875059694
+    },
+    {
+      "id": "470396e9e4d319ceeddeedb4811e0e30",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040499994065612555,
+      "check_seconds": 0.6731572500430048,
+      "index_seconds": 4.1458988562226295e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6735829999670386
+    },
+    {
+      "id": "88181fd383b967de08c092938e1e9023",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040733302012085915,
+      "check_seconds": 0.7375986250117421,
+      "index_seconds": 3.112491685897112e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7380258330376819
+    },
+    {
+      "id": "9ade04183f516ceb361d2af4194a8ac5",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 3,
+      "setup_seconds": 0.0004172499757260084,
+      "check_seconds": 1.986418667016551,
+      "index_seconds": 3.666698466986418e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "model_calls": 3,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 1.986861624987796
+    },
+    {
+      "id": "eb55fbdc7014cef705710d55217cc3ba",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004498750204220414,
+      "check_seconds": 0.7359726249706,
+      "index_seconds": 4.133302718400955e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7364415420452133
+    },
+    {
+      "id": "2752c8279fdc754cc593cb7427102136",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004184580175206065,
+      "check_seconds": 0.6650115839438513,
+      "index_seconds": 3.845803439617157e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6654484580503777
+    },
+    {
+      "id": "d2ca6653b0e672973e08fb9e04e20685",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003865420585498214,
+      "check_seconds": 0.6613827500259504,
+      "index_seconds": 2.4333945475518703e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6617887089960277
+    },
+    {
+      "id": "d92659ede2c9ad677f3d397641111f55",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00039554189424961805,
+      "check_seconds": 0.8365663330769166,
+      "index_seconds": 5.641707684844732e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.8369869579328224
+    },
+    {
+      "id": "ebe70108940cb4546a29108d629f28fc",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005322910146787763,
+      "check_seconds": 0.6564363749930635,
+      "index_seconds": 3.287498839199543e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6569872499676421
+    },
+    {
+      "id": "7b868f2bf95810b4dbb239fc0215041f",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0003969579702243209,
+      "check_seconds": 0.6632222089683637,
+      "index_seconds": 4.879198968410492e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6636382079450414
+    },
+    {
+      "id": "604264fc2b933f42923805419e55fbfa",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004070830764248967,
+      "check_seconds": 0.7305958329234272,
+      "index_seconds": 3.50000336766243e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7310212909942493
+    },
+    {
+      "id": "7a1ecb9eff8c2eadc1fddb0baf15954c",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003809999907389283,
+      "check_seconds": 0.7213798330631107,
+      "index_seconds": 1.2165983207523823e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7217802500817925
+    },
+    {
+      "id": "00e72a959299955a3b268d96dafdd5ff",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004457499599084258,
+      "check_seconds": 0.6787435839651152,
+      "index_seconds": 3.733392804861069e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.679206750006415
+    },
+    {
+      "id": "6218e218aac9ae0fd4acf401ed2f8c35",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003790410701185465,
+      "check_seconds": 0.7306659589521587,
+      "index_seconds": 2.337503246963024e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.731065750005655
+    },
+    {
+      "id": "46ad270ec0d3a0bf85c01415ac08495d",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004313749959692359,
+      "check_seconds": 0.7326255419757217,
+      "index_seconds": 2.1707965061068535e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7330749169923365
+    },
+    {
+      "id": "76fec9bb6295704986d29075aabed9f1",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003921670140698552,
+      "check_seconds": 0.6667819579597563,
+      "index_seconds": 2.9333983547985554e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6671947919530794
+    },
+    {
+      "id": "806eea4da94fbf725fb5bbaa7dfcf903",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040058395825326443,
+      "check_seconds": 0.6599587079836056,
+      "index_seconds": 1.6625039279460907e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6603778339922428
+    },
+    {
+      "id": "d307e9c876c976647ede8e910ef30df1",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000414749956689775,
+      "check_seconds": 0.7293299590237439,
+      "index_seconds": 1.670804340392351e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.729763749986887
+    },
+    {
+      "id": "b81e08479669e77803addca3b9940e36",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 2,
+      "setup_seconds": 0.0004219579277560115,
+      "check_seconds": 1.4654256249777973,
+      "index_seconds": 3.370794001966715e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0,
+          0.0
+        ]
+      },
+      "model_calls": 2,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 1.4658683749148622
+    },
+    {
+      "id": "bf15ea191cb30d7c541c40fd8ed6c292",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00042645796202123165,
+      "check_seconds": 0.6779690829571337,
+      "index_seconds": 2.4209031835198402e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6784169159363955
+    },
+    {
+      "id": "4f9bdb3cfdb5c38c39414e4658c1b2a5",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004252500366419554,
+      "check_seconds": 0.6736481670523062,
+      "index_seconds": 1.779093872755766e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.674094167072326
+    },
+    {
+      "id": "62b872b702debc3dd07a111773dd05f4",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043537491001188755,
+      "check_seconds": 0.6542722500162199,
+      "index_seconds": 3.0374969355762005e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6547257909551263
+    },
+    {
+      "id": "eb384af117f6427842a64d72af225225",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004001249326393008,
+      "check_seconds": 0.7214879579842091,
+      "index_seconds": 2.1333922632038593e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7219088749261573
+    },
+    {
+      "id": "2e62c7847103e07c3e761ac50718e2ec",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045170902740210295,
+      "check_seconds": 0.6485777080524713,
+      "index_seconds": 4.191603511571884e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6490522919921204
+    },
+    {
+      "id": "2e12593e54af9257ce5a613202f2e551",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004297079285606742,
+      "check_seconds": 0.7223565420135856,
+      "index_seconds": 3.466603811830282e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7228124159155414
+    },
+    {
+      "id": "bff7116220df826d446a68c1de887361",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005816660122945905,
+      "check_seconds": 0.7236549999797717,
+      "index_seconds": 2.9125018045306206e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7242577499710023
+    },
+    {
+      "id": "dd980ec22bbb8969347f90f1a2c9defd",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000470208004117012,
+      "check_seconds": 0.7248963750898838,
+      "index_seconds": 4.2584026232361794e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7253870409913361
+    },
+    {
+      "id": "3b32ea46a3a349e33425d83e48490b04",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004262080183252692,
+      "check_seconds": 0.6684899589745328,
+      "index_seconds": 2.0249979570508003e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6689376250142232
+    },
+    {
+      "id": "f9173dff49a16ce30e425360bc2e32a9",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043341703712940216,
+      "check_seconds": 0.6703439579578117,
+      "index_seconds": 3.2957992516458035e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6707975419703871
+    },
+    {
+      "id": "7f56265c9e794e2c9a85c8b2217678f2",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004277910338714719,
+      "check_seconds": 0.713725583977066,
+      "index_seconds": 1.750001683831215e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7141744160326198
+    },
+    {
+      "id": "add90c1b78e784416fec4f01f1245b38",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004300830187276006,
+      "check_seconds": 0.7140590000199154,
+      "index_seconds": 2.8833048418164253e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.714508333010599
+    },
+    {
+      "id": "68ff54f97b417957f3cdbba079964210",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00042529101483523846,
+      "check_seconds": 0.6409472089726478,
+      "index_seconds": 1.8749968148767948e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6413924579974264
+    },
+    {
+      "id": "d3d3e67345366d62ecf2eb410cafcd34",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00044354191049933434,
+      "check_seconds": 0.6665684160543606,
+      "index_seconds": 2.6250025257468224e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6670328329782933
+    },
+    {
+      "id": "a344b9ef7c3233acf32aa53bddd63648",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004421250196173787,
+      "check_seconds": 0.6594435829902068,
+      "index_seconds": 1.616694498807192e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6599064159672707
+    },
+    {
+      "id": "a739e1e490eff5f818ba412b2caad395",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004266670439392328,
+      "check_seconds": 0.6479421659605578,
+      "index_seconds": 3.408303018659353e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6483882080065086
+    },
+    {
+      "id": "9ea393f89b237a06efba1b95040a0026",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004274159437045455,
+      "check_seconds": 0.6437963340431452,
+      "index_seconds": 3.241701051592827e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6442446659784764
+    },
+    {
+      "id": "ba9852f7ebd8b63343416c238ee4aa5d",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004448750987648964,
+      "check_seconds": 0.6420305829960853,
+      "index_seconds": 3.116601146757603e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6424947080668062
+    },
+    {
+      "id": "2e03734f203580d074d553a5bfe5e23b",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00039320799987763166,
+      "check_seconds": 0.6433660830371082,
+      "index_seconds": 3.312493208795786e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6437820410355926
+    },
+    {
+      "id": "0bdf882fc348e5945d7b435f278a01aa",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004902919754385948,
+      "check_seconds": 0.7123327919980511,
+      "index_seconds": 4.741607699543238e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7128433749312535
+    },
+    {
+      "id": "b0a387009db47f236d5e2a293d3e2a07",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00042820803355425596,
+      "check_seconds": 0.6513280419167131,
+      "index_seconds": 5.970895290374756e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6517786249751225
+    },
+    {
+      "id": "ce333acbc4f964303dc26d8139fb546f",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 3,
+      "claim_count": 1,
+      "setup_seconds": 0.00048649997916072607,
+      "check_seconds": 0.7593511670129374,
+      "index_seconds": 6.916699931025505e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7598581250058487
+    },
+    {
+      "id": "71d324c54be081ff9e012f5e9895728b",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004040419589728117,
+      "check_seconds": 0.6376774170203134,
+      "index_seconds": 2.316699828952551e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.638105959049426
+    },
+    {
+      "id": "6545af3b9c702bd3177b64482e82748c",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005009579472243786,
+      "check_seconds": 0.6310048750601709,
+      "index_seconds": 2.8542010113596916e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6315256248926744
+    },
+    {
+      "id": "8688067179c71a8570e655a09150f099",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00044249999336898327,
+      "check_seconds": 0.6994236250175163,
+      "index_seconds": 1.1041993275284767e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6998855409910902
+    },
+    {
+      "id": "1465858f408472d3fff75a8f6f0bc1b7",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 2,
+      "setup_seconds": 0.00042449997272342443,
+      "check_seconds": 1.3457292079692706,
+      "index_seconds": 2.8250040486454964e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0,
+          0.0
+        ]
+      },
+      "model_calls": 2,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 1.3461732079740614
+    },
+    {
+      "id": "967ea38f468059a362b74ae7c6f798d5",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00042862503323704004,
+      "check_seconds": 0.6551965000107884,
+      "index_seconds": 5.495804361999035e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6556422089925036
+    },
+    {
+      "id": "bec6191c9eed11e52c29e536007ae93f",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00038058299105614424,
+      "check_seconds": 0.7167789170052856,
+      "index_seconds": 2.5124987587332726e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7171782910590991
+    },
+    {
+      "id": "40bdd294089d6928f73095151dde1369",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003606670070439577,
+      "check_seconds": 0.6547772500198334,
+      "index_seconds": 4.1584018617868423e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6551573330070823
+    },
+    {
+      "id": "af46561df5eb75b334ed182720110588",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00042579194996505976,
+      "check_seconds": 0.677409666008316,
+      "index_seconds": 5.208293441683054e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.677858707960695
+    },
+    {
+      "id": "d3bd5807867cf5e4ea466b289b11d1f7",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00043408293277025223,
+      "check_seconds": 0.6486451250966638,
+      "index_seconds": 5.008396692574024e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6491010000463575
+    },
+    {
+      "id": "031478814d5a9ac1fe41d824dcabf698",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004189580213278532,
+      "check_seconds": 0.6388743750285357,
+      "index_seconds": 1.8291990272700787e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6393139159772545
+    },
+    {
+      "id": "2f219e2cc145196a09f7d0481971456f",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003933339612558484,
+      "check_seconds": 0.6493103749817237,
+      "index_seconds": 1.3666925951838493e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6497338339686394
+    },
+    {
+      "id": "25bc64e283801ac28acb9a864aa7feea",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006524169584736228,
+      "check_seconds": 0.654382458073087,
+      "index_seconds": 5.862489342689514e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6550555829890072
+    },
+    {
+      "id": "77b5a8392d47b51d3b59d3eee44fddf6",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004885829985141754,
+      "check_seconds": 0.6964757919777185,
+      "index_seconds": 3.195903263986111e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.6969822499668226
+    },
+    {
+      "id": "44944ef44dbc246626e1b11495d173a1",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003902500029653311,
+      "check_seconds": 0.6972843749681488,
+      "index_seconds": 2.0541949197649956e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6976959588937461
+    },
+    {
+      "id": "d729106439852fdae6dd62f1259a9b54",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004229169571772218,
+      "check_seconds": 0.6392085830448195,
+      "index_seconds": 2.5417073629796505e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6396485000150278
+    },
+    {
+      "id": "6b05305031272692b0d1e73f2e9593fa",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003926670178771019,
+      "check_seconds": 0.6396453330526128,
+      "index_seconds": 2.1709012798964977e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6400563330389559
+    },
+    {
+      "id": "0feea933cf9b66dcb6e4cb505e0d5e72",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003695420455187559,
+      "check_seconds": 0.7146764579229057,
+      "index_seconds": 2.0209001377224922e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7150690000271425
+    },
+    {
+      "id": "5dec4d8a42881ab1c130fbbb21dbb504",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004848750540986657,
+      "check_seconds": 0.7160052499966696,
+      "index_seconds": 2.3582950234413147e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7165092080831528
+    },
+    {
+      "id": "4e9a5026ce10ca71e6f1c4385f47fa9d",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003862500889226794,
+      "check_seconds": 0.6504724998958409,
+      "index_seconds": 2.38749198615551e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6508806670317426
+    },
+    {
+      "id": "77aa60366f9e2938d108ff02db1accae",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045950000640004873,
+      "check_seconds": 0.7268208749592304,
+      "index_seconds": 2.7291011065244675e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7273003340233117
+    },
+    {
+      "id": "d29ca7d0bfc4b6a14a336b76e635f787",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004354169359430671,
+      "check_seconds": 0.674949457985349,
+      "index_seconds": 2.4582957848906517e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6754042499233037
+    },
+    {
+      "id": "f9c85a673fb5fe69162cfe249faa004e",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003975830040872097,
+      "check_seconds": 0.735278542037122,
+      "index_seconds": 3.8041966035962105e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.735695332987234
+    },
+    {
+      "id": "79c2b3a6b007e15cf6e4c22663189611",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00036183407064527273,
+      "check_seconds": 0.7418857499724254,
+      "index_seconds": 5.2875024266541004e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.74226779199671
+    },
+    {
+      "id": "82dd648a3bf5507d563be03de9a76c89",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00041550002060830593,
+      "check_seconds": 0.6571392919868231,
+      "index_seconds": 1.3625016435980797e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6575732920318842
+    },
+    {
+      "id": "1516970076cf70168dd4c1fcc1d033c2",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000407584011554718,
+      "check_seconds": 0.664937499910593,
+      "index_seconds": 3.7125078961253166e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6653641249286011
+    },
+    {
+      "id": "50437864b6b8d3a37fc0b713686aa1c9",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00042887497693300247,
+      "check_seconds": 0.669959207996726,
+      "index_seconds": 5.8957957662642e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6704095830209553
+    },
+    {
+      "id": "9bc5b4a670a19716c0e14156f5bbabeb",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00044216704554855824,
+      "check_seconds": 0.675787957967259,
+      "index_seconds": 4.537496715784073e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6762487080413848
+    },
+    {
+      "id": "5f7cedc168f459137a0271284e1ac60e",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040204194374382496,
+      "check_seconds": 0.734040042036213,
+      "index_seconds": 4.070799332112074e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7344606249826029
+    },
+    {
+      "id": "d0dbd4a0e072da11bd985fc8a5d733e1",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00042341602966189384,
+      "check_seconds": 0.6635210419772193,
+      "index_seconds": 2.5082961656153202e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6639667080016807
+    },
+    {
+      "id": "0a4460f1955ccf74f9f1e96d451eda5b",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043820799328386784,
+      "check_seconds": 0.7342997919768095,
+      "index_seconds": 2.7916044928133488e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7347549579571933
+    },
+    {
+      "id": "096bfe619f65dbaa5624e6df2d3c4701",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00037816690746694803,
+      "check_seconds": 0.7719517080113292,
+      "index_seconds": 6.0832942835986614e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7723480419954285
+    },
+    {
+      "id": "0cfbca51873b1d746faa4868273a0d28",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0004105420084670186,
+      "check_seconds": 0.6821260000579059,
+      "index_seconds": 5.6999968364834785e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6825556670082733
+    },
+    {
+      "id": "43f26dc2e1843a357ad94ae4f9ed2479",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004030829295516014,
+      "check_seconds": 0.7287929580779746,
+      "index_seconds": 5.300005432218313e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7292146249674261
+    },
+    {
+      "id": "5dafbdb989c24bc7530a184a51c59f7f",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00038908293936401606,
+      "check_seconds": 0.723227750044316,
+      "index_seconds": 2.62079993262887e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7236357909860089
+    },
+    {
+      "id": "0b8838ef5824ad5e35145587dc101588",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040412507951259613,
+      "check_seconds": 0.6756338339764625,
+      "index_seconds": 2.2875028662383556e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6760624169837683
+    },
+    {
+      "id": "ad20ed05e6d18122ebdd72f67b513181",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004929580027237535,
+      "check_seconds": 0.6632744999369606,
+      "index_seconds": 4.63330652564764e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6637878749752417
+    },
+    {
+      "id": "f2244940dee4878f7cec6e7a95e0b4e2",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040604197420179844,
+      "check_seconds": 0.7268405000213534,
+      "index_seconds": 3.033294342458248e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7272652919637039
+    },
+    {
+      "id": "a1df63e9d29681f32e890dccb69f9bb9",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004029999254271388,
+      "check_seconds": 0.6614001670386642,
+      "index_seconds": 5.0666043534874916e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6618224589619786
+    },
+    {
+      "id": "c34b7ebfa4ad405816073d172f3b8b9e",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00039816705975681543,
+      "check_seconds": 0.673536290996708,
+      "index_seconds": 2.958404365926981e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6739531250204891
+    },
+    {
+      "id": "ce4b518d7cd0c4c04021df5fdb1c1795",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043395895045250654,
+      "check_seconds": 0.7305474580498412,
+      "index_seconds": 4.0665967389941216e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7310003750026226
+    },
+    {
+      "id": "53369ed38354a378a14d1444bf7d29a9",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003892079694196582,
+      "check_seconds": 0.6724213339621201,
+      "index_seconds": 2.01669754460454e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6728290419559926
+    },
+    {
+      "id": "d61190fc573c245143c2e8ac1591ad21",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004569590091705322,
+      "check_seconds": 0.6590139580657706,
+      "index_seconds": 3.866699989885092e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6594894590089098
+    },
+    {
+      "id": "de8d89ec52f2a376bb32178d3d842893",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004349170485511422,
+      "check_seconds": 0.6755132919643074,
+      "index_seconds": 2.762500662356615e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.675966167007573
+    },
+    {
+      "id": "1607e61ebfa2309a9fa9ddcef00dd28d",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00038841692730784416,
+      "check_seconds": 0.728900833055377,
+      "index_seconds": 3.1208968721330166e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7293084579287097
+    },
+    {
+      "id": "11e0bd4028238a190811e98bd1e37d04",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003867499763146043,
+      "check_seconds": 0.6615432919934392,
+      "index_seconds": 3.2374984584748745e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6619498750660568
+    },
+    {
+      "id": "3a147fab8b698a26b07619a631eb46a1",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004146669525653124,
+      "check_seconds": 0.7692712080897763,
+      "index_seconds": 8.362496737390757e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.7697048749541864
+    },
+    {
+      "id": "fc0f519782d391fdde79f96705ec724d",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0004152499604970217,
+      "check_seconds": 0.6797480420209467,
+      "index_seconds": 4.508404526859522e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6801827920135111
+    },
+    {
+      "id": "594366b183b44cfd2954e253395314c1",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040066707879304886,
+      "check_seconds": 0.727640499942936,
+      "index_seconds": 3.929203376173973e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7280608749715611
+    },
+    {
+      "id": "95ff3da5a51f7e013b3a811f90f777ca",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004181250697001815,
+      "check_seconds": 0.7270035420078784,
+      "index_seconds": 3.4041935577988625e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7274407090153545
+    },
+    {
+      "id": "280d288e1b01af3e326bbb52f10c4741",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003962500486522913,
+      "check_seconds": 0.6634031250141561,
+      "index_seconds": 2.516701351851225e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6638191660167649
+    },
+    {
+      "id": "7713884b40766b5aa8a60cbddafac35f",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00041800003964453936,
+      "check_seconds": 0.7364108749898151,
+      "index_seconds": 3.758305683732033e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7368508341023698
+    },
+    {
+      "id": "7a9ac1a122a198337ed7defc577b065a",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 3,
+      "setup_seconds": 0.00043237500358372927,
+      "check_seconds": 2.0585520839085802,
+      "index_seconds": 3.187498077750206e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "model_calls": 3,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 2.059006083989516
+    },
+    {
+      "id": "6b48dc035a4c2520e43db22ab0bbacb9",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045116699766367674,
+      "check_seconds": 0.7285957080312073,
+      "index_seconds": 1.5249941498041153e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7290794170694426
+    },
+    {
+      "id": "07b5961e8da487904138b776bb810be5",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000765250064432621,
+      "check_seconds": 0.6500674999551848,
+      "index_seconds": 5.508400499820709e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6508638339582831
+    },
+    {
+      "id": "db8d5e1a53af3318e5f2adc9e0a1b6f8",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000674291979521513,
+      "check_seconds": 0.635406875051558,
+      "index_seconds": 4.029099363833666e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6361180000239983
+    },
+    {
+      "id": "c6d4085aef565635ff17dfc7bc3be706",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007753749378025532,
+      "check_seconds": 0.6920368750579655,
+      "index_seconds": 5.416700150817633e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.6928398750023916
+    },
+    {
+      "id": "58cc7f4ae643e3d3c206e2de4a68125c",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006249999860301614,
+      "check_seconds": 0.6110660410486162,
+      "index_seconds": 5.891697946935892e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6117201660526916
+    },
+    {
+      "id": "4e62bed4317849c2906ca4245c3741a5",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006386250024661422,
+      "check_seconds": 0.6792258329223841,
+      "index_seconds": 5.2875024266541004e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6798944579204544
+    },
+    {
+      "id": "1c6fc90a4ee2d66ac562e652d081171d",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 3,
+      "claim_count": 1,
+      "setup_seconds": 0.0006894579855725169,
+      "check_seconds": 0.7243773329537362,
+      "index_seconds": 0.0001261659199371934,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7250984159763902
+    },
+    {
+      "id": "6eb2d76f0fd201d8c0404b115934941e",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006636671023443341,
+      "check_seconds": 0.6062171659432352,
+      "index_seconds": 5.933409556746483e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6069137500599027
+    },
+    {
+      "id": "6bc858338ecc78543c01f08ba8f9c6a3",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007031669374555349,
+      "check_seconds": 0.6253895830595866,
+      "index_seconds": 6.954197306185961e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6261222918983549
+    },
+    {
+      "id": "bdcd1d2cefd146db69e1e63ed0c79c70",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006499160081148148,
+      "check_seconds": 0.6727799589280039,
+      "index_seconds": 4.245794843882322e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.6734494579723105
+    },
+    {
+      "id": "9a07680fa7e3a22355a0f74ddd9f514b",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 3,
+      "setup_seconds": 0.0003969169920310378,
+      "check_seconds": 1.9667774999979883,
+      "index_seconds": 3.487500362098217e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "model_calls": 3,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 1.9672068749787286
+    },
+    {
+      "id": "ac1817ca5edb50371c8ecfe60b9a1dab",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007007920648902655,
+      "check_seconds": 0.6752264999086037,
+      "index_seconds": 1.962494570761919e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6759634170448408
+    },
+    {
+      "id": "99a4facf0d776ab7e36b14be9ff76335",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006621669745072722,
+      "check_seconds": 0.6272776660043746,
+      "index_seconds": 4.325003828853369e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6279697499703616
+    },
+    {
+      "id": "5f6f16feda442ca82788a8ad648101f4",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006603749934583902,
+      "check_seconds": 0.6096105839824304,
+      "index_seconds": 4.2792060412466526e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6103013749234378
+    },
+    {
+      "id": "602a1f1d871bf9d9f6dce41ae61c0a90",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006894159596413374,
+      "check_seconds": 0.6108185841003433,
+      "index_seconds": 5.245895590633154e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6115454159444198
+    },
+    {
+      "id": "5c05dce2adc9964ed7ab615a186a4e32",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007042499491944909,
+      "check_seconds": 0.6770845000864938,
+      "index_seconds": 3.6708079278469086e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.6778193330392241
+    },
+    {
+      "id": "944eebe7b3f123a896dc66e6914a0622",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006476660491898656,
+      "check_seconds": 0.628948833909817,
+      "index_seconds": 5.8125006034970284e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6296182910446078
+    },
+    {
+      "id": "9cd430f167a56188f18b3b1b851f0d44",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003982499474659562,
+      "check_seconds": 0.6809270840603858,
+      "index_seconds": 2.816703636199236e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6813619169406593
+    },
+    {
+      "id": "266adbcc52f542959fbfe83a69609577",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007279160199686885,
+      "check_seconds": 0.6348529589595273,
+      "index_seconds": 6.1208033002913e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.635609666001983
+    },
+    {
+      "id": "8a33bdcd6889f9f237b784a503f586e8",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006532500265166163,
+      "check_seconds": 0.6284861660096794,
+      "index_seconds": 4.454201553016901e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6291707910131663
+    },
+    {
+      "id": "79025297a182ab91bc2efb913af3fc7b",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007170831086114049,
+      "check_seconds": 0.6096264169318601,
+      "index_seconds": 3.6041950806975365e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6103737080702558
+    },
+    {
+      "id": "29e0229c43e05115a917500a4189ced1",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007019999902695417,
+      "check_seconds": 0.6253291670000181,
+      "index_seconds": 4.820793401449919e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6260599580127746
+    },
+    {
+      "id": "ee0955b4fcec548779078aaca80f2d2b",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006254169857129455,
+      "check_seconds": 0.6035346660064533,
+      "index_seconds": 3.900006413459778e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6041908749612048
+    },
+    {
+      "id": "520d6c2bdbc4b115ed68ff9d071db066",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006740830140188336,
+      "check_seconds": 0.6778396249283105,
+      "index_seconds": 7.408310193568468e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6785499580437317
+    },
+    {
+      "id": "27ac8dcd493a3c900d4c673dbc7dff8d",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006897499551996589,
+      "check_seconds": 0.6839337080018595,
+      "index_seconds": 5.16669824719429e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6846546250162646
+    },
+    {
+      "id": "fb97c712b3c9b05595bedd7a59b4c3b7",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006907079368829727,
+      "check_seconds": 0.6820745000150055,
+      "index_seconds": 2.2792024537920952e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6827969159930944
+    },
+    {
+      "id": "5078c556f9e7834a37a98fb8925d4356",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 3,
+      "claim_count": 1,
+      "setup_seconds": 0.0007322089513763785,
+      "check_seconds": 0.7883442080346867,
+      "index_seconds": 0.0001206250162795186,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7891057499218732
+    },
+    {
+      "id": "2d2742deb55a9506987072e75bd1aa2c",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006598749896511436,
+      "check_seconds": 0.6198760410770774,
+      "index_seconds": 4.8332964070141315e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6205670000053942
+    },
+    {
+      "id": "733f7a027e37f05ff0df7fc143769875",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006772500928491354,
+      "check_seconds": 0.6250144579680637,
+      "index_seconds": 4.895799793303013e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6257218330865726
+    },
+    {
+      "id": "2faadf1823df08c57e3d3708df2926f8",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 6,
+      "claim_count": 1,
+      "setup_seconds": 0.0006811670027673244,
+      "check_seconds": 0.8310289999935776,
+      "index_seconds": 0.00022562500089406967,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.8317437500227243
+    },
+    {
+      "id": "9afde7b6486570e461d93685e63751c7",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006660419749096036,
+      "check_seconds": 0.619545791996643,
+      "index_seconds": 3.591692075133324e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6202469589188695
+    },
+    {
+      "id": "937db62fe7a2270f7ea840bb60e9d0aa",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006765410071238875,
+      "check_seconds": 0.5931575419381261,
+      "index_seconds": 4.1416031308472157e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.5938664579298347
+    },
+    {
+      "id": "40db086b0235425bdcfe27ecae286d69",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007147500291466713,
+      "check_seconds": 0.5956276250071824,
+      "index_seconds": 3.3374992199242115e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.5963792090769857
+    },
+    {
+      "id": "5fa559a1a25fa575896ef50dfd0c0533",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007472089491784573,
+      "check_seconds": 0.6623206250369549,
+      "index_seconds": 4.379195161163807e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6630974169820547
+    },
+    {
+      "id": "b3ef8735ffe768600245328bd43ef40e",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007085419492796063,
+      "check_seconds": 0.6707910830155015,
+      "index_seconds": 2.8417096473276615e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6715355839114636
+    },
+    {
+      "id": "7fadaf345546340832400d7d30cb4d31",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 3,
+      "claim_count": 1,
+      "setup_seconds": 0.0007562499959021807,
+      "check_seconds": 0.7236796660581604,
+      "index_seconds": 0.00013941701035946608,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7244681660085917
+    },
+    {
+      "id": "1c5892a2a46bd5cefb272c54765830ea",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0006725830025970936,
+      "check_seconds": 0.61489225004334,
+      "index_seconds": 6.258301436901093e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6155969169922173
+    },
+    {
+      "id": "3a9459a24c8e99e457994b997873fc3b",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0007994159823283553,
+      "check_seconds": 0.6753955420572311,
+      "index_seconds": 7.858301978558302e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6762139580678195
+    },
+    {
+      "id": "90f539605bc110f64ce609e332024f6f",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003885420737788081,
+      "check_seconds": 0.6211700829444453,
+      "index_seconds": 2.8415932320058346e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.621579417027533
+    },
+    {
+      "id": "8ef41ec49c4f0c6ea22079fc8da17b5f",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004029589472338557,
+      "check_seconds": 0.6342436249833554,
+      "index_seconds": 2.520799171179533e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.63466724997852
+    },
+    {
+      "id": "840b83427cea728914fb4fcb66decaba",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00040983292274177074,
+      "check_seconds": 0.6575291249901056,
+      "index_seconds": 7.179100066423416e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.657960332930088
+    },
+    {
+      "id": "edb01ed1ec263eeb5139ff5358a4426a",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00038058299105614424,
+      "check_seconds": 0.6342265419661999,
+      "index_seconds": 3.4624943509697914e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6346276669064537
+    },
+    {
+      "id": "6460240f4053e42770de74e61ba5e1d9",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0004273329395800829,
+      "check_seconds": 0.6460072500631213,
+      "index_seconds": 6.454193498939276e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6464552079560235
+    },
+    {
+      "id": "cc9bfc161bda044004404a3c0660448e",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004854589933529496,
+      "check_seconds": 0.6413779580034316,
+      "index_seconds": 2.7207890525460243e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6418853749055415
+    },
+    {
+      "id": "351303df999f158894abcc55652c1d62",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004379999591037631,
+      "check_seconds": 0.6619857919868082,
+      "index_seconds": 2.7665984816849232e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6624427499482408
+    },
+    {
+      "id": "64c7b91e02de2a1c353debb753b1d430",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003842919832095504,
+      "check_seconds": 0.6655879580648616,
+      "index_seconds": 3.458408173173666e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.665993208065629
+    },
+    {
+      "id": "d0062e5182cbf3d7deac2a03d770c97f",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040208292193710804,
+      "check_seconds": 0.7218776670051739,
+      "index_seconds": 2.7916976250708103e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7222979159560055
+    },
+    {
+      "id": "db54e051c406fdc4ff07a3022956e1ee",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003855000250041485,
+      "check_seconds": 0.7231462500058115,
+      "index_seconds": 2.587493509054184e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7235536670777947
+    },
+    {
+      "id": "dba269ea6c92d56a97ea9687fde18e3c",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004734169924631715,
+      "check_seconds": 0.7241383329965174,
+      "index_seconds": 3.38749960064888e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7246303330175579
+    },
+    {
+      "id": "54c03f57096eec2c9f93ce897c1116e1",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045470893383026123,
+      "check_seconds": 0.6536884580273181,
+      "index_seconds": 2.7125002816319466e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6541628749109805
+    },
+    {
+      "id": "dd1bd3227cc29b05beb742f4dd0c3616",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045612500980496407,
+      "check_seconds": 0.7304930420359597,
+      "index_seconds": 5.212496034801006e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7309669579844922
+    },
+    {
+      "id": "8510fe4370a4f432f181c76581018ad3",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00039504095911979675,
+      "check_seconds": 0.7685447090771049,
+      "index_seconds": 7.645797450095415e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7689596250420436
+    },
+    {
+      "id": "44b591b20d1dbff501418c2c446b0333",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004515000618994236,
+      "check_seconds": 0.7234848749358207,
+      "index_seconds": 4.991702735424042e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7239565839990973
+    },
+    {
+      "id": "841691e4462f0428d7e4063fb3b4a800",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043354195076972246,
+      "check_seconds": 0.7224408329930156,
+      "index_seconds": 3.791600465774536e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7228940000059083
+    },
+    {
+      "id": "8a57c53de62b69165e5ca3d1f54755b4",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00039891700726002455,
+      "check_seconds": 0.6584974579745904,
+      "index_seconds": 3.116601146757603e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.658914832980372
+    },
+    {
+      "id": "39e2c346d921b1cf928c335de87aff04",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004070000723004341,
+      "check_seconds": 0.7232543750433251,
+      "index_seconds": 1.6625039279460907e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7236799170495942
+    },
+    {
+      "id": "f44b114fdd2005be5b148a9dc70e609e",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000396750052459538,
+      "check_seconds": 0.7311551249586046,
+      "index_seconds": 4.766695201396942e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7315722909988835
+    },
+    {
+      "id": "fa7b19968419707d7b17b35173a66737",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004218749236315489,
+      "check_seconds": 0.660448250011541,
+      "index_seconds": 5.108292680233717e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6608927919296548
+    },
+    {
+      "id": "6411cbdedf652d838de9071041aebad7",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005044159479439259,
+      "check_seconds": 0.6565617499873042,
+      "index_seconds": 3.7209014408290386e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6570879579521716
+    },
+    {
+      "id": "fbf1725fea50693e9ba7a022a0ddd27a",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0004455419257283211,
+      "check_seconds": 0.6760610420024022,
+      "index_seconds": 4.79590380564332e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6765258340165019
+    },
+    {
+      "id": "54c4f1a11a77b456a38e540862a08731",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 3,
+      "setup_seconds": 0.0003760830732062459,
+      "check_seconds": 2.2617537500336766,
+      "index_seconds": 7.499998901039362e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "model_calls": 3,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 2.2621503330301493
+    },
+    {
+      "id": "4a21559c7801f9f001f2b0cacac55e44",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000378540949895978,
+      "check_seconds": 0.7119015420321375,
+      "index_seconds": 2.720800694078207e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7123019580030814
+    },
+    {
+      "id": "016471264b34e4b7a063c9d96bd04925",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00042220891918987036,
+      "check_seconds": 0.7101990830851719,
+      "index_seconds": 2.13750172406435e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7106391669949517
+    },
+    {
+      "id": "dea389c776ddfb5a212e40ad5331ce2d",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003787908935919404,
+      "check_seconds": 0.7171571670332924,
+      "index_seconds": 1.191697083413601e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7175574579741806
+    },
+    {
+      "id": "5176dea19e4cfbadc472fb2417e6d648",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00041679199784994125,
+      "check_seconds": 0.6552328750258312,
+      "index_seconds": 2.9582995921373367e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6556687500560656
+    },
+    {
+      "id": "804e4e62c2068f6fbb795406402165b8",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004318340215831995,
+      "check_seconds": 0.6778777909930795,
+      "index_seconds": 2.3916014470160007e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6783283749828115
+    },
+    {
+      "id": "abb0b727bc8a032d6f01700ffc0f28ef",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043920904863625765,
+      "check_seconds": 0.732336416025646,
+      "index_seconds": 3.395893145352602e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7327927500009537
+    },
+    {
+      "id": "893cf6d0f47de05415f3b2ada0718f9b",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00037400005385279655,
+      "check_seconds": 0.7309709169203416,
+      "index_seconds": 3.204098902642727e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7313636670587584
+    },
+    {
+      "id": "2a6bf6ffc33e93110dba748708d55767",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00038049998693168163,
+      "check_seconds": 0.740365625009872,
+      "index_seconds": 5.870801396667957e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7407675000140443
+    },
+    {
+      "id": "4f19b1434b58f1d7ad370579d21d1769",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00041091698221862316,
+      "check_seconds": 0.6787762910826132,
+      "index_seconds": 2.8957962058484554e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6792264999821782
+    },
+    {
+      "id": "6a0e87cf8393c02bc7b88a00b6bad342",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0007046249229460955,
+      "check_seconds": 0.8287952920654789,
+      "index_seconds": 0.00011787493713200092,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.8295193338999525
+    },
+    {
+      "id": "112705dc5349f6c7610ba0706ac32b73",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040912500116974115,
+      "check_seconds": 0.6363165420480072,
+      "index_seconds": 2.1707965061068535e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6367468750104308
+    },
+    {
+      "id": "b136c0fca73820e59402ee4dbec91df0",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004425840452313423,
+      "check_seconds": 0.7102933330461383,
+      "index_seconds": 2.2999942302703857e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7107551670633256
+    },
+    {
+      "id": "e60dcc3bf8ce6d81b59640ca3d9867e3",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004218339454382658,
+      "check_seconds": 0.7117872079834342,
+      "index_seconds": 2.770894207060337e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.712228583986871
+    },
+    {
+      "id": "45057954aa349883bfcaf2e1c884bbcc",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004135419148951769,
+      "check_seconds": 0.7122461660765111,
+      "index_seconds": 2.2541964426636696e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7126777080120519
+    },
+    {
+      "id": "409601b7fbb8f748ecaad603f2330654",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00046624999959021807,
+      "check_seconds": 0.6653492079349235,
+      "index_seconds": 1.5749945305287838e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6658322919392958
+    },
+    {
+      "id": "4ad748375fd099e1dffeebc2ada85b3f",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00038608291652053595,
+      "check_seconds": 0.7336821670178324,
+      "index_seconds": 4.3082982301712036e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7340859159594402
+    },
+    {
+      "id": "5a025e48aa89f60307be95c8c828b809",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003814169904217124,
+      "check_seconds": 0.726224375073798,
+      "index_seconds": 3.0957977287471294e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7266249170061201
+    },
+    {
+      "id": "a4d10ef428406b6db173b2a44091c9d5",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004330830415710807,
+      "check_seconds": 0.6552640000591055,
+      "index_seconds": 2.504198346287012e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6557181250536814
+    },
+    {
+      "id": "52ae2c68f68c0b79b43a0815cd61f040",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00041083304677158594,
+      "check_seconds": 0.659161333926022,
+      "index_seconds": 1.8749968148767948e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6595912920311093
+    },
+    {
+      "id": "e0f23c947d89483be22c2201c7ea12d7",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003776670200750232,
+      "check_seconds": 0.6565430830232799,
+      "index_seconds": 3.041699528694153e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6569393750978634
+    },
+    {
+      "id": "a2ac08c807cf289fe2ba03cb657d8654",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 0,
+      "claim_count": 1,
+      "setup_seconds": 0.00041391595732420683,
+      "check_seconds": 6.812496576458216e-05,
+      "index_seconds": 1.2919772416353226e-06,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 0,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.0004909579874947667
+    },
+    {
+      "id": "c88b4bc92abf75fb08e23006185c5037",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000258082989603281,
+      "check_seconds": 0.6547507920768112,
+      "index_seconds": 3.5624951124191284e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6550265409750864
+    },
+    {
+      "id": "c8cd369f61b4f591c4e5667c82bee191",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003886249614879489,
+      "check_seconds": 0.727305916021578,
+      "index_seconds": 3.133295103907585e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7277126250555739
+    },
+    {
+      "id": "ed2c0ad573c199b98ca149fef20e68fe",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003797500394284725,
+      "check_seconds": 0.6763956249924377,
+      "index_seconds": 3.3084070309996605e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6767944579478353
+    },
+    {
+      "id": "49e24bb7006e5b49e8b063a674d47df2",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00044174992945045233,
+      "check_seconds": 0.7368207500549033,
+      "index_seconds": 4.0874932892620564e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7372831249376759
+    },
+    {
+      "id": "c25fbcd4299b7dcdc02d7eda5a69742a",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.000420666066929698,
+      "check_seconds": 0.6602733340114355,
+      "index_seconds": 4.829210229218006e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6607122080167755
+    },
+    {
+      "id": "6f7c47f1526c165f335975699506150a",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00038241699803620577,
+      "check_seconds": 0.6691873330855742,
+      "index_seconds": 2.4208100512623787e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6695908750407398
+    },
+    {
+      "id": "64cc5f74c79e50bdfd58769c11dd5436",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00039549998473376036,
+      "check_seconds": 0.7226393750170246,
+      "index_seconds": 3.999995533376932e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.723055874928832
+    },
+    {
+      "id": "84fa30ed6091064249badb9759c12e3f",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004419999895617366,
+      "check_seconds": 0.7187306249979883,
+      "index_seconds": 3.191595897078514e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7191966250538826
+    },
+    {
+      "id": "bff8c9b46637620c3edab558b60c1ed6",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005536660319194198,
+      "check_seconds": 0.6487043749075383,
+      "index_seconds": 5.766598042100668e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6492812499636784
+    },
+    {
+      "id": "84d78d11229b1f57fb57cc3bd9591937",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004960000514984131,
+      "check_seconds": 0.7148800839204341,
+      "index_seconds": 3.825000021606684e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7153975840192288
+    },
+    {
+      "id": "7caf7598c79b9060e94e2d6a7ffaebbf",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000457499991171062,
+      "check_seconds": 0.6341795830521733,
+      "index_seconds": 2.391706220805645e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6346637080423534
+    },
+    {
+      "id": "f4d605416bf1e4392732eb0685453c13",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004967499990016222,
+      "check_seconds": 0.6380860829958692,
+      "index_seconds": 2.8582988306879997e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6386064159451053
+    },
+    {
+      "id": "061ee63f06fcd1e9de4fea930aaada0d",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005068340105935931,
+      "check_seconds": 0.6354233330348507,
+      "index_seconds": 2.9333052225410938e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6359511249465868
+    },
+    {
+      "id": "051bffda46c70d409ef65e1aca0fe716",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004252920625731349,
+      "check_seconds": 0.7353250419255346,
+      "index_seconds": 5.9333047829568386e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7357726669870317
+    },
+    {
+      "id": "fff04c487edd26102540d5fcbbc9bba2",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000606624991632998,
+      "check_seconds": 0.6938323749927804,
+      "index_seconds": 2.829195000231266e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6944661249872297
+    },
+    {
+      "id": "96f275ebb085417f02bf30881db222e0",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005821669474244118,
+      "check_seconds": 0.62957945803646,
+      "index_seconds": 9.245797991752625e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6301831249147654
+    },
+    {
+      "id": "f2e2ab8b192174316632d4b7aafd874a",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040554197039455175,
+      "check_seconds": 0.625924582942389,
+      "index_seconds": 3.0125025659799576e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6263514169258997
+    },
+    {
+      "id": "f4bac48eb8a03568a190ee8790f873f0",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004403330385684967,
+      "check_seconds": 0.6215361249633133,
+      "index_seconds": 1.8625054508447647e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6219993330305442
+    },
+    {
+      "id": "0474c64358d1ef2f07d0dfc6aac5986e",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00048408296424895525,
+      "check_seconds": 0.626079292036593,
+      "index_seconds": 2.4209031835198402e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6265854999655858
+    },
+    {
+      "id": "439cbfba12a61b7a5e85d7b60e722341",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045829196460545063,
+      "check_seconds": 0.6950678749708459,
+      "index_seconds": 3.0791969038546085e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6955523329088464
+    },
+    {
+      "id": "312010ea0e5476981b438bd2ec507d22",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004745839396491647,
+      "check_seconds": 0.6980980000225827,
+      "index_seconds": 3.404205199331045e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6985919169383124
+    },
+    {
+      "id": "d6983ebee158d10a44eb7f7ed36c7b69",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00041179207619279623,
+      "check_seconds": 0.6283150829840451,
+      "index_seconds": 1.8000020645558834e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6287485420471057
+    },
+    {
+      "id": "65549100aa05781d57597f82fb4e468c",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004526670090854168,
+      "check_seconds": 0.6300731661031023,
+      "index_seconds": 3.687501884996891e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6305484171025455
+    },
+    {
+      "id": "38c14b2168253f0a32703779b5ee6718",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005336659960448742,
+      "check_seconds": 0.6288094589253888,
+      "index_seconds": 3.9041973650455475e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6293684579432011
+    },
+    {
+      "id": "b9f5c657fc8b4f10a9c67c86287d3153",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005689169047400355,
+      "check_seconds": 0.6260548330610618,
+      "index_seconds": 3.083399496972561e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6266452498966828
+    },
+    {
+      "id": "1b4b1b1cc5426ecccde9deef910de412",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004712500376626849,
+      "check_seconds": 0.6235968749970198,
+      "index_seconds": 3.100000321865082e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6240902079734951
+    },
+    {
+      "id": "b2a37f45332a8ac7f86f3149bee41aa6",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004384580533951521,
+      "check_seconds": 0.7013609579298645,
+      "index_seconds": 3.9041973650455475e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7018234160495922
+    },
+    {
+      "id": "0df2a466ebd40c8bbffbebac4d807274",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005249578971415758,
+      "check_seconds": 0.6951565420022234,
+      "index_seconds": 3.8125086575746536e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6957059159176424
+    },
+    {
+      "id": "418a4030090f86796bf0256b45274f62",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 2,
+      "setup_seconds": 0.0004919999046251178,
+      "check_seconds": 1.2646670000394806,
+      "index_seconds": 2.7999980375170708e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0,
+          1.0
+        ]
+      },
+      "model_calls": 2,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 1.2651852909475565
+    },
+    {
+      "id": "34f1fc277d7b255671738f44b8a7d734",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0005668329540640116,
+      "check_seconds": 0.630488625029102,
+      "index_seconds": 3.4708064049482346e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6310730830300599
+    },
+    {
+      "id": "6bd3127760ffe50f2531f1023eb8eb49",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000423082965426147,
+      "check_seconds": 0.7138424590229988,
+      "index_seconds": 2.0959065295755863e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7142876669531688
+    },
+    {
+      "id": "9300655d297d4cad465c11dec4c305bf",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.000491832965053618,
+      "check_seconds": 0.6628847080282867,
+      "index_seconds": 4.499999340623617e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6633969160029665
+    },
+    {
+      "id": "a993c3c4d6cc6892b2d8c9e8672e64b2",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00040987494867295027,
+      "check_seconds": 0.7273044160101563,
+      "index_seconds": 1.833401620388031e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7277331659570336
+    },
+    {
+      "id": "9f62cd4ee62367166b9bcefb76202991",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0003835840616375208,
+      "check_seconds": 0.6857365829637274,
+      "index_seconds": 3.658304922282696e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6861382920760661
+    },
+    {
+      "id": "2021156ad1ed4e07b1b25dc940e9f49d",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.0004101669183000922,
+      "check_seconds": 0.6653100419789553,
+      "index_seconds": 4.733307287096977e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6657402089331299
+    },
+    {
+      "id": "e2056136ff7fc528baafe09ed250824b",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00045595807023346424,
+      "check_seconds": 0.6743246669648215,
+      "index_seconds": 2.5792047381401062e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6748009170405567
+    },
+    {
+      "id": "497e146eb70e032d70912e8da636fc34",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004294170066714287,
+      "check_seconds": 0.6582534579792991,
+      "index_seconds": 4.0207989513874054e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.658702666987665
+    },
+    {
+      "id": "a77be4f19da2e799e693b8e2c4c0f181",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004184580175206065,
+      "check_seconds": 0.6695968749700114,
+      "index_seconds": 2.5165965780615807e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6700343330157921
+    },
+    {
+      "id": "35283bcf49ad166cdf9959a3ffd41ab2",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004111250163987279,
+      "check_seconds": 0.721021082950756,
+      "index_seconds": 2.7999980375170708e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7214520409470424
+    },
+    {
+      "id": "1eb7b86a89ca4580221a72a4301c9fb7",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003922500181943178,
+      "check_seconds": 0.7209852909436449,
+      "index_seconds": 1.8874998204410076e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.7213977909414098
+    },
+    {
+      "id": "94dcf3c456a3e5e0799f28cd4ec2ba6d",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00045591709204018116,
+      "check_seconds": 0.66211499995552,
+      "index_seconds": 3.616698086261749e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6625903750536963
+    },
+    {
+      "id": "609ae77b6f74ad480df3f7671e3d0ea4",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003840409917756915,
+      "check_seconds": 0.6767869170289487,
+      "index_seconds": 3.316707443445921e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6771886249771342
+    },
+    {
+      "id": "c04d27f2459c5d407c062ec03a7f7688",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00038470805156975985,
+      "check_seconds": 0.7306799169164151,
+      "index_seconds": 1.950003206729889e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7310837080003694
+    },
+    {
+      "id": "a97711a7a50cf3d4271683821b0c8a25",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 3,
+      "claim_count": 1,
+      "setup_seconds": 0.0004029999254271388,
+      "check_seconds": 0.849452541093342,
+      "index_seconds": 5.504197906702757e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "withheld",
+      "elapsed_seconds": 0.8498754579341039
+    },
+    {
+      "id": "10d32f246bdcbb680428f99918111f0e",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0004243339644744992,
+      "check_seconds": 0.6652239999966696,
+      "index_seconds": 3.683299291878939e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6656698749866337
+    },
+    {
+      "id": "b5c9946c991ef96ae1487a8bc387efaf",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00042983307503163815,
+      "check_seconds": 0.6787608750164509,
+      "index_seconds": 2.6875059120357037e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6792084580520168
+    },
+    {
+      "id": "060bfbede38c1a79253caafae0ec831a",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003987499512732029,
+      "check_seconds": 0.6774058330338448,
+      "index_seconds": 1.9000028260052204e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "opposite",
+      "elapsed_seconds": 0.6778234579833224
+    },
+    {
+      "id": "88bd993ffe4c7cab9fefbbe289c0e591",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00043408304918557405,
+      "check_seconds": 0.7285594589775428,
+      "index_seconds": 1.7915968783199787e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.729011542047374
+    },
+    {
+      "id": "3295c180b0838c582f88f88527a8626d",
+      "expect": "TRUE",
+      "lang": "en",
+      "evidence_count": 2,
+      "claim_count": 1,
+      "setup_seconds": 0.00039616599678993225,
+      "check_seconds": 0.6647877499926835,
+      "index_seconds": 4.7332956455647945e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "TRUE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6652020410401747
+    },
+    {
+      "id": "d775cdfa9e80847219c174af7893ef0e",
+      "expect": "FALSE",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.0003780829720199108,
+      "check_seconds": 0.6780009580543265,
+      "index_seconds": 2.537504769861698e-05,
+      "scores": {
+        "claim_confidences": [
+          1.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "llm_judge",
+      "actual": "FALSE",
+      "outcome": "correct",
+      "elapsed_seconds": 0.6783993749413639
+    },
+    {
+      "id": "ae14e16c5c266d935b84950d80fb1d1e",
+      "expect": "UNKNOWN",
+      "lang": "en",
+      "evidence_count": 1,
+      "claim_count": 1,
+      "setup_seconds": 0.00039491697680205107,
+      "check_seconds": 0.7311746249906719,
+      "index_seconds": 2.6374938897788525e-05,
+      "scores": {
+        "claim_confidences": [
+          0.0
+        ]
+      },
+      "model_calls": 1,
+      "guard_reasons": [],
+      "model_error": false,
+      "model_error_counts": {},
+      "decided_by": "none",
+      "actual": "UNKNOWN",
+      "outcome": "correct",
+      "elapsed_seconds": 0.7315883339615539
+    }
+  ]
+}

@@ -6,34 +6,40 @@ from ..config import CureConfig, data_resource
 from ..language import LanguageManager
 from ..retrieval.embedding import EmbeddingReranker
 from ..types import ClaimResult, Verdict
-
-
-def _unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError("Duplicate JSON key")
-        result[key] = value
-    return result
+from ..json_output import extract_json_object, _unique_object
 
 
 class LLMJudgeVerifier:
     name = "llm_judge"
 
-    def __init__(self, client, languages=None, config=None, reranker=None):
+    def __init__(self, client, languages=None, config=None, reranker=None, *, judges=None):
         self.client = client
         self.config = config or CureConfig()
         self.languages = languages or LanguageManager(self.config)
-        prompt = self.config.judge["prompt"]
+        quote_mode = self.config.judge_mode == "quote"
+        prompt = self.config.judge["quote_prompt" if quote_mode else "prompt"]
         self.prompt = data_resource("prompts/" + prompt).read_text(encoding="utf-8")
-        confirm_prompt = self.config.judge["confirm_prompt"]
+        confirm_prompt = self.config.judge["refute_confirm_prompt" if quote_mode else "confirm_prompt"]
         self.confirm_prompt = data_resource("prompts/" + confirm_prompt).read_text(encoding="utf-8")
         self.reranker = reranker
         self._id_cache = {}
         self.model_calls = 0
         self.guard_counts = Counter()
+        self.reason_counts = Counter()
         if reranker is None and self.config.embedding_model:
             self.reranker = EmbeddingReranker(client, self.config.embedding_model)
+        self._consensus = None
+        if self.config.judge_mode == "consensus":
+            from .consensus import ConsensusVerifier
+            from .relation import LLMRelationJudge, NLIJudge
+            if judges is None:
+                if not self.config.nli_model_path:
+                    raise ValueError("consensus requires two independent judges: set nli_model_path "
+                                     "(CLI: --nli-model-path) to a local NLI model and install [nli], "
+                                     "inject judges, or explicitly use judge_mode='quote'/'legacy'.")
+                judges = [LLMRelationJudge(client, self.config), NLIJudge(
+                    self.config.nli_model_path, self.config.nli_threshold)]
+            self._consensus = ConsensusVerifier(judges, self.languages, self.config, reranker=self.reranker)
 
     def _find_correction(self, source, evidence, lang):
         cache = self._id_cache.get(id(source))
@@ -49,6 +55,19 @@ class LLMJudgeVerifier:
         return next(iter(texts)) if len(texts) == 1 else None
 
     def verify(self, claim, sources):
+        if self._consensus is not None:
+            before = self._consensus.model_calls
+            result = self._consensus.verify(claim, sources)
+            self.model_calls += self._consensus.model_calls - before
+            self.reason_counts = self._consensus.reason_counts
+            result.verifier = self.name
+            return result
+        if self.config.judge_mode == "quote":
+            from .quote_check import QuoteCheckJudgeVerifier
+            return QuoteCheckJudgeVerifier.verify(self, claim, sources)
+        return self._verify_legacy(claim, sources)
+
+    def _verify_legacy(self, claim, sources):
         reasons = []
         evidence = None
 
@@ -99,7 +118,7 @@ class LLMJudgeVerifier:
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
                 **self.config.judge["completion_options"])
             reasons.append("judge_raw:" + str(raw))
-            response = json.loads(raw, object_pairs_hook=_unique_object)
+            response = extract_json_object(raw)
         except Exception as exc:
             return unknown("judge_error:" + type(exc).__name__)
         if not isinstance(response, dict) or set(response) != {"verdict", "evidence_id"}:
@@ -127,7 +146,7 @@ class LLMJudgeVerifier:
                     {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
                     **self.config.judge["completion_options"])
                 reasons.append("confirm_raw:" + str(raw))
-                confirmation = json.loads(raw, object_pairs_hook=_unique_object)
+                confirmation = extract_json_object(raw)
             except Exception as exc:
                 return unknown("confirm_error:" + type(exc).__name__)
             if (not isinstance(confirmation, dict)

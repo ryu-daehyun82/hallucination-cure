@@ -1,0 +1,6346 @@
+{
+  "meta": {
+    "method": "nli",
+    "model": "mdeberta-xnli",
+    "dataset": "halueval_qa",
+    "split": "data",
+    "n": 300,
+    "sample_n": 300,
+    "sample_seed": 13,
+    "limited": false,
+    "source_files": [
+      {
+        "file": "pminervini__HaluEval/qa_samples/data-00000-of-00001.parquet",
+        "sha256": "ceb0c70754b76ce13708bd04cd03de730af1a06fe7733c8e70089b4cc86d7148"
+      }
+    ],
+    "max_context_sentences": 200,
+    "nli_threshold": 0.5,
+    "nli_model": "mdeberta-xnli",
+    "setup_seconds": 2.4395252920221537,
+    "data_load_seconds": 0.11664520797785372,
+    "model_calls": 289,
+    "model_error_sentences": 0,
+    "model_error_counts": {}
+  },
+  "metrics": {
+    "answer": {
+      "n": 300,
+      "hallucinated": 142,
+      "flagged": 109,
+      "recall": 0.4859154929577465,
+      "precision": 0.6330275229357798,
+      "f1": 0.549800796812749,
+      "false_alarm_rate": 0.25316455696202533
+    },
+    "sentence": null,
+    "hallucination_reduction": null,
+    "normal_sentence_removal_rate": null,
+    "seconds_per_sentence": 0.016182126041718484,
+    "model_calls_per_sentence": 0.9088050314465409,
+    "ci95": {
+      "answer": {
+        "recall": [
+          0.40408147618074014,
+          0.5743547054248493
+        ],
+        "precision": [
+          0.5412138320395201,
+          0.7218149182289589
+        ],
+        "f1": [
+          0.4754079982356833,
+          0.6214697802197802
+        ],
+        "false_alarm_rate": [
+          0.19106763724598122,
+          0.32388806456282565
+        ]
+      },
+      "hallucination_reduction": [
+        null,
+        null
+      ],
+      "normal_sentence_removal_rate": [
+        null,
+        null
+      ],
+      "seconds_per_sentence": [
+        0.014653557118889673,
+        0.0182035485889331
+      ],
+      "model_calls_per_sentence": [
+        0.8757763975155279,
+        0.940625
+      ]
+    },
+    "bootstrap": {
+      "repeats": 1000,
+      "seed": 13,
+      "unit": "answer"
+    },
+    "random_baseline": {
+      "repeats": 1000,
+      "seed": 13,
+      "flagged_sentences": 113,
+      "eligible_sentences": 289,
+      "answer_recall": {
+        "mean": 0.3457676056338027,
+        "simulation_interval_95": [
+          0.2887323943661972,
+          0.4014084507042254
+        ]
+      },
+      "sentence_recall": {
+        "mean": null,
+        "simulation_interval_95": [
+          null,
+          null
+        ]
+      },
+      "hallucination_reduction": {
+        "mean": null,
+        "simulation_interval_95": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "data-00000-of-00001.parquet:4243",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.2155505419941619
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4763",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017711292020976543
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3042",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02096466696821153
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3777",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.716698847711086e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2411",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0192641670582816
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3689",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018270124914124608
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3069",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017144707962870598
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2133",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.023142875055782497
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1160",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016813832917250693
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8705",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02478433307260275
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3504",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02487216703593731
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4827",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.020924709038808942
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:491",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.021753999986685812
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7071",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.274999860674143e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2069",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.10187041608151048
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9968",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016640208079479635
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:236",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 4.095910117030144e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4519",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01575558295007795
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2403",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017437250004149973
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1391",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.048959583044052124
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4299",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02063141600228846
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7390",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018431917065754533
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7155",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017522334004752338
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2285",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 4.3874955736100674e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4205",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017830749973654747
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5828",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015952542074956
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3834",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016558999894186854
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7975",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.037500962615013e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9006",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014518999960273504
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9242",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015906292013823986
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7038",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017485458054579794
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5967",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017404125072062016
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7042",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012760749901644886
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5140",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017324040993116796
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1922",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016816375078633428
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5668",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01776533294469118
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9743",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015112875029444695
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4307",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018125750008039176
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7346",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01633362495340407
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9080",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016441124957054853
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2209",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018416750011965632
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7215",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.021445165970362723
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7264",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.020316625013947487
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8781",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017115875030867755
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2893",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.022009125095792115
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4805",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.021713207941502333
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3319",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018366666976362467
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2939",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.022485916037112474
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8563",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01743562496267259
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5836",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.022822750033810735
+        },
+        {
+          "index": 1,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.023577916901558638
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4150",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0157895419979468
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6080",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01622858305927366
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7527",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01689299999270588
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4288",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02105933299753815
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9920",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01897495798766613
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4589",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017561582964845
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6484",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.020538458949886262
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2142",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.0166003853082657e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9456",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.019846291048452258
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8042",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.020692666992545128
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9011",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02494354103691876
+        },
+        {
+          "index": 1,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.022099249996244907
+        },
+        {
+          "index": 2,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02279437507968396
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3857",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017719333060085773
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9262",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017876542056910694
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3861",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01998295809607953
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3186",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01940895803272724
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6003",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01844454207457602
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2147",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.019270916003733873
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1200",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01789366698358208
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7051",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01783370808698237
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7596",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017947625019587576
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6384",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018345332937315106
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:35",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.020771499956026673
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6951",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02439283300191164
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:707",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01561395893804729
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3684",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014839916955679655
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2322",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017466916935518384
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8159",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016341166105121374
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7292",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015624708030372858
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4156",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014289874932728708
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2617",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01546029094606638
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6774",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01600216596852988
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4116",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.158405888825655e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5744",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01335799996741116
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3326",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01659162505529821
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6140",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.020158541039563715
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8525",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01566062495112419
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2244",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017493250081315637
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9887",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014014582964591682
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3893",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013731208047829568
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8132",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015757624991238117
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3468",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013851708034053445
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:697",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014558959053829312
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9517",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.8959009796380997e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9686",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014987292001023889
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:633",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.00992433400824666
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5887",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.804208245128393e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9552",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013802957953885198
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9337",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016415500082075596
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5592",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013094374909996986
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2984",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01444866694509983
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4838",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012274166918359697
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3160",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016108417068608105
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2694",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0159750001039356
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9097",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013667291030287743
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1839",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.0540977604687214e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3695",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015859083039686084
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2741",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.445800393819809e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1132",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0173862500814721
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7031",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01605083397589624
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9750",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017792124999687076
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9112",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013041374972090125
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8901",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016932624974288046
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:636",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0209015830187127
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7202",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013120000017806888
+        },
+        {
+          "index": 1,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014886290999129415
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5620",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01639229094143957
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1518",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01580616703722626
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8627",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01455433398950845
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:48",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013231582939624786
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2072",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014913124963641167
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5088",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013907707994803786
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1990",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.16536320804152638
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6685",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018432833021506667
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4939",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015205915900878608
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4406",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01270158402621746
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9257",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013292166986502707
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9785",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014531834051012993
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1268",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01259208400733769
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7698",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012993582990020514
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8552",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014696667087264359
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6007",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01597287505865097
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:586",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014453334035351872
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:93",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01709899993147701
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5237",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013443791889585555
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5484",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018132916069589555
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2540",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013997166999615729
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8135",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018727874965406954
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9171",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014765792060643435
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8728",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.7374946512281895e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8465",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 1.4042016118764877e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7769",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012932708021253347
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3654",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015187875018455088
+        },
+        {
+          "index": 1,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01579625008162111
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3395",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015700792078860104
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4858",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01831320906057954
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:520",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.562499139457941e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6163",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013207165990024805
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8214",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013954458991065621
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2573",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015712041058577597
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2398",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013506666058674455
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4232",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015841957996599376
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6969",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01799254200886935
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3525",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01387879194226116
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4236",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014591834042221308
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6960",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0163556250045076
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9633",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.0792009308934212e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3862",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014270166982896626
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5825",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014894749969244003
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4001",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012647666968405247
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9700",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.010477916919626296
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4708",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01634941599331796
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7010",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012565709068439901
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3339",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.011308874934911728
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5747",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012775375042110682
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6970",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014268290949985385
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:624",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.274999860674143e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5192",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01734274998307228
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6514",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01324158301576972
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7547",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012130249990150332
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1421",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018439166946336627
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1123",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016296125017106533
+        },
+        {
+          "index": 1,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014790208078920841
+        },
+        {
+          "index": 2,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014143708045594394
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:747",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.0791969038546085e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9827",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016584084019996226
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:67",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013132833992131054
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5019",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014986665919423103
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3119",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.762500662356615e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7364",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.019522750051692128
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7876",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015433332999236882
+        },
+        {
+          "index": 1,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013355750008486211
+        },
+        {
+          "index": 2,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013566291076131165
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9087",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014659499982371926
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5453",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013137042056769133
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1004",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014540791977196932
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4742",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0139572499319911
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8651",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01318508293479681
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7126",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013007958070375025
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2430",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012947416980750859
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:861",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012951166951097548
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1833",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017778749926947057
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6038",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0163871250115335
+        },
+        {
+          "index": 1,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0183794159675017
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2560",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014957666979171336
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3576",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013651665998622775
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5045",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01618829194922
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4970",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01337387494277209
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9883",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01606562500819564
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6362",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.019690374960191548
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4766",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014602540992200375
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:546",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 4.029099363833666e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5695",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 9.666895493865013e-06
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2101",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0130182079738006
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1632",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.019074833020567894
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5915",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017500458983704448
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7239",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015827083960175514
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9588",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012447040993720293
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9556",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014097250066697598
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7114",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016513042035512626
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:713",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015983041957952082
+        },
+        {
+          "index": 1,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01224116689991206
+        },
+        {
+          "index": 2,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.087497316300869e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5751",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.022105708019807935
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8766",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013824249967001379
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4841",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016659082961268723
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2119",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013655791990458965
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:805",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014346041018143296
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5287",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0170709170633927
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2730",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015167166944593191
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8935",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016066750045865774
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2058",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014269875013269484
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:80",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.011753040947951376
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4065",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01472220802679658
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2453",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02146704203914851
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1469",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016482959035784006
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7846",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013918666983954608
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6089",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013318792101927102
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1152",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.020592041895724833
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5652",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.9624981582164764e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4326",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014182333019562066
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3502",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01374125003349036
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:769",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015516291954554617
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3896",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014811458066105843
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3911",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.021404042025096714
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8517",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013011291972361505
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7217",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01657145901117474
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3195",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012049874989315867
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9392",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015432707965373993
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6440",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01301450002938509
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:888",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01321912498679012
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8963",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01417670794762671
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:851",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013970292056910694
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1890",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016965624992735684
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2247",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014552374952472746
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8746",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01366833399515599
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6074",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016766542103141546
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8742",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016770000103861094
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6497",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.016057832981459796
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4907",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.7417088858783245e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2441",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015755541971884668
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8937",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017603416927158833
+        },
+        {
+          "index": 1,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015919708064757288
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4880",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01833800005260855
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4272",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013899416895583272
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1423",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013548166956752539
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6105",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014024375006556511
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:853",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012468374916352332
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:498",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013451833045110106
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2736",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01830712496303022
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:255",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014808124979026616
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1755",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015273874974809587
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8587",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012614791980013251
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4444",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01214454194996506
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1489",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014905749936588109
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5466",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.019897332997061312
+        },
+        {
+          "index": 1,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01632866694126278
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6952",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014434125041589141
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2630",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.02396933303680271
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4758",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014213083079084754
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:668",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.017355959047563374
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1792",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.4541008062660694e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:1551",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012724291998893023
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5053",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.07134320796467364
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6647",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012931916979141533
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6351",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.379210829734802e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7720",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014107958995737135
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6391",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.012599041918292642
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4386",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013004790991544724
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2471",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.019057333003729582
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2449",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014232791028916836
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7375",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014907749951817095
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4930",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014325416996143758
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:60",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01534929103218019
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8623",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014676833990961313
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:479",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.018836000002920628
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8719",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01281537499744445
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4526",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013770833029411733
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:5438",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015428333077579737
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3708",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.662499900907278e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4051",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014246957958675921
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6143",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01474720798432827
+        },
+        {
+          "index": 1,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015219165943562984
+        },
+        {
+          "index": 2,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014433166943490505
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6818",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013289542053826153
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2565",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014105374924838543
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7930",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013173667015507817
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6704",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01417966594453901
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:4283",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.011569500085897744
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7554",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015100957942195237
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9473",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015103708952665329
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8793",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014840541989542544
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7588",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013744667056016624
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3176",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014160165912471712
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:6153",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.8208945877850056e-05
+        },
+        {
+          "index": 1,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015518666012212634
+        },
+        {
+          "index": 2,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 2.120796125382185e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7800",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.0132478749146685
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:3124",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014175666961818933
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:476",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "FALSE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014797499985434115
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:9386",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.013255042023956776
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:560",
+      "answer_hallucinated": false,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.014974875026382506
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:7896",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01834016595967114
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:8204",
+      "answer_hallucinated": false,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "TRUE",
+          "reason_codes": [
+            "candidate_bound_judgment"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": false,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.015689416090026498
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2928",
+      "answer_hallucinated": true,
+      "flagged": false,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "not_a_claim"
+          ],
+          "hallucinated": null,
+          "assertive": false,
+          "flagged": false,
+          "model_calls": 0,
+          "model_error": false,
+          "elapsed_seconds": 3.0375085771083832e-05
+        }
+      ]
+    },
+    {
+      "id": "data-00000-of-00001.parquet:2052",
+      "answer_hallucinated": true,
+      "flagged": true,
+      "sentences": [
+        {
+          "index": 0,
+          "verdict": "UNKNOWN",
+          "reason_codes": [
+            "no_evidence"
+          ],
+          "hallucinated": null,
+          "assertive": true,
+          "flagged": true,
+          "model_calls": 1,
+          "model_error": false,
+          "elapsed_seconds": 0.01432833296712488
+        }
+      ]
+    }
+  ]
+}

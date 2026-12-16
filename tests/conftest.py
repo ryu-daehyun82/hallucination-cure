@@ -1,5 +1,6 @@
 import socket
 import sys
+import os
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,10 @@ from hallucination_cure import Cure, JsonFactSource, LanguageManager
 
 @pytest.fixture(autouse=True)
 def no_network(monkeypatch):
+    # Subprocess CLI tests must inspect this checkout, even with an adjacent
+    # editable installation in the test interpreter. Do not alter that install.
+    monkeypatch.setenv("PYTHONPATH", os.pathsep.join(filter(None, (
+        str(ROOT / "src"), str(ROOT), os.environ.get("PYTHONPATH")))))
     def forbidden(*args, **kwargs):
         raise AssertionError("Network calls are forbidden in tests")
     monkeypatch.setattr(socket.socket, "connect", forbidden)
