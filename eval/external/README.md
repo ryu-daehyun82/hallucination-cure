@@ -28,7 +28,7 @@ datasets/
   klue__klue/nli/validation-*.parquet
 ```
 
-JSONL·Cure·가짜 채점기·지표는 Python 표준 라이브러리와 저장소의 공개 API만 필요하다. Parquet 행 읽기는 실행 시점에만 `pyarrow.parquet`를 import한다. 기존 NLI/MiniCheck 기준선은 `eval.baselines.scorers`, consensus는 공개 `NLIJudge`를 통해 torch·transformers를 지연 import한다. 실행 환경에 의존성이 없다면 명시적으로 실패하며, 자동 설치나 다운로드는 하지 않는다. 평가 실행에는 `_bench/venv`를 사용하지 않는다. 이번 후속 작업의 실제 Parquet 형식·문장 라벨 확인에만 명시적으로 허용된 해당 인터프리터를 읽기 전용으로 사용했다.
+JSONL·Cure·가짜 채점기·지표는 Python 표준 라이브러리와 저장소의 공개 API만 필요하다. Parquet 행 읽기는 실행 시점에만 `pyarrow.parquet`를 import한다. 기존 NLI/MiniCheck 기준선은 `eval.baselines.scorers`, consensus는 공개 `NLIJudge`를 통해 torch·transformers를 지연 import한다. 실행 환경에 의존성이 없다면 명시적으로 실패하며, 자동 설치나 다운로드는 하지 않는다.
 
 ## 표본과 실행
 
