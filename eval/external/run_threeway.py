@@ -53,7 +53,7 @@ def prompt_hashes(gates=()):
 
 def build_result(rows, *, model, context, k, sample, sample_file, gates, evidence_units,
                  nli_model=None, nli_threshold=.5, gate_model=None, gate_cache_hits=0,
-                 derivation_require_quotes=True):
+                 derivation_require_quotes=True, derivation_structured_output=False):
     dataset = sample.get("dataset", DATASET)
     split = sample.get("split", QA_DATASETS[dataset][1][0])
     # Keep legacy HaluEval metadata byte-compatible, including its lack of language.
@@ -64,6 +64,7 @@ def build_result(rows, *, model, context, k, sample, sample_file, gates, evidenc
                      "model": model, "gate_model": model if gate_model is None else gate_model,
                      "gate_cache_hits": gate_cache_hits,
                      "derivation_require_quotes": derivation_require_quotes,
+                     "derivation_structured_output": derivation_structured_output,
                      "nli_model": nli_model, "nli_threshold": nli_threshold,
                      "prompt_hashes": prompt_hashes(gates), "tool_version": cure_version,
                      "gates": list(gates), "evidence_units": list(evidence_units)},
@@ -113,12 +114,15 @@ def validate_result(result):
                    "context", "model", "nli_model", "nli_threshold", "prompt_hashes", "tool_version",
                    "gates", "evidence_units"} | (GRADE_META_FIELDS if graded else set())
     if not meta_fields <= set(meta) <= meta_fields | {
-            "gate_model", "gate_cache_hits", "derivation_require_quotes", "language"}:
+            "gate_model", "gate_cache_hits", "derivation_require_quotes", "derivation_structured_output",
+            "language"}:
         raise ValueError("Unexpected result metadata")
     if type(meta.get("gate_cache_hits", 0)) is not int or meta.get("gate_cache_hits", 0) < 0:
         raise ValueError("Invalid gate cache hit count")
     if type(meta.get("derivation_require_quotes", True)) is not bool:
         raise ValueError("Invalid derivation quote requirement")
+    if type(meta.get("derivation_structured_output", False)) is not bool:
+        raise ValueError("Invalid derivation structured output flag")
     if graded:
         _safe_identifier(meta["grader_model"])
         if (meta["scoring"] != "string+equivalence" or meta["grader_model"] == meta["model"]
@@ -298,6 +302,8 @@ def main(argv=None):
     parser.add_argument("--gate-cache", type=Path, help="Private JSONL cache of raw gate completions")
     parser.add_argument("--derivation-no-require-quotes", action="store_true",
                         help="Record quote checks without requiring matches for derivation agreement")
+    parser.add_argument("--derivation-structured-output", action="store_true",
+                        help="Request derivation responses with a JSON schema")
     parser.add_argument("--llm-base-url", default=os.environ.get("HCURE_LLM_BASE_URL"))
     parser.add_argument("--llm-model", default=os.environ.get("HCURE_LLM_MODEL"))
     parser.add_argument("--gate-llm-base-url", help="Gate endpoint (default: --llm-base-url)")
@@ -368,7 +374,8 @@ def main(argv=None):
             judges[gate] = (StructuralVerifier() if gate == "structural" else RawGate(gate_client)
                             if gate == "llm-raw" else nli if gate == "nli" else
                             QuestionConditionJudge(gate_client) if gate == "condition" else
-                            QuestionDerivationJudge(gate_client, require_quotes=not args.derivation_no_require_quotes)
+                            QuestionDerivationJudge(gate_client, require_quotes=not args.derivation_no_require_quotes,
+                                                    structured_output=args.derivation_structured_output)
                             if gate == "derivation" else
                             ConsensusVerifier([LLMRelationJudge(gate_client), nli]))
         gate_cache_hits = {}
@@ -382,7 +389,8 @@ def main(argv=None):
                                   nli_model=args.nli_model_path.name if needs_nli else None,
                                   nli_threshold=args.nli_threshold,
                                   gate_cache_hits=gate_cache_hits[context],
-                                  derivation_require_quotes=not args.derivation_no_require_quotes)
+                                  derivation_require_quotes=not args.derivation_no_require_quotes,
+                                  derivation_structured_output=args.derivation_structured_output)
             write_result(result, outputs[context])
     except (OSError, ValueError, KeyError, RuntimeError) as exc:
         parser.error(str(exc))

@@ -8,6 +8,7 @@ from hallucination_cure import CureConfig, Evidence, QuestionDerivationJudge, Ve
 from hallucination_cure.config import data_resource
 from hallucination_cure.verifiers import QuestionDerivationJudge as ExportedJudge
 from hallucination_cure.verifiers import derivation as derivation_module
+from hallucination_cure.verifiers.derivation import DERIVATION_SCHEMA
 
 QUESTION = "Whose brother-in-law was exiled?"
 EVIDENCE = [Evidence("private-id", "Louis's brother-in-law Robert was exiled.", "private-source",
@@ -50,6 +51,99 @@ def assert_reason(verdict, meta, code, calls=1):
     assert 0 <= meta["quote_missing"] <= meta["quote_count"]
 
 
+def assert_schema_shape(value, schema=DERIVATION_SCHEMA):
+    types = {"object": (dict,), "array": (list,), "string": (str,),
+             "integer": (int,), "number": (int, float), "null": (type(None),)}
+    if "anyOf" in schema:
+        branches = [branch for branch in schema["anyOf"] if type(value) in types[branch["type"]]]
+        assert len(branches) == 1
+        schema = branches[0]
+    assert type(value) in types[schema["type"]]
+    if isinstance(value, dict):
+        assert schema["additionalProperties"] is False
+        assert set(value) == set(schema["required"]) == set(schema["properties"])
+        for key, child in value.items():
+            assert_schema_shape(child, schema["properties"][key])
+    elif isinstance(value, list):
+        assert len(value) >= schema["minItems"]
+        for child in value:
+            assert_schema_shape(child, schema["items"])
+    if "enum" in schema:
+        assert value in schema["enum"]
+
+
+def test_derivation_schema_uses_only_simple_keywords_and_closed_objects():
+    pending = [DERIVATION_SCHEMA]
+    while pending:
+        schema = pending.pop()
+        assert set(schema) <= {"type", "properties", "required", "additionalProperties",
+                               "items", "minItems", "enum", "anyOf"}
+        if "properties" in schema:
+            assert schema["type"] == "object" and schema["additionalProperties"] is False
+            assert set(schema["properties"]) == set(schema["required"])
+            pending.extend(schema["properties"].values())
+        if "items" in schema:
+            pending.append(schema["items"])
+        pending.extend(schema.get("anyOf", []))
+    assert_schema_shape(derivation())
+    assert_schema_shape(derivation(final_answer=None))
+
+
+@pytest.mark.parametrize("structured_output", [False, True])
+def test_structured_output_applies_only_to_each_derivation_request(structured_output):
+    client = Client(response(), '{"same":true}', response())
+    config = CureConfig(judge={"completion_options": {"temperature": .9, "max_tokens": 123}})
+    before = copy.deepcopy(config.judge)
+    judge = QuestionDerivationJudge(client, config, structured_output=structured_output)
+    verdict, meta = judge.judge_answer(QUESTION, "Sun King", EVIDENCE)
+    assert_reason(verdict, meta, "derivation_agrees", 2)
+    verdict, meta = judge.judge_answer(QUESTION, "Louis", EVIDENCE)
+    assert_reason(verdict, meta, "derivation_agrees")
+    assert len(client.calls) == judge.model_calls == 3
+    for index, (_, options) in enumerate(client.calls):
+        expected = {"temperature": 0, "max_tokens": 123}
+        if structured_output and index != 1:
+            expected["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "derivation", "schema": DERIVATION_SCHEMA},
+            }
+            assert options["response_format"]["json_schema"]["schema"] is DERIVATION_SCHEMA
+        assert options == expected
+    assert config.judge == before
+
+
+def test_disabled_structured_output_preserves_default_request_bytes():
+    default, disabled = Client(response(), '{"same":false}'), Client(response(), '{"same":false}')
+    normal = QuestionDerivationJudge(default).judge_answer(QUESTION, "Sun King", EVIDENCE)
+    explicit = QuestionDerivationJudge(disabled, structured_output=False).judge_answer(
+        QUESTION, "Sun King", EVIDENCE)
+    assert explicit == normal
+    assert json.dumps(disabled.calls, ensure_ascii=False).encode() == json.dumps(
+        default.calls, ensure_ascii=False).encode()
+    assert all("response_format" not in options for _, options in disabled.calls)
+
+
+def test_structured_output_rejection_abstains_without_retry():
+    client = Client(ValueError("Unsupported response_format"), response())
+    judge = QuestionDerivationJudge(client, structured_output=True)
+    verdict, meta = judge.judge_answer(QUESTION, "Louis", EVIDENCE)
+    assert_reason(verdict, meta, "judge_request_error")
+    assert len(client.calls) == judge.model_calls == 1
+    assert "response_format" in client.calls[0][1]
+
+
+@pytest.mark.parametrize("raw,reason,repaired", [
+    (response(asked_for=" "), "judge_format_error", False),
+    (response(final_answer=None), "derivation_no_answer", False),
+    (response().replace('"}], "comparison"', '"]}, "comparison"'), "derivation_agrees", True),
+])
+def test_structured_output_preserves_parser_and_repair_rules(raw, reason, repaired):
+    verdict, meta = QuestionDerivationJudge(Client(raw), structured_output=True).judge_answer(
+        QUESTION, "Louis", EVIDENCE)
+    assert_reason(verdict, meta, reason)
+    assert meta["format_repaired"] is repaired
+
+
 def test_first_request_never_sees_proposed_answer_or_private_metadata():
     client = Client(response())
     config = CureConfig(judge={"completion_options": {"temperature": .9, "max_tokens": 123}})
@@ -81,6 +175,7 @@ def test_first_request_never_sees_proposed_answer_or_private_metadata():
     ("An explorer", "the explorer"), ("  Louis\n XIV ", "Louis XIV"),
 ])
 def test_string_agreement_is_true_without_equivalence_call(derived, answer):
+    assert_schema_shape(derivation(final_answer=derived))
     client = Client(response(final_answer=derived))
     judge = QuestionDerivationJudge(client)
     verdict, meta = judge.judge_answer(QUESTION, answer, EVIDENCE)
@@ -229,6 +324,7 @@ def test_code_computes_max_min_numbers_dates_and_intervals(operator, values, win
     evidence = [Evidence("one", "Values: " + json.dumps(comparison["items"]), "fixture")]
     raw = response(comparison=comparison, final_answer=winner,
                    steps=[{"finding": "raw comparison materials", "passage": 1, "quote": evidence[0].text}])
+    assert_schema_shape(json.loads(raw))
     verdict, meta = QuestionDerivationJudge(Client(raw)).judge_answer("Who wins?", winner, evidence)
     assert_reason(verdict, meta, "derivation_agrees")
     assert meta["comparison_used"] and not meta["comparison_overrode"]
@@ -237,6 +333,7 @@ def test_code_computes_max_min_numbers_dates_and_intervals(operator, values, win
 @pytest.mark.parametrize("final,overrode", [("Bea", True), (None, True), ("Ada", False), ("The Ada.", False)])
 def test_code_winner_overrides_model_answer(final, overrode):
     comparison = {"operator": "max", "items": [{"name": "Ada", "value": 3}, {"name": "Bea", "value": 2}]}
+    assert_schema_shape(derivation(comparison=comparison, final_answer=final))
     judge = QuestionDerivationJudge(Client(response(comparison=comparison, final_answer=final)))
     verdict, meta = judge.judge_answer(QUESTION, "Ada", EVIDENCE)
     assert_reason(verdict, meta, "derivation_agrees")

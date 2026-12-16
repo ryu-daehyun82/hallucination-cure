@@ -14,6 +14,64 @@ from ..types import Evidence, Verdict
 from .quote_check import normalize_quote
 
 
+DERIVATION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "asked_for": {"type": "string"},
+        "steps": {
+            "type": "array", "minItems": 1,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "finding": {"type": "string"},
+                    "passage": {"type": "integer"},
+                    "quote": {"type": "string"},
+                },
+                "required": ["finding", "passage", "quote"],
+                "additionalProperties": False,
+            },
+        },
+        "comparison": {"anyOf": [
+            {"type": "null"},
+            {
+                "type": "object",
+                "properties": {
+                    "operator": {"type": "string", "enum": ["max", "min"]},
+                    "items": {
+                        "type": "array", "minItems": 2,
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {"type": "string"},
+                                "value": {"anyOf": [
+                                    {"type": "number"}, {"type": "string"},
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "from": {"anyOf": [{"type": "number"}, {"type": "string"}]},
+                                            "to": {"anyOf": [{"type": "number"}, {"type": "string"}]},
+                                        },
+                                        "required": ["from", "to"],
+                                        "additionalProperties": False,
+                                    },
+                                ]},
+                            },
+                            "required": ["name", "value"],
+                            "additionalProperties": False,
+                        },
+                    },
+                },
+                "required": ["operator", "items"],
+                "additionalProperties": False,
+            },
+        ]},
+        "final_answer": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+    },
+    "required": ["asked_for", "steps", "comparison", "final_answer"],
+    "additionalProperties": False,
+}
+
+
 def _answer_tokens(text):
     text = unicodedata.normalize("NFKC", text).lower()
     text = "".join(c for c in text if c not in string.punctuation
@@ -139,11 +197,13 @@ def _parse_derivation(raw, *, meta=None):
 class QuestionDerivationJudge:
     name = "derivation"
 
-    def __init__(self, client, config=None, equivalence=True, require_quotes=True):
+    def __init__(self, client, config=None, equivalence=True, require_quotes=True,
+                 structured_output=False):
         self.client = client
         self.config = config or CureConfig()
         self.equivalence = equivalence
         self.require_quotes = require_quotes
+        self.structured_output = structured_output
         self.prompt = data_resource("prompts/derivation.txt").read_text(encoding="utf-8")
         self.equivalence_prompt = data_resource("prompts/answer_equivalence.txt").read_text(encoding="utf-8")
         self.model_calls = 0
@@ -164,13 +224,19 @@ class QuestionDerivationJudge:
                 return finish("quote_not_found")
             return finish("derivation_agrees", Verdict.TRUE)
 
-        def request(prompt, payload):
+        def request(prompt, payload, *, structured_output=False):
             meta["model_calls"] += 1
             self.model_calls += 1
+            options = {**self.config.judge["completion_options"], "temperature": 0}
+            if structured_output:
+                options["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {"name": "derivation", "schema": DERIVATION_SCHEMA},
+                }
             return self.client.complete([
                 {"role": "system", "content": prompt},
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
-                **{**self.config.judge["completion_options"], "temperature": 0})
+                **options)
 
         if not evidences:
             return finish("no_evidence")
@@ -180,7 +246,7 @@ class QuestionDerivationJudge:
         payload = {"question": question, "passages": [
             {"number": i, "text": evidence.text} for i, evidence in enumerate(evidences, 1)]}
         try:
-            raw = request(self.prompt, payload)
+            raw = request(self.prompt, payload, structured_output=self.structured_output)
         except Exception:
             return finish("judge_request_error")
         try:

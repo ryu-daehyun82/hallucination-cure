@@ -282,7 +282,7 @@ def test_omitted_dataset_matches_explicit_legacy_cli_bytes_and_fixed_meta(tmp_pa
         "schema_version": 1, "dataset": "halueval_qa_full", "split": "data",
         "sample_file": sample_file.name, "sample_n": 1, "n": 1, "seed": 13, "k": 3,
         "context": "gold", "model": "fixture-generator", "gate_model": "fixture-generator",
-        "gate_cache_hits": 0, "derivation_require_quotes": True, "nli_model": None,
+        "gate_cache_hits": 0, "derivation_require_quotes": True, "derivation_structured_output": False, "nli_model": None,
         "nli_threshold": .5, "prompt_hashes": run_threeway.prompt_hashes(),
         "tool_version": run_threeway.cure_version, "gates": ["structural"], "evidence_units": ["passage"]}
     assert "language" not in result["meta"]
