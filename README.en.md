@@ -254,6 +254,7 @@ For the same questions we compared the model's closed-book answer, the answer gi
 
 - Providing evidence removed by far the most wrong answers.
 - The derivation gate (an answer-blind re-derivation whose quotes are checked in code) removed more, while withholding 6–17% of correct answers. On the Korean set it was barely distinguishable from random withholding when the judge was the generating model (12b) and clearly better with a 27b judge. On SQuAD v2 the 27b judge filtered less than the 12b judge.
+- Requesting the 27b judge output with a JSON schema (optional, measured 2026-12-16) left the number of wrong answers that pass unchanged and withheld fewer correct ones: KorQuAD v1 486 / 17, SQuAD v2 249 / 16.
 - When the gold passage was not retrieved, the gates did not prevent wrong answers.
 - One generation model and one to three 300-item samples per dataset; the results do not generalise to other models or data. Per-condition numbers, the condition gate, method and limitations are in [eval/external/README.md](eval/external/README.md) (Korean).
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- 재도출 관문에 스키마 지정 출력 선택 기능 추가(`QuestionDerivationJudge(structured_output=True)`, 실행기 `--derivation-structured-output`). 기본은 꺼짐. 켜면 재도출 요청에만 OpenAI 호환 `response_format`(JSON 스키마)을 붙이며, 서버가 거부하면 옵션을 빼고 다시 보내지 않고 요청 오류로 처리.
+- KorQuAD v1(두 표본)·SQuAD v2에서 27b 판정으로 비교한 결과를 `eval/external/README.md`에 기록.
+
 ## 0.3.0 — 2026-12-13
 
 - LLM 경로 기본값을 독립 관계 판정자 합의(`judge_mode="consensus"`)로 변경. 구조 판정을 앞에 유지.
