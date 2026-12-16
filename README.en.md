@@ -228,13 +228,30 @@ Two local models served through Ollama's OpenAI-compatible endpoint, with the gu
 | gemma3:12b | v2 | 21 | 10 | 0 |
 | gemma3:27b | v2 | 21 | 10 | 0 |
 
-Before the guard was added, the same models produced opposite verdicts on v2: 7 for 12b and 3 for 27b. Model answers alone could not keep the three-valued contract, so the structural guard is on by default. As a result the LLM judge resolves only one or two extra items, those with reordered roles. These are results on the author's 67-item diagnostic set, not a general accuracy estimate. Public benchmarks have not been measured yet.
+Before the guard was added, the same models produced opposite verdicts on v2: 7 for 12b and 3 for 27b. Model answers alone could not keep the three-valued contract, so the structural guard is on by default. As a result the LLM judge resolves only one or two extra items, those with reordered roles. These are results on the author's 67-item diagnostic set, not a general accuracy estimate. These numbers are limited to that diagnostic set.
 
 Local measurement on 2026-12-12, Python 3.11.17, macOS 27.2.1 arm64: the structural verifier answered all **31 exact probes correctly**, withheld **5 safe probes**, and produced **0 opposite errors**. These fixed diagnostic cases do not estimate general accuracy. [Raw probe results](eval/results/probe_v1.json)
 
 The same model-free verifier returned accepted verdicts for **31/31 v2 adversarial probes**: 20 correct, 11 withheld, **0 opposite errors**. UNKNOWN totals 25, including expected UNKNOWN verdicts counted as correct. [Raw v2 results](eval/results/probe_v2.json)
 
 Warm in-memory structural throughput, median of three 20,000-query rounds: **187,907 judgments/s** for the base KB's 54 language-specific entries and **231,845 judgments/s** for 20,000 synthetic English entries. One round including `Cure.check` sentence splitting measured **115,828** and **118,707 judgments/s**, respectively. Base queries rotate through true, false, unseen and negated claims. Synthetic queries vary subjects and mix exact hits, polarity reversals and absent subjects. Source loading, index construction, models and rendering are excluded; no input-result cache is used. The synthetic sentences are short and do not represent arbitrary documents. [Conditions and individual rounds](eval/results/speed.json)
+
+### Three-way comparison on public datasets (2026-12-14/15)
+
+For the same questions we compared the model's closed-book answer, the answer given evidence, and the evidence-based answer after a gate. Generation used gemma3 12b (local Ollama); scoring is string match followed by equivalence regrading with gemma3 27b. The table shows the retrieved-evidence condition (BM25 top-3 passages) as correct / wrong answers. Parentheses give the expected number of wrong answers left, with a 95% interval, when the same number of answers is withheld at random.
+
+| Dataset | Items | Closed-book wrong | With evidence | + derivation gate (12b judge) | + derivation gate (27b judge) |
+|---|---:|---:|---|---|---|
+| HaluEval QA (English) | 900 (three samples, 19 items repeated) | 486 | 763 / 70 | 671 / 36 | not measured |
+| SQuAD v2 (English) | 300 | 163 | 257 / 23 | 238 / 11 (20.5, 17–23) | 241 / 16 (21.1, 18–23) |
+| KorQuAD v1 (Korean) | 585 | 263 | 522 / 36 | 434 / 25 (29.6, 25–34) | 446 / 17 (29.8, 25–34) |
+
+- Providing evidence removed by far the most wrong answers.
+- The derivation gate (an answer-blind re-derivation whose quotes are checked in code) removed more, while withholding 6–17% of correct answers. On the Korean set it was barely distinguishable from random withholding when the judge was the generating model (12b) and clearly better with a 27b judge. On SQuAD v2 the 27b judge filtered less than the 12b judge.
+- When the gold passage was not retrieved, the gates did not prevent wrong answers.
+- One generation model and one to three 300-item samples per dataset; the results do not generalise to other models or data. Per-condition numbers, the condition gate, method and limitations are in [eval/external/README.md](eval/external/README.md) (Korean).
+
+Since 0.3.0 the default LLM path is a consensus of independent relation judges (LLM + local NLI); the sections above that describe the guard-based judge refer to `judge_mode="legacy"`. See the Korean README and CHANGELOG for details.
 
 ## Limitations
 

@@ -4,7 +4,7 @@ FEVER·VitaminC·KorNLI·KLUE-NLI에서 **각 문항에 제공된 근거만** �
 
 ## 데이터 출처와 준비
 
-2026-12-13에 로컬 `MANIFEST.md`와 각 데이터셋 `README.md`에서 확인한 정보다. 아래 링크는 출처 안내이며 이번 작업에서 네트워크로 재확인하지 않았다. 원본과 README·MANIFEST는 저장소에 복사하지 않는다.
+2026-12-13에 내려받은 각 데이터셋 카드에서 확인한 정보다. 데이터 원본과 카드는 저장소에 넣지 않으며, 표본 ID와 결과(ID·판정·지표만 담고 원문은 담지 않음)만 둔다. 라이선스는 사용 전에 출처에서 다시 확인해야 한다.
 
 | 이름 | 출처 | 지원 분할과 원본 건수 | 언어 | 로컬 카드의 라이선스 |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ FEVER·VitaminC·KorNLI·KLUE-NLI에서 **각 문항에 제공된 근거만** �
 | kornli | [kakaobrain/kor_nli](https://huggingface.co/datasets/kakaobrain/kor_nli), xnli 구성 | validation 2,490 / test 5,010 | ko | CC BY-SA 4.0 |
 | klue_nli | [klue/klue](https://huggingface.co/datasets/klue/klue), nli 구성 | validation 3,000 | ko | CC BY-SA 4.0 |
 
-데이터가 없다면 네트워크 사용이 허용된 **별도 준비 단계**에서 위 Hub의 Files 화면으로 데이터 파일과 카드를 직접 받아 다음 구조로 둔다. JSONL이 아닌 일반 JSON/압축 파일로 제공되는 경우 로더 스크립트 없이 로컬에서 JSONL로 변환한 뒤 표본을 생성한다. 변환·원본 리비전에 따라 체크섬이 달라지므로 이 저장소의 표본을 쓸 때는 로컬 MANIFEST와 표본 JSON의 체크섬에 맞는 파일이 필요하다. 이 도구는 다운로드·변환·설치를 수행하지 않는다. 출처별 라이선스·출처 표기·동일조건변경허락 의무는 원본 카드에서 확인한다.
+데이터는 위 Hub의 Files 화면에서 데이터 파일과 카드를 직접 받아 다음 구조로 둔다. JSONL이 아닌 일반 JSON/압축 파일로 제공되는 경우 로더 스크립트 없이 로컬에서 JSONL로 변환한 뒤 표본을 생성한다. 변환·원본 리비전에 따라 체크섬이 달라지므로 이 저장소의 표본을 쓸 때는 로컬 MANIFEST와 표본 JSON의 체크섬에 맞는 파일이 필요하다. 이 도구는 다운로드·변환·설치를 수행하지 않는다. 출처별 라이선스·출처 표기·동일조건변경허락 의무는 원본 카드에서 확인한다.
 
 ```text
 datasets/
@@ -32,7 +32,7 @@ JSONL·Cure·가짜 채점기·지표는 Python 표준 라이브러리와 저장
 
 ## 표본과 실행
 
-작업 폴더에서 실행한다. `PYTHON`에는 사용할 Python 실행 파일을 지정한다. 이번 검증은 지시서의 `hallucination-cure/.venv/bin/python`으로 수행했다.
+작업 폴더에서 실행한다. `PYTHON`에는 사용할 Python 실행 파일을 지정한다.
 
 ```sh
 PYTHON=../hallucination-cure/.venv/bin/python
@@ -158,7 +158,7 @@ PYTHONPATH=src "$PYTHON" -m eval.external.compare \
 
 `metrics.random_abstention_baseline(rows, p)`는 기존 TRUE/FALSE 중 `round(p × 판정 수)`개를 매회 균등 비복원 추출하여 UNKNOWN으로 바꾼다. 시드 13, 1000회 모의에서 정답·보류·반대로 틀림의 평균과 5/95 백분위를 반환한다. p는 전체 문항이 아닌 기존 판정 중 제거할 비율이며 기존 UNKNOWN은 그대로 둔다. 원본 rows는 바꾸지 않는다. compare는 기준 판정 수와 대상 판정 수의 차이를 제거하므로 판정 수가 정확히 같다. expect=UNKNOWN의 판정을 UNKNOWN으로 바꾸면 정답으로 센다. 이 구간은 무작위 선택의 모의 구간이며 성능의 신뢰구간이 아니다. 기준 선택과 입력 결과 자체의 품질을 대신 검증하지 않는다.
 
-로컬 모델 한 종류, 표본 일부, 프롬프트 한 가지로 얻은 비교는 전체 모집단·다른 모델·다른 프롬프트로 일반화할 수 없다. Cure의 기본 판정/확인 프롬프트와 raw 프롬프트의 차이, 주장 분할, 근거 최대 5개 대 전체의 차이도 함께 작용하므로 가드만의 효과로 해석하지 않는다. 반복 실행·프롬프트 탐색·모델 간 비교는 이번 범위에 없다. 이번 구현·시험에서는 실제 모델을 실행하거나 서버에 연결하지 않았다.
+로컬 모델 한 종류, 표본 일부, 프롬프트 한 가지로 얻은 비교는 전체 모집단·다른 모델·다른 프롬프트로 일반화할 수 없다. Cure의 기본 판정/확인 프롬프트와 raw 프롬프트의 차이, 주장 분할, 근거 최대 5개 대 전체의 차이도 함께 작용하므로 가드만의 효과로 해석하지 않는다. 반복 실행·프롬프트 탐색·모델 간 비교는 하지 않았다.
 
 ## 입력 형식과 전처리
 
@@ -204,94 +204,6 @@ NLI/MiniCheck는 기존 `NLIScorer`·`MiniCheckScorer`, `Evidence`, `aggregate_s
 
 FEVER의 이 배포본은 SUPPORTS/REFUTES에 gold evidence를, NEI에는 검색한 근거를 제공한다고 카드에 적혀 있다. 전체 위키 검색을 포함하는 공식 FEVER 점수와 다르다. VitaminC의 수정 전후 근거도 문항이 제공한 문맥으로 간주한다. 한국어 두 세트는 세계 사실검증이 아닌 NLI다. 여러 근거를 합쳐야만 추론 가능한 경우 문장별 최대 점수인 기준 방법은 이를 처리하지 못한다. 서로 관련된 VitaminC 사례·공유된 근거 등을 고려한 군집 부트스트랩은 하지 않아 CI가 좁을 수 있다. 이번 작업에서는 실제 모델 가중치로 NLI/MiniCheck를 실행하지 않았다.
 
-## 검증 기록
-
-브라우저·네트워크·다운로드·다른 에이전트·`_bench/venv` 없이 검증했다. 초기 외부 평가 구현에서는 기존 추적 파일을 수정하지 않았다. 0.3.0 인용 대조 후속 작업에서는 허용된 src·시험·문서를 수정했다. 새 시험 입력은 tmp_path의 작은 가짜 JSONL만 사용하며, 한국어 어댑터는 가짜 JSONL 행을 Parquet reader 경계에 주입한다. 선택적 pyarrow 시험도 가짜 JSONL과 mock reader로 스트리밍 경계를 확인하는 시험이다. 실제 Parquet 디코더 통합 시험을 대신하지 않는다.
-
-```sh
-PYTHONPATH=src ../hallucination-cure/.venv/bin/python -m pytest -q
-```
-
-추가 전 **432 passed, 1 skipped**, 추가 후 **492 passed, 2 skipped**. 새 시험은 60 passed, 1 skipped(pyarrow 미설치)다. 표본 결정성·체크섬·ID 필터·4개 어댑터·빈 근거·라벨 검증·Cure 근거 격리/다중 주장·UNKNOWN 채점·coverage/risk/훑기·부트스트랩·결과 원문/경로 제외·선택 의존성 없는 import/CLI help를 확인했다.
-
-LLM 후속 작업 시작 시 위 **492 passed, 2 skipped**를 재확인했고, 추가 후 전체 시험은 **582 passed, 2 skipped**다. `tests/test_external_llm.py`의 새 시험 90개로 strict/off·confirm on/off의 실제 CureConfig와 동작, 문항별 근거 격리·구조 판정 시 모델 호출 생략·분할 주장, 가드/확인 코드, 정상/실패 호출 수, 시간 초과·스키마 오류 후 계속 처리, raw 세 라벨/형식 오류, 표본 앞 N개·기본 파일명·진행 출력·결과 비밀정보 제외를 확인했다. 가짜 클라이언트와 임시 JSONL만 사용하며 실제 모델 추론·서버 연결·브라우저 시험은 하지 않았다.
-
-시드 13/n 2000의 저장된 FEVER valid·VitaminC dev 표본에서 각각 앞 50건으로 실행한 동작 확인 결과다. 공식 측정이 아니며 결과 JSON 두 개는 확인 후 삭제했다. 표본 ID 파일 두 개만 남겼다.
-
-| 데이터 | 정답/보류/반대로 틀림 | 정확도 | coverage / risk | 50건 생성+판정 | 색인(판정에 포함) | 프로세스 전체 |
-|---|---|---:|---|---:|---:|---:|
-| FEVER valid | 14 / 36 / 0 | 28% | 0% / null | 0.01130초 | 0.00130초 | 0.114초 |
-| VitaminC dev | 5 / 45 / 0 | 10% | 0% / null | 0.01139초 | 0.00113초 | 0.224초 |
-
-두 실행 모두 실제 판정은 **50개 전부 UNKNOWN**이었다. 정답 수는 정답 라벨이 UNKNOWN인 개수이며 참/거짓 판정 성공을 뜻하지 않는다. 문항당 생성+판정은 약 0.226/0.228ms, 색인 생성은 약 0.026/0.023ms였다. 이 작은 실행에서는 문항별 색인 비용이 크지 않았다. FEVER는 총 51개 주장(다중 주장 1문항), VitaminC는 54개(4문항)로 분할됐고 0개로 분할된 문항과 빈 근거 문항은 이번 50건에 없었다. 전체 입력의 빈 근거는 위 전수 집계 및 가짜 데이터 시험으로 확인했다.
-
-
-### 0.3.0 인용 대조 구현 검증 (2026-12-13)
-
-지정 명령 `PYTHONPATH=src .venv/bin/python -m pytest -q`로 수정 전 **582 passed, 2 skipped**, 수정 후 **695 passed, 2 skipped**를 확인했다. 새 파일 두 개의 시험은 113개다. 한국어·영어, 인용 정규화·길이·번호 fallback·숫자 대조, 반박 확인 true/false/오류/off, 호출 수, 등록 진위·정정·confidence 계약, 결과 원문 제외, 무작위 보류 결정성·경계 및 비교 CLI를 검증했다. 기존 FEVER 300건 결과 네 파일을 읽기만 하는 compare 실행도 성공했다. 모델 추론이나 네트워크 연결을 새로 수행한 결과가 아니다.
-
-변경 파일(이번 단계에서 실제로 수정·추가한 것만):
-
-- 패키지: `src/hallucination_cure/__init__.py`, `config.py`, `data/defaults.json`, `verifiers/__init__.py`, `verifiers/llm_judge.py`, 새 `verifiers/quote_check.py`, 새 `data/prompts/judge_quote.txt`, 새 `data/prompts/refute_confirm.txt`.
-- 평가: `eval/external/cure_source.py`, `llm_methods.py`, `run_external.py`, `metrics.py`, 새 `compare.py`, `README.md`.
-- 시험: `tests/test_llm.py`, `test_api_config_cli_eval.py`, `test_external_llm.py`, 새 `test_quote_judge.py`, 새 `test_external_compare.py`.
-- 버전·문서: `pyproject.toml`, 루트 `README.md`, `CHANGELOG.md`.
-
-기본값 변경 때문에 기존 모델 응답·가드·이중 확인·파일명 계약을 검증하는 아래 시험의 설정에 `judge_mode="legacy"`를 명시했다. 기대 판정·기대 호출 수·가드 기준은 완화하지 않았다.
-
-`tests/test_llm.py`:
-
-- `test_valid_two_stage_judge_truth_table`
-- `test_confirmation_can_be_disabled_without_false_evidence_promotion`
-- `test_confirmation_mismatch_abstains`
-- `test_malformed_confirmation_abstains`
-- `test_confirmation_exceptions_abstain`
-- `test_reported_subject_confusions_remain_unknown`
-- `test_no_candidates_no_call`
-- `test_candidate_id_must_be_in_truncated_prompt`
-- `test_ambiguous_ids_abstain`
-- `test_configured_embedding_model_is_used`
-- `test_guard_off_preserves_legacy_permissive_results`
-- `test_polarity_conflict_is_independent_of_model_label_and_confirmation`
-- `test_post_guard_cannot_be_bypassed_by_disabling_confirmation`
-
-`tests/test_api_config_cli_eval.py`:
-
-- `test_evaluator_records_both_judge_stages`
-- `test_evaluator_saves_and_prints_fake_model_calls_and_guard_reasons`
-- `test_evaluator_stats_are_per_run_and_include_failed_calls`
-
-`tests/test_llm.py`의 공통 생성 함수 `guarded_judge`도 legacy를 기본으로 명시했다. 이 함수를 그대로 사용하는 기존 `test_strict_guard_overrules_both_model_stages`, `test_guard_allows_same_terms_reordering_but_not_antonym_inference`, `test_evidence_only_content_term_also_mismatches`의 본문·기대값은 바꾸지 않았다.
-
-`tests/test_external_llm.py`:
-
-- `test_llm_config_chain_and_behavior`
-- `test_llm_default_strict_confirmation_and_successful_judge_decision`
-- `test_llm_structural_short_circuit_and_item_evidence_isolation`
-- `test_llm_precall_guard_counts`
-- `test_llm_confirmation_holds_are_guard_codes_not_model_errors`
-- `test_llm_model_errors_abstain_and_continue_with_exact_counts`
-- `test_llm_judge_and_confirmation_format_errors`
-- `test_llm_invalid_verdict_or_evidence_id_is_format_error`
-- `test_llm_confirmation_timeout_and_item_wide_failure_override_structural_false`
-- `test_llm_multi_claim_calls_errors_and_mixed_true_attribution`
-- `test_llm_cli_privacy_default_filename_options_and_sample_prefix`
-- `test_llm_cli_legacy_defaults_are_strict_on_and_timeout_60`
-- `test_llm_safe_filename_rule`
-
-이 파일의 결과 생성 도우미 `result_for`도 legacy 메타를 명시한다. `test_llm_cli_defaults_are_strict_on_and_timeout_60`은 legacy 기본값 시험임을 드러내도록 `test_llm_cli_legacy_defaults_are_strict_on_and_timeout_60`으로 이름만 고쳤다. 새 quote 기본값·파일명·CLI 옵션은 새 시험에서 별도로 검증한다. 버전 갱신 때문에 `tests/test_api_config_cli_eval.py`의 `test_src_policy_is_data_driven`, `test_packaging_contract`에서 0.2.0 기대값을 0.3.0으로 바꿨다.
-
-기존 계약과 유지 방법:
-
-- 원래 `LLMJudgeVerifier.verify` 본문과 현재 `_verify_legacy` 본문의 AST가 같음을 확인했다. 기존 구조 판정기와 두 legacy 프롬프트는 수정하지 않았다.
-- `truth=False + SUPPORTED`는 FALSE, `truth=False + REFUTED`는 UNKNOWN을 유지한다. FALSE의 정정은 참 근거 문장 또는 같은 출처·언어의 `contradicts` ID를 쓰며 기존 `_find_correction`을 재사용한다.
-- `ClaimResult.reasons`는 문자열 목록이고 원시 응답은 기존 `judge_raw:`·`confirm_raw:` 형식을 유지한다. quote 원문과 ID, 호출 수를 추가했다. UNKNOWN confidence는 0, 결정 confidence는 기존 `thresholds.judge_confidence`이며 새 확률 해석을 붙이지 않았다. 누적 `model_calls`도 실제 completion 시도 수로 유지한다.
-
-구체화·범위 조정: 버전 일관성 요구를 충족하려고 수정 허용 목록에 별도로 열거되지 않은 `pyproject.toml`의 버전 한 줄도 수정했다. 루트 README의 LLM 관련 도식·한계 문장도 새 기본값과 모순되지 않도록 최소 수정했다. 무작위 보류의 비율은 판정 수를 정확히 맞추기 위해 `round(p × 기존 판정 수)`개의 고정 개수 추출로 구체화했다. 프롬프트는 저장소 관례에 따라 `src/hallucination_cure/data/prompts/`에 두었다.
-
-확인하지 않은 것: 실제 모델의 JSON·인용 생성 능력과 새 경로의 정확도·보류·반대 오답 성능. 실제 모델·네트워크·브라우저·다른 에이전트는 사용하지 않았다. 기존 결과 JSON·표본 JSON은 쓰거나 삭제하지 않았고 커밋·푸시도 하지 않았다. 루트 README에는 새 방식의 성능 수치를 추가하지 않았으며 2026-12-12 실측표에는 legacy 결과라는 표시만 덧붙였다.
-
-
 ## RAG 출력 벤치마크 (0.3.0)
 
 RAGTruth와 HaluEval samples의 **제공된 문맥과 생성 답변**을 비교한다. 질문·대화 이력은 정답 근거로 간주하지 않는다. 새 `rag_adapters.py`는 `{id, task, context, answer, sentences, answer_hallucinated}`로 변환하며 문장에는 `text/start/end/hallucinated`를 둔다. 실제 데이터의 출력 문자열과 저장소 `LanguageManager.split_claims()`의 문자 오프셋을 그대로 사용한다. 문장과 환각 구간은 반열린 구간 `[start,end)`가 겹칠 때 환각 문장으로 표시한다. 문장 경계 판별을 위한 외부 NLP 모델은 사용하지 않는다.
@@ -306,7 +218,7 @@ RAGTruth와 HaluEval samples의 **제공된 문맥과 생성 답변**을 비교�
 
 ### 실행
 
-실제 모델은 별도로 준비한 환경에서 실행한다. 이 도구는 설치·모델 준비·서버 기동을 수행하지 않는다. NLI 실행에는 `nli` extra, Parquet 읽기에는 pyarrow가 필요하다. 다음은 실행자를 위한 명령이며 이번 구현 검증에서 서버 요청을 보내지 않았다.
+실제 모델은 별도로 준비한 환경에서 실행한다. 이 도구는 설치·모델 준비·서버 기동을 수행하지 않는다. NLI 실행에는 `nli` extra, Parquet 읽기에는 pyarrow가 필요하다. 다음은 실행 명령이다.
 
 ```sh
 PYTHON=../hallucination-cure/.venv/bin/python
@@ -357,88 +269,6 @@ PYTHONPATH=src "$PYTHON" -m eval.external.sample \
 기본 출력은 `eval/results/rag/<method>_<safe-model>_<dataset>_<split>.json`이다. NLI의 model은 로컬 폴더 최하위 이름, 다른 방법은 LLM 모델 식별자다. consensus의 NLI 폴더명과 문턱도 meta에 기록한다. `--output`으로 별도 위치를 지정할 수 있으며 **기존 결과를 덮어쓰지 않는다**. 행에는 ID·문장 순번·3값 판정·고정 사유 코드·정답 라벨·flag·비단정문 여부·시간·호출/오류 수만 둔다. 질문·문서·답변·문장 원문·프롬프트·모델 응답·키·서버 URL·절대 경로는 저장하지 않는다. 저장 직전 허용 필드와 사유 코드를 검증한다.
 
 환각 구간이 조금만 겹쳐도 문장 전체를 환각으로 간주하므로 단어 단위 성능이 아니다. 환각과 같은 문장에 든 정상 내용의 손실은 정상 문장 삭제율에 포함되지 않는다. 근거 문장 상한·토큰 truncation·기존 문장 분리기의 약어/목록/따옴표 처리가 결과에 영향을 준다. NOT_ENOUGH_INFO는 실제 환각과 같지 않아 높은 검출률과 함께 오경보가 늘 수 있다. RAGTruth와 HaluEval의 분포·라벨 단위도 다르므로 수치를 곧바로 비교하지 않는다. 로컬 RAGTruth 카드에는 라이선스가 명시되지 않아 원본 데이터 재배포를 하지 않는다.
-
-### 이번 형식·구현 검증
-
-RAGTruth train/test 전체 14,289개 구간에서 `output[start:end] == text`를 확인했다(불일치 0). 시드 13으로 원본 순서에서 100건씩 독립 추출한 라벨 통계다. 표본 파일이나 결과 JSON을 생성·수정하지 않고 메모리에서 집계했다.
-
-| 분할 | 답변 | 전체 문장 | 환각 문장 | 환각 문장 비율 | 환각 답변 |
-|---|---:|---:|---:|---:|---:|
-| test | 100 | 791 | 47 | 5.94% | 35 |
-| train | 100 | 758 | 87 | 11.48% | 45 |
-
-이는 데이터 형식·문장 라벨 통계이며 모델 성능 수치가 아니다. 지정 `_bench/venv/bin/python`은 이 읽기 검사에만 사용했고 설치·수정하지 않았다. 실제 LLM·NLI 추론, 네트워크·브라우저 시험은 수행하지 않았다.
-
-기본값 변경에 따라 원래 모드를 명시한 기존 시험(이번 변경분):
-
-- `tests/test_llm.py`: `test_invalid_json_or_schema_abstains`, `test_failures_do_not_escape`, `test_nonassertions_and_missing_pack_no_call`에 legacy 명시.
-- `tests/test_api_config_cli_eval.py`: `test_python39_single_child_resources`에 legacy 명시.
-- `tests/test_quote_judge.py`: 공통 `check`에 quote 명시. 이를 사용하는 모든 quote 검증은 같은 기대값을 유지한다. 직접 구성하는 `test_cure_quote_default_structural_first_and_calls_across_claims`, `test_external_quote_diagnostics_and_filename`, `test_external_safe_codes_and_model_errors`, `test_external_structural_decisions_also_export_safe_reason_codes`에도 quote 명시.
-- `tests/test_external_compare.py`: `test_quote_cli_default_mode_filename_and_refute_option`에 `--judge-mode quote` 명시. 기존 이름은 유지하며 실제 기본 consensus는 새 CLI 시험에서 검증한다.
-
-공통 함수의 `registered_relation`이 legacy/quote의 거짓 근거 계약을 재현하고 NLI 최대 점수 규칙이 기존 기준 채점기와 같음을 가짜 모델로 대조했다. 정정문 ID 조회도 기존 `_find_correction`을 재사용한다. quote/legacy 판정 본문·기존 프롬프트는 유지했다. 새 프롬프트는 라벨 외에 근거 번호를 요청해 참·거짓 등록값이 섞일 때의 귀속을 보존한다. 이 번호는 인용이나 재확인을 요구하지 않는다.
-
-
-공통 `check`에 quote를 명시해 유지한 시험 함수의 전체 목록(매개변수별 사례는 같은 함수에 포함):
-
-```text
-test_default_supported_quote_ignores_legacy_guards
-test_quote_nfkc_casefold_whitespace
-test_quote_membership_and_minimum
-test_minimum_is_configurable_and_normalized
-test_invalid_or_absent_evidence_number_searches_supplied_sentences
-test_valid_number_is_binding_and_missing_number_falls_back
-test_supported_numeric_tokens_must_be_in_quote
-test_numbers_elsewhere_in_sentence_do_not_rescue_quote
-test_numeric_tokens_are_literal_language_neutral_values
-test_refuted_confirms_incompatibility_only
-test_refute_false_or_malformed_confirmation_abstains
-test_refute_confirmation_off_and_supported_always_use_one_call
-test_refute_quote_must_pass_before_confirmation
-test_invalid_judge_format
-test_missing_quote_and_nei
-test_nonassertion_skips_model
-test_no_candidates_and_unsupported_language
-test_quote_confidence_uses_existing_threshold_config
-test_quote_does_not_run_legacy_compound_or_scope_guards
-```
-
-지정 명령의 전체 결과는 수정 전 **695 passed, 2 skipped**, 수정 후 **795 passed, 3 skipped**다. 새 두 시험 파일에서 100개가 통과했고, 실제 Parquet decoder 시험 1개는 지정 시험 인터프리터에 pyarrow가 없어 추가 skip됐다. 기존 skip 2개도 유지된다. `git diff --check`가 통과했고 기존 결과·표본 42개 파일의 SHA-256이 모두 동일했다. HEAD의 `LLMJudgeVerifier.verify`와 현재 `_verify_legacy` 본문도 AST로 동일함을 확인했다.
-
-이번 단계에서 수정·추가한 파일 26개(시작 시점의 미커밋 변경 전체와 구별):
-
-```text
-README.md
-CHANGELOG.md
-pyproject.toml
-src/hallucination_cure/__init__.py
-src/hallucination_cure/config.py
-src/hallucination_cure/data/defaults.json
-src/hallucination_cure/data/prompts/judge_relation.txt
-src/hallucination_cure/verifiers/__init__.py
-src/hallucination_cure/verifiers/llm_judge.py
-src/hallucination_cure/verifiers/quote_check.py  (선택 모드라는 docstring만 변경)
-src/hallucination_cure/verifiers/consensus.py
-src/hallucination_cure/verifiers/relation.py
-eval/external/README.md
-eval/external/cure_source.py
-eval/external/llm_methods.py
-eval/external/run_external.py
-eval/external/sample.py
-eval/external/rag_adapters.py
-eval/external/metrics_rag.py
-eval/external/run_rag.py
-tests/test_api_config_cli_eval.py
-tests/test_llm.py
-tests/test_quote_judge.py
-tests/test_external_compare.py
-tests/test_consensus.py
-tests/test_rag.py
-```
-
-확인하지 못한 것은 실제 모델의 라벨/JSON 생성·NLI 추론·속도·오류율·성능과 장시간 실행의 운영 동작이다. 실제 모델 실행은 후속 측정자가 수행한다. 루트 README에 새 성능 수치나 quote 효과 실측 문장을 쓰지 않았다. 네트워크·모델 다운로드·브라우저·다른 에이전트·커밋·푸시는 사용하지 않았다.
-
-지시서의 세부 구체화: 관계 JSON에는 기존 진위·정정 계약을 위해 근거 번호를 추가 요청했다(라벨은 여전히 1개, 모델 호출 1회). HaluEval samples의 실제 파일명에 맞춰 split은 `data`로 정했다. bootstrap은 답변을 단위로 문장을 묶어 뽑고, 무작위 기준선도 비단정문 제외를 유지했다. 결과에는 원문 대신 재현·집계에 필요한 문장별 시간·호출/오류 진단도 포함한다. 동점 문맥은 원래 순서를 쓰며 0점도 문장 상한까지 포함한다. 지정 작업 범위를 벗어난 파일 수정은 없다.
 
 ## 3자 대조 (모델 단독 / RAG / RAG+관문)
 
@@ -743,7 +573,7 @@ KorQuAD v1 (한국어). 모델 단독은 정답 59·오답 140·답 안 함 101,
 - KorQuAD v1에서는 판정을 27b로 바꾸자 정답 문단·검색 조건의 남은 오답이 무작위 보류 구간 아래로 내려갔다(7건, 9건). 12b 판정에서는 구간 안이었다.
 - SQuAD v2 검색 조건에서는 27b 판정이 12b 판정보다 오답을 덜 걸렀다(16건 대 11건). 둘 다 구간 아래다.
 - 판정 모델이 클수록 낫다고 할 수는 없다. 이 측정에서 확인된 것은 한국어 표본에서 생성과 다른 판정 모델을 썼을 때 재도출이 무작위 보류와 구분됐다는 것까지다. 표본은 데이터당 300문항 하나다.
-- 27b 판정은 이 장비에서 문항당 약 40초가 걸렸다(12b는 5~6초).
+- 27b 판정은 측정 장비(Apple M5 Max, Ollama)에서 문항당 약 40초가 걸렸다(12b는 5~6초).
 
 #### KorQuAD v1 새 표본 확인 (2026-12-15, 시드 14 표본 300문항)
 
