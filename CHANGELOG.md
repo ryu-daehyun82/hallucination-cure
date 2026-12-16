@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — 2026-12-13
+
+- LLM 경로 기본값을 독립 관계 판정자 합의(`judge_mode="consensus"`)로 변경. 구조 판정을 앞에 유지.
+- `ConsensusVerifier`, 작은 `RelationJudge` Protocol, 1회 호출 `LLMRelationJudge` 및 로컬 전용 `NLIJudge` 공개.
+- 최소 판정 수·불일치·기권·판정자별 결론과 호출 수 기록. 구성 부족은 단일 판정으로 전환하지 않고 오류 처리.
+- 로컬 NLI 경로·문턱 설정/환경변수와 `nli` 선택 의존성 추가. 선택 패키지는 지연 import, 자동 다운로드·원격 코드 사용 없음.
+- `quote` 인용 대조·숫자 대조·반박 재확인 및 `legacy` 구조 가드·이중 확인을 선택 모드로 유지.
+- 외부 사실검증 실행기에 consensus 및 NLI 옵션 추가. 기존 모드별 결과·표본 유지.
+- RAGTruth/HaluEval 출력 어댑터·시드 표본·문장별 llm-raw/nli/consensus 실행기 추가.
+- 답변/문장 검출 지표·오경보율·환각 감소율·정상 문장 삭제율·시간/호출 수, 부트스트랩과 같은 문장 수의 무작위 기준선 추가.
+- 질문 조건 대조 관문 `QuestionConditionJudge`와 답을 보지 않고 다시 푸는 재도출 관문 `QuestionDerivationJudge` 추가. 통과는 TRUE, 그 밖에는 UNKNOWN만 내며 FALSE는 내지 않음.
+- 3자 대조 실행기(`eval/external/run_threeway.py`: 모델 단독 / 근거 제공 / 근거 제공+관문)와 동치 재채점, 생성·판정 캐시, 무작위 보류 기준선 추가. HaluEval QA·SQuAD v2·KorQuAD v1 어댑터와 시드 표본 포함.
+- 공개 데이터 실측 결과와 한계는 `eval/external/README.md`에 기록. 결과 파일은 문항 ID·판정·지표만 담고 데이터 원문은 담지 않음.
+- 판정자·모델 호출을 대체한 오프라인 시험으로 검증(1,410 passed, 3 skipped).
+
 ## 0.2.0 — 2026-12-12
 
 - `src/hallucination_cure` 표준 패키지, 표준 라이브러리 실행 의존성, 공개 API와 CLI 추가.

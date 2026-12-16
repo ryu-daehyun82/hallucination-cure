@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hallucination-cure"
-version = "0.2.0"
+version = "0.3.0"
 description = "Evidence-bound three-valued claim verification"
 requires-python = ">=3.10"
 authors = [{name = "dany"}]
@@ -12,6 +12,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 readme = "README.md"
 dependencies = []
+
+[project.optional-dependencies]
+nli = ["torch", "transformers", "sentencepiece", "protobuf"]
 
 [project.scripts]
 hallucination-cure = "hallucination_cure.cli:main"

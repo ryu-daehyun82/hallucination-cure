@@ -26,6 +26,12 @@ class CureConfig:
     style_enabled: Optional[bool] = None
     judge_confirm: Optional[bool] = None
     judge_guard: Optional[str] = None
+    judge_mode: Optional[str] = None
+    quote_min_chars: Optional[int] = None
+    refute_confirm: Optional[bool] = None
+    consensus_min_judges: Optional[int] = None
+    nli_model_path: Optional[str] = None
+    nli_threshold: Optional[float] = None
     language_paths: Dict[str, str] = field(default_factory=dict)
     style_paths: Dict[str, str] = field(default_factory=dict)
     thresholds: Dict[str, float] = field(default_factory=dict)
@@ -36,7 +42,9 @@ class CureConfig:
 
     def __post_init__(self):
         defaults = read_data("defaults.json")
-        for name in ("default_language", "output_mode", "style_enabled", "judge_confirm", "judge_guard"):
+        for name in ("default_language", "output_mode", "style_enabled", "judge_confirm", "judge_guard",
+                     "judge_mode", "quote_min_chars", "refute_confirm", "consensus_min_judges",
+                     "nli_threshold"):
             if getattr(self, name) is None:
                 setattr(self, name, defaults[name])
         for name in ("thresholds", "retrieval", "llm", "judge"):
@@ -49,6 +57,17 @@ class CureConfig:
             raise ValueError("judge_confirm must be boolean")
         if self.judge_guard not in ("strict", "off"):
             raise ValueError("judge_guard must be strict or off")
+        if self.judge_mode not in ("consensus", "quote", "legacy"):
+            raise ValueError("judge_mode must be consensus, quote or legacy")
+        if type(self.consensus_min_judges) is not int or self.consensus_min_judges < 1:
+            raise ValueError("consensus_min_judges must be a positive integer")
+        if (isinstance(self.nli_threshold, bool) or not isinstance(self.nli_threshold, (int, float))
+                or not 0 <= self.nli_threshold <= 1):
+            raise ValueError("nli_threshold must be finite and between 0 and 1")
+        if type(self.quote_min_chars) is not int or self.quote_min_chars <= 0:
+            raise ValueError("quote_min_chars must be a positive integer")
+        if not isinstance(self.refute_confirm, bool):
+            raise ValueError("refute_confirm must be boolean")
         if not isinstance(self.retrieval["k"], int) or self.retrieval["k"] <= 0:
             raise ValueError("retrieval.k must be a positive integer")
 
@@ -61,6 +80,8 @@ class CureConfig:
             raise ValueError("Unknown configuration keys: " + ", ".join(sorted(unknown)))
         for key in ("language_paths", "style_paths"):
             data[key] = {code: str(path.parent / value) for code, value in data.get(key, {}).items()}
+        if data.get("nli_model_path"):
+            data["nli_model_path"] = str(path.parent / data["nli_model_path"])
         return cls._with_env(data, environ)
 
     @classmethod
@@ -79,4 +100,17 @@ class CureConfig:
         data["llm"] = llm
         if "HCURE_EMBED_MODEL" in env:
             data["embedding_model"] = env["HCURE_EMBED_MODEL"]
+        for name in ("judge_mode", "quote_min_chars", "refute_confirm", "nli_model_path",
+                     "nli_threshold", "consensus_min_judges"):
+            value = env.get("HCURE_" + name.upper())
+            if value is not None:
+                if name in {"quote_min_chars", "consensus_min_judges"}:
+                    value = int(value)
+                elif name == "nli_threshold":
+                    value = float(value)
+                elif name == "refute_confirm":
+                    if value.casefold() not in {"true", "false", "on", "off"}:
+                        raise ValueError("HCURE_REFUTE_CONFIRM must be true/false or on/off")
+                    value = value.casefold() in {"true", "on"}
+                data[name] = value
         return cls(**data)

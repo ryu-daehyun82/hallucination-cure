@@ -44,7 +44,7 @@ def test_valid_two_stage_judge_truth_table(judge_source, languages, label, evide
     second = json.dumps({"same_subject": True, "same_property": True,
                          "relation": "EQUIVALENT" if label == "SUPPORTED" else "CONTRADICTS"})
     fake = FakeLLM(responses=[first, second])
-    config = CureConfig(judge_guard="off")  # Preserve the legacy model-only truth table.
+    config = CureConfig(judge_mode="legacy", judge_guard="off")  # Preserve the legacy model-only truth table.
     result = LLMJudgeVerifier(fake, languages, config).verify(Claim("Fire feels hot", "en"), [judge_source])
     assert result.verdict is expected
     assert len(fake.calls) == (1 if label == "NOT_ENOUGH_INFO" else 2)
@@ -70,7 +70,7 @@ def test_valid_two_stage_judge_truth_table(judge_source, languages, label, evide
 def test_confirmation_can_be_disabled_without_false_evidence_promotion(
         judge_source, languages, label, evidence_id, expected):
     fake = FakeLLM(responses=[json.dumps({"verdict": label, "evidence_id": evidence_id})])
-    config = CureConfig(judge_confirm=False, judge_guard="off")
+    config = CureConfig(judge_mode="legacy", judge_confirm=False, judge_guard="off")
     result = LLMJudgeVerifier(fake, languages, config).verify(Claim("Fire feels hot", "en"), [judge_source])
     assert result.verdict is expected
     assert len(fake.calls) == 1
@@ -91,7 +91,7 @@ def test_confirmation_can_be_disabled_without_false_evidence_promotion(
 def test_confirmation_mismatch_abstains(judge_source, languages, label, subject, prop, relation, reason):
     fake = FakeLLM(responses=[json.dumps({"verdict": label, "evidence_id": "positive"}),
                              json.dumps({"same_subject": subject, "same_property": prop, "relation": relation})])
-    result = LLMJudgeVerifier(fake, languages).verify(Claim("Water feels hot", "en"), [judge_source])
+    result = LLMJudgeVerifier(fake, languages, CureConfig(judge_mode="legacy")).verify(Claim("Water feels hot", "en"), [judge_source])
     assert result.is_unknown() and result.confidence == 0
     assert reason in result.reasons
     assert result.evidence.id == "positive"
@@ -115,7 +115,7 @@ def test_confirmation_mismatch_abstains(judge_source, languages, label, subject,
 ])
 def test_malformed_confirmation_abstains(judge_source, languages, response):
     fake = FakeLLM(responses=['{"verdict":"SUPPORTED","evidence_id":"positive"}', response])
-    result = LLMJudgeVerifier(fake, languages).verify(Claim("Fire feels hot", "en"), [judge_source])
+    result = LLMJudgeVerifier(fake, languages, CureConfig(judge_mode="legacy")).verify(Claim("Fire feels hot", "en"), [judge_source])
     assert result.is_unknown() and len(fake.calls) == 2
     assert "confirm_raw:" + response in result.reasons
     assert result.reasons[-1].startswith(("confirm_error:", "invalid_confirm_schema"))
@@ -124,7 +124,7 @@ def test_malformed_confirmation_abstains(judge_source, languages, response):
 @pytest.mark.parametrize("error", [TimeoutError("timeout"), OSError("offline"), RuntimeError("failed")])
 def test_confirmation_exceptions_abstain(judge_source, languages, error):
     fake = FakeLLM(responses=['{"verdict":"REFUTED","evidence_id":"positive"}', error])
-    result = LLMJudgeVerifier(fake, languages).verify(Claim("Fire feels cold", "en"), [judge_source])
+    result = LLMJudgeVerifier(fake, languages, CureConfig(judge_mode="legacy")).verify(Claim("Fire feels cold", "en"), [judge_source])
     assert result.is_unknown() and len(fake.calls) == 2
     assert "confirm_error:" + type(error).__name__ in result.reasons
     assert any(reason.startswith("judge_raw:") for reason in result.reasons)
@@ -142,7 +142,7 @@ def test_reported_subject_confusions_remain_unknown(source, languages, text, lan
     evidence = next(item for item in source.entries() if item.text == evidence_text)
     fake = FakeLLM(responses=[json.dumps({"verdict": label, "evidence_id": evidence.id}),
                              '{"same_subject":false,"same_property":true,"relation":"DIFFERENT"}'])
-    cure = Cure([source], verifiers=[StructuralVerifier(languages), LLMJudgeVerifier(fake, languages)],
+    cure = Cure([source], verifiers=[StructuralVerifier(languages), LLMJudgeVerifier(fake, languages, CureConfig(judge_mode="legacy"))],
                 languages=languages)
     result = cure.check(text, lang=lang).claims[0]
     assert result.is_unknown() and len(fake.calls) == 2
@@ -152,7 +152,7 @@ def test_reported_subject_confusions_remain_unknown(source, languages, text, lan
 
 
 @pytest.mark.parametrize("response", [
-    "not JSON", '```json\n{"verdict":"SUPPORTED","evidence_id":"positive"}\n```',
+    "not JSON", '```json\n{"verdict":"SUPPORTED","evidence_id":"positive","extra":1}\n```',
     '[]', 'null', '1', '"SUPPORTED"',
     '{"verdict":"SUPPORTED"}',
     '{"verdict":"TRUE","evidence_id":"positive"}',
@@ -164,7 +164,7 @@ def test_reported_subject_confusions_remain_unknown(source, languages, text, lan
     '{"verdict":"SUPPORTED","evidence_id":[]}'])
 def test_invalid_json_or_schema_abstains(judge_source, languages, response):
     fake = FakeLLM(response)
-    result = LLMJudgeVerifier(fake, languages).verify(Claim("Fire feels hot", "en"), [judge_source])
+    result = LLMJudgeVerifier(fake, languages, CureConfig(judge_mode="legacy")).verify(Claim("Fire feels hot", "en"), [judge_source])
     assert result.is_unknown()
     assert result.reasons
     assert result.evidence is None
@@ -173,7 +173,7 @@ def test_invalid_json_or_schema_abstains(judge_source, languages, response):
 @pytest.mark.parametrize("error", [TimeoutError("timeout"), OSError("offline"), RuntimeError("failed")])
 def test_failures_do_not_escape(judge_source, languages, error):
     fake = FakeLLM(error=error)
-    result = LLMJudgeVerifier(fake, languages).verify(Claim("Fire is hot", "en"), [judge_source])
+    result = LLMJudgeVerifier(fake, languages, CureConfig(judge_mode="legacy")).verify(Claim("Fire is hot", "en"), [judge_source])
     assert result.is_unknown()
     assert type(error).__name__ in result.reasons[0]
 
@@ -181,7 +181,7 @@ def test_failures_do_not_escape(judge_source, languages, error):
 @pytest.mark.parametrize("text,sources", [("Zzzzzz", "fixture"), ("Fire is hot", "empty")])
 def test_no_candidates_no_call(judge_source, languages, text, sources):
     fake = FakeLLM(error=AssertionError("must not call model"))
-    result = LLMJudgeVerifier(fake, languages).verify(Claim(text, "en"), [judge_source] if sources == "fixture" else [])
+    result = LLMJudgeVerifier(fake, languages, CureConfig(judge_mode="legacy")).verify(Claim(text, "en"), [judge_source] if sources == "fixture" else [])
     assert result.is_unknown()
     assert result.reasons == ["no_candidates"]
     assert fake.calls == []
@@ -190,12 +190,12 @@ def test_no_candidates_no_call(judge_source, languages, text, sources):
 @pytest.mark.parametrize("text,lang", [("Fire is hot?", "en"), ("If fire is hot", "en"), ("text", "fr")])
 def test_nonassertions_and_missing_pack_no_call(judge_source, languages, text, lang):
     fake = FakeLLM()
-    assert LLMJudgeVerifier(fake, languages).verify(Claim(text, lang), [judge_source]).is_unknown()
+    assert LLMJudgeVerifier(fake, languages, CureConfig(judge_mode="legacy")).verify(Claim(text, lang), [judge_source]).is_unknown()
     assert not fake.calls
 
 
 def test_candidate_id_must_be_in_truncated_prompt(judge_source, languages):
-    config = CureConfig(retrieval={"k": 1})
+    config = CureConfig(judge_mode="legacy", retrieval={"k": 1})
     fake = FakeLLM('{"verdict":"SUPPORTED","evidence_id":"negative"}')
     result = LLMJudgeVerifier(fake, languages, config).verify(Claim("Fire is hot", "en"), [judge_source])
     assert result.is_unknown()
@@ -207,7 +207,7 @@ def test_ambiguous_ids_abstain(judge_source, languages):
     other = IndexedSource()
     other._initialize([Evidence("positive", "Fire is hot", "other", False, meta={"lang": "en"})], languages)
     fake = FakeLLM()
-    result = LLMJudgeVerifier(fake, languages).verify(Claim("Fire is hot", "en"), [judge_source, other])
+    result = LLMJudgeVerifier(fake, languages, CureConfig(judge_mode="legacy")).verify(Claim("Fire is hot", "en"), [judge_source, other])
     assert result.reasons == ["ambiguous_evidence_id"]
     assert fake.calls == []
 
@@ -283,7 +283,7 @@ def test_configured_embedding_model_is_used(judge_source, languages):
             return [[1] for _ in texts]
     fake = Fake(responses=['{"verdict":"SUPPORTED","evidence_id":"positive"}',
                            '{"same_subject":true,"same_property":true,"relation":"EQUIVALENT"}'])
-    config = CureConfig(embedding_model="fake-embed")
+    config = CureConfig(judge_mode="legacy", embedding_model="fake-embed")
     assert LLMJudgeVerifier(fake, languages, config).verify(Claim("Fire is hot", "en"), [judge_source]).is_true()
     assert fake.embedded
 
@@ -307,7 +307,7 @@ def guarded_judge(languages, text, lang, evidence_text, truth, label, config=Non
     second = json.dumps({"same_subject": True, "same_property": True,
                          "relation": "EQUIVALENT" if label == "SUPPORTED" else "CONTRADICTS"})
     fake = FakeLLM(responses=[first, second])
-    judge = LLMJudgeVerifier(fake, languages, config)
+    judge = LLMJudgeVerifier(fake, languages, config or CureConfig(judge_mode="legacy"))
     return judge, fake, source, first, second
 
 
@@ -337,7 +337,7 @@ def test_strict_guard_overrules_both_model_stages(
 def test_guard_off_preserves_legacy_permissive_results(
         languages, text, lang, evidence_text, truth, label, reason, calls):
     judge, fake, source, first, second = guarded_judge(
-        languages, text, lang, evidence_text, truth, label, CureConfig(judge_guard="off"))
+        languages, text, lang, evidence_text, truth, label, CureConfig(judge_mode="legacy", judge_guard="off"))
     result = judge.verify(Claim(text, lang), [source])
     assert result.verdict is (Verdict.TRUE if label == "SUPPORTED" else Verdict.FALSE)
     assert len(fake.calls) == judge.model_calls == 2
@@ -365,7 +365,7 @@ def test_guard_allows_same_terms_reordering_but_not_antonym_inference(
 @pytest.mark.parametrize("label", ["SUPPORTED", "REFUTED"])
 @pytest.mark.parametrize("confirm", [True, False])
 def test_polarity_conflict_is_independent_of_model_label_and_confirmation(languages, label, confirm):
-    config = CureConfig(judge_confirm=confirm)
+    config = CureConfig(judge_mode="legacy", judge_confirm=confirm)
     judge, fake, source, _, _ = guarded_judge(
         languages, "Fire is not hot", "en", "Fire is hot", True, label, config)
     result = judge.verify(Claim("Fire is not hot", "en"), [source])
@@ -378,7 +378,7 @@ def test_polarity_conflict_is_independent_of_model_label_and_confirmation(langua
 
 def test_post_guard_cannot_be_bypassed_by_disabling_confirmation(languages):
     judge, fake, source, _, _ = guarded_judge(languages, "물불은 뜨겁다", "ko", "불은 뜨겁다",
-                                            True, "SUPPORTED", CureConfig(judge_confirm=False))
+                                            True, "SUPPORTED", CureConfig(judge_mode="legacy", judge_confirm=False))
     result = judge.verify(Claim("물불은 뜨겁다", "ko"), [source])
     assert result.is_unknown() and result.reasons[-1] == "term_mismatch"
     assert len(fake.calls) == judge.model_calls == 1

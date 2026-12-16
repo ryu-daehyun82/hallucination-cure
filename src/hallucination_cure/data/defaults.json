@@ -8,6 +8,11 @@
   "style_enabled": false,
   "judge_confirm": true,
   "judge_guard": "strict",
+  "judge_mode": "consensus",
+  "consensus_min_judges": 2,
+  "nli_threshold": 0.5,
+  "quote_min_chars": 8,
+  "refute_confirm": true,
   "llm": {
     "timeout": 30
   },
@@ -23,6 +28,8 @@
   "judge": {
     "prompt": "judge.txt",
     "confirm_prompt": "confirm.txt",
+    "quote_prompt": "judge_quote.txt",
+    "refute_confirm_prompt": "refute_confirm.txt",
     "completion_options": {
       "temperature": 0
     },
