@@ -1,10 +1,16 @@
 # Hallucination Cure
 
+[![CI](https://github.com/ryu-daehyun82/hallucination-cure/actions/workflows/ci.yml/badge.svg)](https://github.com/ryu-daehyun82/hallucination-cure/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+[한국어](README.md) | **English**
+
 > **사람이 규칙을 세우고, AI는 말을 돕는다.**  
 > **사람과 AI는 함께하는 거야.**  
 > **이건 하스토리다.**
 
-A pluggable **TRUE / FALSE / UNKNOWN** gate for claims in LLM responses. Verdicts describe agreement with registered evidence. In strict output, UNKNOWN claims are presented as unverified. Author: **dany**. [한국어](README.md)
+A pluggable **TRUE / FALSE / UNKNOWN** gate for claims in LLM responses. Verdicts describe agreement with registered evidence. In strict output, UNKNOWN claims are presented as unverified. Author: **dany**.
 
 ## Installation and quick start
 
@@ -243,5 +249,14 @@ Warm in-memory structural throughput, median of three 20,000-query rounds: **187
 - The LLM judge only resolves order, role and inflection differences between sentences with the same content lemmas. It does not infer synonyms or antonyms (`larger↔smaller`); those cases remain UNKNOWN. For example, “Whole is larger than part” versus “Part is smaller than whole” yields `term_mismatch`. Passing guards does not guarantee model comprehension.
 - Annotate preserves the original verbatim, including any unverified assertions. Present the verdict list with it, or expose strict rendering when uncertain assertions must be qualified.
 - Embedding reranking was not verified against a real server. Kiwi was unavailable.
+
+## Related Projects
+
+| Repository | Role |
+|---|---|
+| [`hallucination-cure-lite`](https://github.com/ryu-daehyun82/hallucination-cure-lite) | Lightweight rule-based bilingual Korean/English assertion blocker and tone softener without LLM calls |
+| [`llm-safety-guard`](https://github.com/ryu-daehyun82/llm-safety-guard) | Multi-layer LLM safety guards, constitution policy engine, WriteGate and Context Trust Gate |
+| [`aica-orchestrator`](https://github.com/ryu-daehyun82/aica-orchestrator) | Signed-permit, budget-bounded AI execution governance and hybrid routing kernel |
+| [`dev-verify-core`](https://github.com/ryu-daehyun82/dev-verify-core) | Hash-bound verification core engine for snapshots, oracles and observed runs |
 
 MIT License. Copyright (c) 2025 dany.

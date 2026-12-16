@@ -1,10 +1,16 @@
 # Hallucination Cure
 
+[![CI](https://github.com/ryu-daehyun82/hallucination-cure/actions/workflows/ci.yml/badge.svg)](https://github.com/ryu-daehyun82/hallucination-cure/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**한국어** | [English](README.en.md)
+
 > **사람이 규칙을 세우고, AI는 말을 돕는다.**  
 > **사람과 AI는 함께하는 거야.**  
 > **이건 하스토리다.**
 
-LLM 응답의 주장을 등록된 근거에 비춰 **TRUE / FALSE / UNKNOWN**으로 판정하는 범용 플러그인입니다. UNKNOWN은 strict 출력에서 불확실한 주장으로 표시합니다. 판정은 실제 세계 전체가 아니라 사용자가 연결한 지식 출처를 기준으로 합니다. 작성자: **dany**. [English](README.en.md)
+LLM 응답의 주장을 등록된 근거에 비춰 **TRUE / FALSE / UNKNOWN**으로 판정하는 범용 플러그인입니다. UNKNOWN은 strict 출력에서 불확실한 주장으로 표시합니다. 판정은 실제 세계 전체가 아니라 사용자가 연결한 지식 출처를 기준으로 합니다. 작성자: **dany**.
 
 ## 설치
 
@@ -273,5 +279,14 @@ Ollama의 OpenAI 호환 주소로 로컬 모델 두 개를 붙여 잰 결과입�
 - LLM 판정기는 같은 내용어로 된 문장의 어순·역할·활용 차이만 풉니다. 동의어·반의어 추론(`larger↔smaller`)은 하지 않고 UNKNOWN으로 둡니다. 예를 들어 “Whole is larger than part”는 근거 “Part is smaller than whole”과 내용어가 달라 `term_mismatch`입니다. 가드를 통과해도 모델의 의미 이해 정확도가 보장되지는 않습니다.
 - annotate는 원문을 그대로 보존하므로 원문의 UNKNOWN 단정도 남습니다. 사용자에게 안전하게 노출하려면 판정 목록을 함께 보여주거나 strict 렌더링을 사용하세요. 원문 자체를 수정하지 않습니다.
 - 임베딩 재정렬은 실제 서버로 검증하지 않았습니다. 선택형 Kiwi는 미설치로 실행 검증하지 못했습니다.
+
+## 관련 프로젝트
+
+| 저장소 | 설명 |
+|---|---|
+| [`hallucination-cure-lite`](https://github.com/ryu-daehyun82/hallucination-cure-lite) | 외부 LLM 없이 규칙·KB 정규화 기반으로 작동하는 경량 한/영 단정 억제·완화 엔진 |
+| [`llm-safety-guard`](https://github.com/ryu-daehyun82/llm-safety-guard) | 다층 LLM 방어 가드 · 불변 헌법 정책 엔진 · WriteGate · Context Trust Gate |
+| [`aica-orchestrator`](https://github.com/ryu-daehyun82/aica-orchestrator) | 서명 허가·예산 예약·멱등 추론 기반 AI 실행 통제 및 하이브리드 라우팅 커널 |
+| [`dev-verify-core`](https://github.com/ryu-daehyun82/dev-verify-core) | 스냅샷·오라클·실측 관측을 해시로 묶는 개발 검증 코어 엔진 |
 
 MIT License. Copyright (c) 2025 dany.
