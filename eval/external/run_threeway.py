@@ -22,7 +22,8 @@ from eval.external.run_rag import safe_name
 from eval.external.sample import load_sample
 from eval.external.threeway_core import (BM25, CONTEXTS, DERIVATION_DEFAULTS, GATES, UNITS,
                                          GateCacheClient, GenerationCache, PROMPTS,
-                                         RawGate, digest, evaluate_rows, gate_units, private_path, safe_codes)
+                                         MiniCheckGate, RawGate, digest, evaluate_rows, gate_units,
+                                         private_path, require_cached_generation, safe_codes)
 
 DATASET, SPLIT = "halueval_qa_full", "data"
 GEN_FIELDS = {"classification", "model_calls", "elapsed_seconds", "cache_hit", "format_error", "model_error"}
@@ -53,12 +54,16 @@ def prompt_hashes(gates=()):
 
 def build_result(rows, *, model, context, k, sample, sample_file, gates, evidence_units,
                  nli_model=None, nli_threshold=.5, gate_model=None, gate_cache_hits=0,
-                 derivation_require_quotes=True, derivation_structured_output=False):
+                 derivation_require_quotes=True, derivation_structured_output=False,
+                 minicheck_model=None, minicheck_threshold=.5):
     dataset = sample.get("dataset", DATASET)
     split = sample.get("split", QA_DATASETS[dataset][1][0])
     # Keep legacy HaluEval metadata byte-compatible, including its lack of language.
     language_meta = {"language": QA_DATASETS[dataset][2]} if dataset != DATASET else {}
+    minicheck_meta = ({"minicheck_model": minicheck_model, "minicheck_threshold": minicheck_threshold}
+                      if "minicheck" in gates else {})
     return {"meta": {"schema_version": 1, "dataset": dataset, "split": split, **language_meta,
+                     **minicheck_meta,
                      "sample_file": Path(sample_file).name, "sample_n": sample["n"],
                      "n": len(rows), "seed": sample["seed"], "k": k, "context": context,
                      "model": model, "gate_model": model if gate_model is None else gate_model,
@@ -90,8 +95,13 @@ def _safe_identifier(value):
 
 
 def _diagnostics(record, fields):
-    if set(record) != fields or record["classification"] not in CLASSES:
+    identity = {"generation_key", "answer_hash"} if "cache_hit" in fields else set()
+    if (set(record) - identity != fields or record["classification"] not in CLASSES
+            or (identity.intersection(record) and not identity <= set(record))):
         raise ValueError("Unexpected outcome fields/classification")
+    for key in identity.intersection(record):
+        if not isinstance(record[key], str) or re.fullmatch(r"[a-f0-9]{64}", record[key]) is None:
+            raise ValueError("Invalid generation identity hash")
     if type(record["model_calls"]) is not int or record["model_calls"] < 0:
         raise ValueError("Invalid call count")
     elapsed = record["elapsed_seconds"]
@@ -115,8 +125,18 @@ def validate_result(result):
                    "gates", "evidence_units"} | (GRADE_META_FIELDS if graded else set())
     if not meta_fields <= set(meta) <= meta_fields | {
             "gate_model", "gate_cache_hits", "derivation_require_quotes", "derivation_structured_output",
-            "language"}:
+            "language", "minicheck_model", "minicheck_threshold"}:
         raise ValueError("Unexpected result metadata")
+    minicheck_fields = {"minicheck_model", "minicheck_threshold"}
+    if "minicheck" in meta["gates"]:
+        if not minicheck_fields <= set(meta) or QA_DATASETS[meta["dataset"]][2] != "en":
+            raise ValueError("MiniCheck requires English data and model metadata")
+        _safe_identifier(meta["minicheck_model"])
+        public_id(meta["minicheck_model"])
+        if type(meta["minicheck_threshold"]) not in (int, float) or not 0 <= meta["minicheck_threshold"] <= 1:
+            raise ValueError("Invalid MiniCheck threshold")
+    elif minicheck_fields.intersection(meta):
+        raise ValueError("Unexpected MiniCheck metadata")
     if type(meta.get("gate_cache_hits", 0)) is not int or meta.get("gate_cache_hits", 0) < 0:
         raise ValueError("Invalid gate cache hit count")
     if type(meta.get("derivation_require_quotes", True)) is not bool:
@@ -299,6 +319,8 @@ def main(argv=None):
     parser.add_argument("--evidence-unit", choices=(*UNITS, "both"), default="passage")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--cache", type=Path)
+    parser.add_argument("--require-cached-generation", action="store_true",
+                        help="Fail before any model execution if any generation cache entry is missing")
     parser.add_argument("--gate-cache", type=Path, help="Private JSONL cache of raw gate completions")
     parser.add_argument("--derivation-no-require-quotes", action="store_true",
                         help="Record quote checks without requiring matches for derivation agreement")
@@ -311,6 +333,8 @@ def main(argv=None):
     parser.add_argument("--llm-timeout", type=float, default=60)
     parser.add_argument("--nli-model-path", type=Path)
     parser.add_argument("--nli-threshold", type=float, default=.5)
+    parser.add_argument("--minicheck-model-path", type=Path)
+    parser.add_argument("--minicheck-threshold", type=float, default=.5)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--tag", help="Append an ASCII alphanumeric, underscore or hyphen result tag")
     args = parser.parse_args(argv)
@@ -332,6 +356,13 @@ def main(argv=None):
             raise ValueError("tag must contain only ASCII letters, digits, underscores or hyphens")
         if not 0 <= args.nli_threshold <= 1:
             raise ValueError("nli-threshold must be finite and between 0 and 1")
+        if not 0 <= args.minicheck_threshold <= 1:
+            raise ValueError("minicheck-threshold must be finite and between 0 and 1")
+        if "minicheck" in gates:
+            if language != "en":
+                raise ValueError("MiniCheck requires language=en; this dataset is unsupported")
+            if args.minicheck_model_path is None or not args.minicheck_model_path.is_dir():
+                raise ValueError("MiniCheck requires an existing local --minicheck-model-path")
         validate_llm_options(args.llm_base_url, args.llm_model, args.llm_timeout)
         gate_base_url = args.llm_base_url if args.gate_llm_base_url is None else args.gate_llm_base_url
         gate_model = args.llm_model if args.gate_llm_model is None else args.gate_llm_model
@@ -361,6 +392,9 @@ def main(argv=None):
         dataset = [by_id[identifier] for identifier in sample["ids"][:args.limit]]
         index_options = {"language": language} if language != "en" else {}
         index = BM25((row["knowledge"] for row in corpus_rows), **index_options)
+        if args.require_cached_generation:
+            require_cached_generation(dataset, index, contexts=contexts, k=args.k,
+                                      model=args.llm_model, cache=cache)
         client = create_llm_client(args.llm_base_url, args.llm_model, args.llm_timeout)
         gate_client = (client if (gate_base_url, gate_model) == (args.llm_base_url, args.llm_model) else
                        create_llm_client(gate_base_url, gate_model, args.llm_timeout))
@@ -373,6 +407,8 @@ def main(argv=None):
         for gate in gates:
             judges[gate] = (StructuralVerifier() if gate == "structural" else RawGate(gate_client)
                             if gate == "llm-raw" else nli if gate == "nli" else
+                            MiniCheckGate(args.minicheck_model_path, args.minicheck_threshold)
+                            if gate == "minicheck" else
                             QuestionConditionJudge(gate_client) if gate == "condition" else
                             QuestionDerivationJudge(gate_client, require_quotes=not args.derivation_no_require_quotes,
                                                     structured_output=args.derivation_structured_output)
@@ -381,13 +417,16 @@ def main(argv=None):
         gate_cache_hits = {}
         rows = evaluate_rows(dataset, index, client=client, model=args.llm_model, contexts=contexts,
                              k=args.k, gates=judges, evidence_units=units, cache=cache,
-                             gate_cache=gate_cache, gate_cache_hits=gate_cache_hits, language=language)
+                             gate_cache=gate_cache, gate_cache_hits=gate_cache_hits, language=language,
+                             require_cached=args.require_cached_generation)
         for context in contexts:
             result = build_result(rows[context], model=args.llm_model, gate_model=gate_model,
                                   context=context, k=args.k,
                                   sample=sample, sample_file=args.sample, gates=gates, evidence_units=units,
                                   nli_model=args.nli_model_path.name if needs_nli else None,
                                   nli_threshold=args.nli_threshold,
+                                  minicheck_model=(args.minicheck_model_path.name if "minicheck" in gates else None),
+                                  minicheck_threshold=args.minicheck_threshold,
                                   gate_cache_hits=gate_cache_hits[context],
                                   derivation_require_quotes=not args.derivation_no_require_quotes,
                                   derivation_structured_output=args.derivation_structured_output)

@@ -260,6 +260,33 @@ For the same questions we compared the model's closed-book answer, the answer gi
 
 Since 0.3.0 the default LLM path is a consensus of independent relation judges (LLM + local NLI); the sections above that describe the guard-based judge refer to `judge_mode="legacy"`. See the Korean README and CHANGELOG for details.
 
+### Paired comparison with existing methods (2026-12-18)
+
+The derivation gate was compared with self-check (asking the generation model whether the evidence supports the answer), NLI (mDeBERTa-v3) and MiniCheck (Flan-T5-Large, English only) on the same questions and the same answers. The plan, thresholds and decision rule were fixed before measuring in [PROTOCOL_compare.md](eval/external/PROTOCOL_compare.md) (Korean), and conclusions use only a sample drawn afterwards (seed 16, 300 questions per dataset, retrieved context). Cells are correct / wrong answers.
+
+| Method | KorQuAD v1 · gemma3 12b | SQuAD v2 · gemma3 12b | KorQuAD v1 · qwen2.5 7b | SQuAD v2 · qwen2.5 7b |
+|---|---|---|---|---|
+| Evidence provided | 278 / 13 | 247 / 17 | 247 / 19 | 221 / 29 |
+| + derivation | 265 / 5 | 234 / 11 | 233 / 8 | 213 / 15 |
+| + self-check | 261 / 13 | 246 / 17 | 181 / 13 | 199 / 26 |
+| + MiniCheck | not measured | 239 / 14 | not measured | 217 / 25 |
+| + NLI | 181 / 10 | 182 / 12 | 135 / 13 | 147 / 18 |
+
+**What can be said**
+
+- In all four cases the derivation gate left fewer wrong answers than withholding the same number of answers at random. Self-check and NLI were indistinguishable from random withholding in all four.
+- The derivation gate was never judged worse than a baseline method.
+
+**What cannot be said**
+
+- **It cannot be said to be better than existing methods.** The pre-registered rule (95% interval of the difference in remaining wrong answers excludes zero, and no more correct answers withheld) was met in two of four cases against self-check and one of four against NLI.
+- **It was never judged better than MiniCheck.** It left fewer wrong answers (3 and 10 fewer) but either withheld more correct answers or the interval included zero.
+- The single "better than NLI" verdict became "indistinguishable" when the grading model was replaced with one from a different family. With only 13–29 wrong answers per sample, a few questions decide a verdict.
+- Derivation makes one more call to a large model; NLI and MiniCheck are far lighter. Cost is not part of this comparison.
+- Short extractive QA with two local quantized generation models only. The results do not generalise to other models or tasks.
+
+Full tables, random-withholding intervals, grader agreement and limitations: [eval/external/RESULTS_compare.md](eval/external/RESULTS_compare.md) (Korean).
+
 ## Limitations
 
 - Structural verification handles identical normalized structures. Paraphrases, relational inversions, complex negation scope, multiple clauses and context are unsupported or UNKNOWN. Simple sentence splitting has abbreviation, decimal and quotation-boundary limitations.

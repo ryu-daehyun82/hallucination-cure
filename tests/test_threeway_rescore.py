@@ -115,6 +115,18 @@ def read_json(file):
     return json.loads(file.read_text(encoding="utf-8"))
 
 
+def refresh_fixture_hashes(bundle):
+    records = {r["key"]: r for r in map(json.loads, bundle["cache"].read_text().splitlines())}
+    for file in bundle["files"]:
+        result = read_json(file)
+        for row in result["rows"]:
+            for arm in ("closed", "rag"):
+                saved = records[row[arm]["generation_key"]]
+                row[arm]["answer_hash"] = threeway_core.generation_fingerprint(
+                    saved["answer"], saved["statement"], saved["format_error"])
+        file.write_text(json.dumps(result))
+
+
 def test_wrong_only_flip_gates_deduplicate_closed_and_preserve_inputs(bundle, monkeypatch):
     snapshots = {file: file.read_bytes() for file in [*bundle["files"], bundle["cache"]]}
     client, created, validated = install_client(monkeypatch, ['{"equivalent":true}', '{"equivalent":false}'])
@@ -288,6 +300,7 @@ def test_each_condition_restores_its_own_rag_answer(bundle, monkeypatch):
             prompt=(PROMPTS / "answer_rag.txt").read_text())
         next(record for record in records if record["key"] == key)["answer"] = answer
     bundle["cache"].write_text("".join(json.dumps(record) + "\n" for record in records))
+    refresh_fixture_hashes(bundle)
     client, _, _ = install_client(monkeypatch, ['{"equivalent":true}', '{"equivalent":false}',
         '{"equivalent":false}', '{"equivalent":false}', '{"equivalent":true}'])
     rescore.main(cli_args(bundle))
@@ -307,6 +320,7 @@ def test_correct_abstain_and_cached_generation_format_errors_are_never_graded(bu
         elif record["answer"] == "steam":
             record["answer"] = "frozen water"
     bundle["cache"].write_text("".join(json.dumps(record) + "\n" for record in records))
+    refresh_fixture_hashes(bundle)
     for file in bundle["files"]:
         value = read_json(file)
         for arm in ("closed", "rag"):
@@ -633,3 +647,34 @@ def test_cli_help_without_optional_model_libraries():
     process = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env)
     assert process.returncode == 0, process.stderr
     assert "--grade-cache" in process.stdout and "--audit-out" in process.stdout
+
+
+def test_grader_tags_preserve_default_and_other_grader_outputs(bundle, monkeypatch):
+    file = bundle["files"][0]
+    install_client(monkeypatch, ['{"equivalent":false}'] * 2)
+    assert rescore.main(cli_args(bundle, [file])) == 0
+    original = graded(file).read_bytes()
+    client, _, _ = install_client(monkeypatch, ['{"equivalent":true}'] * 2)
+    args = cli_args(bundle, [file]) + ["--tag", "alternate"]
+    args[args.index("--grader-model") + 1] = "alternate-grader"
+    assert rescore.main(args) == 0
+    output = file.with_name(file.stem + "_graded_alternate.json")
+    assert read_json(output)["meta"]["grader_model"] == "alternate-grader"
+    assert len(client.inputs) == 2 and graded(file).read_bytes() == original
+    with pytest.raises(SystemExit):
+        rescore.main(args)
+    args[-1] = "invalid/tag"
+    with pytest.raises(SystemExit):
+        rescore.main(args)
+
+
+def test_hash_mismatch_with_unchanged_string_grade_fails_before_grading(bundle, monkeypatch):
+    records = list(map(json.loads, bundle["cache"].read_text().splitlines()))
+    for record in records:
+        if record["answer"] == "steam":
+            record["answer"] = "another wrong answer"
+    bundle["cache"].write_text("".join(json.dumps(record) + "\n" for record in records))
+    client, created, _ = install_client(monkeypatch, [])
+    with pytest.raises(SystemExit):
+        rescore.main(cli_args(bundle))
+    assert created == client.inputs == []

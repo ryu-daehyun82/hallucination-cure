@@ -19,7 +19,8 @@ from eval.external.run_rag import safe_name
 from eval.external.run_threeway import _safe_identifier, validate_result, write_result
 from eval.external.sample import load_sample
 from eval.external.threeway_core import (BM25, GenerationCache, PROMPTS, digest,
-                                         generation_request, private_path, reference_answers, score_answer)
+                                         generation_fingerprint, generation_request, private_path,
+                                         reference_answers, score_answer)
 
 
 def parse_grade(raw):
@@ -104,6 +105,10 @@ def restore_answers(result, *, sample, sample_file, by_id, index, cache, prompts
             if key not in cache.entries:
                 raise ValueError("Generation cache entry missing; generation is never rerun")
             saved = cache.entries[key]
+            fingerprint = generation_fingerprint(saved["answer"], saved["statement"], saved["format_error"])
+            if (row[arm].get("generation_key", key) != key
+                    or row[arm].get("answer_hash", fingerprint) != fingerprint):
+                raise ValueError("Generation cache and result identity mismatch")
             classification = score_answer(saved["answer"], reference_answers(item), language=language)
             if classification != row[arm]["classification"]:
                 raise ValueError("Generation cache and result classification mismatch")
@@ -172,10 +177,14 @@ def main(argv=None):
     parser.add_argument("--grader-timeout", type=float, default=60)
     parser.add_argument("--grade-cache", type=Path)
     parser.add_argument("--audit-out", type=Path)
+    parser.add_argument("--tag", help="Append an ASCII alphanumeric, underscore or hyphen grading tag")
     args = parser.parse_args(argv)
     try:
         files = [file for group in args.result for file in group]
-        outputs = [file.with_name(file.stem + "_graded.json") for file in files]
+        if args.tag is not None and re.fullmatch(r"[A-Za-z0-9_-]+", args.tag) is None:
+            raise ValueError("tag must contain only ASCII letters, digits, underscores or hyphens")
+        suffix = "_" + args.tag if args.tag is not None else ""
+        outputs = [file.with_name(file.stem + "_graded" + suffix + ".json") for file in files]
         if len({file.resolve() for file in files}) != len(files):
             raise ValueError("Duplicate result input")
         if any(file.exists() or file.is_symlink() for file in outputs):

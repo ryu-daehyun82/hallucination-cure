@@ -17,7 +17,7 @@ from eval.external.llm_methods import CountedClient, load_raw_prompt, raw_judge
 from eval.external.run_rag import SAFE_CODES as RAG_SAFE_CODES
 
 CONTEXTS = ("gold", "retrieved", "missing")
-GATES = ("structural", "llm-raw", "nli", "consensus", "condition", "derivation")
+GATES = ("structural", "llm-raw", "nli", "minicheck", "consensus", "condition", "derivation")
 UNITS = ("passage", "sentence")
 DERIVATION_DEFAULTS = {"comparison_used": False, "comparison_overrode": False,
                        "string_agree": None, "model_agree": None,
@@ -208,16 +208,39 @@ def generation_request(item, passages, *, condition, k, model, prompt):
     return key, messages, options
 
 
-def generate_answer(item, passages, *, condition, k, client, model, prompt, cache=None):
+def generation_fingerprint(answer, statement, format_error):
+    return digest(json.dumps([answer, statement, format_error], ensure_ascii=False))
+
+
+def require_cached_generation(dataset, index, *, contexts, k, model, cache):
+    """Preflight the entire run, before constructing any model or gate client."""
+    if cache is None:
+        raise ValueError("Cached generation is required")
+    prompts = {arm: (PROMPTS / f"answer_{arm}.txt").read_text(encoding="utf-8")
+               for arm in ("closed", "rag")}
+    for item in dataset:
+        for condition in ("closed", *contexts):
+            passages = [] if condition == "closed" else index.context(item, condition, k)
+            key, _, _ = generation_request(item, passages, condition=condition, k=k,
+                model=model, prompt=prompts["closed" if condition == "closed" else "rag"])
+            if key not in cache.entries:
+                raise ValueError("Generation cache entry missing; generation is forbidden")
+
+
+def generate_answer(item, passages, *, condition, k, client, model, prompt, cache=None,
+                    require_cached=False):
     key, messages, options = generation_request(item, passages, condition=condition, k=k,
                                                 model=model, prompt=prompt)
     diagnostics = {"model_calls": 0, "elapsed_seconds": 0.0, "cache_hit": False,
-                   "format_error": False, "model_error": False}
+                   "format_error": False, "model_error": False, "generation_key": key}
     if cache is not None and key in cache.entries:
         saved = cache.entries[key]
         return {"answer": saved["answer"], "statement": saved["statement"]}, {
             **diagnostics, "cache_hit": True, "format_error": saved["format_error"],
-            "model_error": saved["format_error"]}
+            "model_error": saved["format_error"], "answer_hash": generation_fingerprint(
+                saved["answer"], saved["statement"], saved["format_error"])}
+    if require_cached:
+        raise ValueError("Generation cache entry missing; generation is forbidden")
     counted, start = CountedClient(client), perf_counter()
     value = {"answer": "", "statement": ""}
     try:
@@ -231,6 +254,8 @@ def generate_answer(item, passages, *, condition, k, client, model, prompt, cach
         except (ValueError, TypeError):
             diagnostics.update(format_error=True, model_error=True)
     diagnostics.update(model_calls=counted.model_calls, elapsed_seconds=perf_counter() - start)
+    diagnostics["answer_hash"] = generation_fingerprint(value["answer"], value["statement"],
+                                                        diagnostics["format_error"])
     if cache is not None and (not diagnostics["model_error"] or diagnostics["format_error"]):
         cache.put(key, value["answer"], value["statement"], diagnostics["format_error"])
     return value, diagnostics
@@ -268,6 +293,41 @@ class RawGate:
                                 counted, self.prompt)
         self.model_calls += counted.model_calls
         return Verdict(label), None, {**meta, "reason_codes": list(meta["model_error_counts"])}
+
+
+class MiniCheckGate:
+    """Pass when any evidence unit supports the shared answer statement."""
+    name = "minicheck"
+
+    def __init__(self, model_path=None, threshold=.5, *, scorer=None):
+        if type(threshold) not in (int, float) or not 0 <= threshold <= 1:
+            raise ValueError("MiniCheck threshold must be finite and between 0 and 1")
+        if scorer is None:
+            from eval.baselines.scorers import MiniCheckScorer
+            scorer = MiniCheckScorer(model_path)
+        self.scorer, self.threshold, self.model_calls = scorer, threshold, 0
+
+    def judge(self, claim, evidences):
+        if not evidences:
+            return Verdict.UNKNOWN, None, {"reason_codes": ["no_evidence"], "model_calls": 0}
+        batch_size = getattr(self.scorer, "batch_size", 32)
+        if type(batch_size) is not int or batch_size < 1:
+            raise ValueError("MiniCheck batch size must be a positive integer")
+        pairs, scores, before = [(e.text, claim.text) for e in evidences], [], self.model_calls
+        for start in range(0, len(pairs), batch_size):
+            self.model_calls += 1
+            scores.extend(self.scorer.score(pairs[start:start + batch_size]))
+        if len(scores) != len(evidences):
+            raise ValueError("MiniCheck must return one score per evidence unit")
+        support = [score["support"] for score in scores]
+        if any(type(p) not in (int, float) or not math.isfinite(p) or not 0 <= p <= 1
+               for p in support):
+            raise ValueError("MiniCheck support probabilities must be finite and between 0 and 1")
+        selected = max(range(len(support)), key=support.__getitem__)
+        verdict = Verdict.TRUE if support[selected] >= self.threshold else Verdict.UNKNOWN
+        return verdict, evidences[selected] if verdict is Verdict.TRUE else None, {
+            "reason_codes": ["candidate_bound_judgment" if verdict is Verdict.TRUE else "no_evidence"],
+            "model_calls": self.model_calls - before}
 
 
 def gate_units(gate, evidence_units):
@@ -317,27 +377,33 @@ def run_gate(judge, claim, evidences, *, question=None, answer=None):
 
 def evaluate_rows(dataset, index, *, client, model, contexts=CONTEXTS, k=3, gates=None,
                   evidence_units=("passage",), cache=None, gate_cache=None, gate_cache_hits=None,
-                  language="en"):
+                  language="en", require_cached=False):
     gates = gates if gates is not None else {"structural": StructuralVerifier()}
     if (not contexts or len(set(contexts)) != len(contexts) or set(contexts) - set(CONTEXTS)
             or not gates or set(gates) - set(GATES) or not evidence_units
             or len(set(evidence_units)) != len(evidence_units) or set(evidence_units) - set(UNITS)
             or type(k) is not int or k < 1):
         raise ValueError("Invalid threeway configuration")
+    if "minicheck" in gates and language != "en":
+        raise ValueError("MiniCheck requires language=en")
+    if require_cached:
+        require_cached_generation(dataset, index, contexts=contexts, k=k, model=model, cache=cache)
     languages = LanguageManager()
     prompts = {name: (PROMPTS / f"answer_{name}.txt").read_text(encoding="utf-8")
                for name in ("closed", "rag")}
     results = {context: [] for context in contexts}
     for number, item in enumerate(dataset, 1):
         closed, closed_meta = generate_answer(item, [], condition="closed", k=k, client=client,
-                                              model=model, prompt=prompts["closed"], cache=cache)
+                                              model=model, prompt=prompts["closed"], cache=cache,
+                                              require_cached=require_cached)
         closed_score = ("model_abstain" if closed_meta["model_error"] else
                         score_answer(closed["answer"], reference_answers(item), language=language))
         for context in contexts:
             hits_before = gate_cache.hits if gate_cache is not None else 0
             passages = index.context(item, context, k)
             answer, generation = generate_answer(item, passages, condition=context, k=k, client=client,
-                                                  model=model, prompt=prompts["rag"], cache=cache)
+                                                  model=model, prompt=prompts["rag"], cache=cache,
+                                                  require_cached=require_cached)
             score = ("model_abstain" if generation["model_error"] else
                      score_answer(answer["answer"], reference_answers(item), language=language))
             row = {"id": public_id(item["id"]), "context": context,

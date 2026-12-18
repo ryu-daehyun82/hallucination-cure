@@ -621,3 +621,150 @@ KorQuAD v1 (한국어). 모델 단독은 정답 59·오답 140·답 안 함 101,
 문자열 채점은 별칭·번역·표기 차이를 오답으로 셀 수 있고, 토큰 포함 규칙은 답에 불필요하거나 잘못된 설명이 섞여도 맞다고 셀 수 있다. statement와 answer의 의미적 일치도 별도 모델로 검증하지 않는다. 세 갈래에는 같은 규칙을 적용하지만 실제 사용자 답변 품질 전체를 측정하지는 않는다.
 
 HaluEval QA에는 HotpotQA 유래 다단계 질문이 있어 문단 하나의 관계 판정과 질문의 전체 답 추론이 다를 수 있다. 모델이 학습 중 데이터를 보았을 가능성도 배제할 수 없다. missing은 지정 knowledge 문자열을 제거할 뿐, 다른 문단에 동등한 근거가 없음을 보장하지 않는다. 작은 표본과 문항 단위 bootstrap은 원문을 공유한 문항의 군집 의존성을 충분히 반영하지 못한다. 검색기는 BM25 하나뿐이며 k·토큰화·문장 분리·모델 입력 길이 제한·NLI 문턱에 따라 결과가 달라질 수 있다. 로컬 형식 시험은 실제 모델 성능·속도·오류율이나 운영 수용성을 입증하지 않는다. 실측 성능 주장은 후속 실행 결과로만 판단한다.
+
+## 기존 방법과의 비교
+
+측정 전에 고정한 [PROTOCOL_compare.md](PROTOCOL_compare.md)를 따른다. 아래는 외부 실행자를 위한 Bash 명령이다. 2026-12-18에 잰 결과는 [RESULTS_compare.md](RESULTS_compare.md)에 있다. 모델·데이터는 이미 있는 로컬 사본만 쓴다. `PYTHON`, `DATA_ROOT`, `SAMPLE_DIR`, `RESULT_DIR`, `GENERATION_CACHE`, `GRADE_CACHE`, `GATE_CACHE`, `NLI_MODEL_PATH`, `MINICHECK_MODEL_PATH`와 각 모델·서버 환경변수를 먼저 설정한다. 캐시 변수는 `.pytest_tmp`와 공개 결과 폴더 밖을 가리켜야 한다. `RESULT_DIR`에는 새 출력 위치를, 꼬리표 변수에는 서로 다른 ASCII 영숫자·밑줄·하이픈 값을 준다. 같은 이름이 있으면 중단하며 덮어쓰지 않는다.
+
+기본 생성 모델은 `HCURE_LLM_MODEL`(계획의 gemma3 12b), 재도출 모델은 `GATE_LLM_MODEL`(gemma3 27b), 기본 채점 모델은 `GRADER_MODEL`(gemma3 27b)이다. `ALT_LLM_MODEL`에는 계획의 qwen2.5 7b, `ALT_GRADER_MODEL`에는 생성·기본 채점과 다른 계열의 로컬 모델 식별자를 설정한다. 각 식별자는 서버가 받는 정확한 이름을 사용한다. `HCURE_LLM_BASE_URL`, `GATE_LLM_BASE_URL`, `GRADER_BASE_URL`, `ALT_LLM_BASE_URL`, `ALT_GRADER_BASE_URL`은 해당 서버 주소다. `PRIMARY_GRADE_TAG`, `ALT_GRADE_TAG`는 두 채점 결과를 구분한다.
+
+`minicheck`는 기존 MiniCheck Flan-T5-Large 채점기를 재사용하며 문단별 `(근거, 답 statement)` 지지 확률의 최댓값이 기본 문턱 0.5 이상이면 통과한다. 한국어 데이터에서는 요청 즉시 실패한다. torch·transformers는 실제 로컬 관문을 생성할 때만 불러온다.
+
+기존 관문과 계획 사이에는 다음 차이가 남아 있다. NLI는 최대 함의 확률이 0.5 이상이어도 **다른 문단의 최대 모순 확률이 더 크면** 통과시키지 않는다. 따라서 계획의 단순 함의 문턱 규칙과 완전히 같지 않으며, 비교 결과에는 이 제한을 함께 적는다. `llm-raw`는 기본값에서는 생성과 같은 모델이지만 `--gate-llm-model`을 별도로 주면 그 모델을 쓴다. 아래 명령은 자기 점검을 생성 모델로, 재도출을 별도 모델로 나눠 호출한다. 두 기존 관문의 판정 코드는 변경하지 않았다.
+
+새 공개 결과의 `generation_key`는 요청을, `answer_hash`는 파싱한 답·statement·형식 오류 여부를 해시한다. 질문·답 원문은 저장하지 않는다. 생성 캐시의 키와 기존 형식은 그대로이며, 모델 식별자도 키에 포함된다. 결과 파일명에는 생성 모델의 정리된 이름이 들어가고 meta에는 원래 식별자가 들어간다. 정리된 이름이 충돌하더라도 기존 출력 거부와 모델별 캐시 키로 혼합을 막는다. 명시적 출력 이름을 쓸 때는 아래처럼 생성 모델마다 다른 실행 꼬리표를 쓴다.
+
+### (가) 기존 답에 기준 관문 돌리기
+
+다음 함수를 한 번 정의한다. `cached`는 **전체 표본·두 조건의 캐시가 있는지 먼저 검사**하며 하나라도 없으면 생성·관문 호출 전에 실패한다. `new`는 확인 표본 또는 다른 생성 모델을 처음 생성할 때만 쓴다. 각 실행에서 closed는 문항당 한 번, RAG는 조건별 한 번 생성한다. 관문들은 동일한 RAG 답을 공유한다.
+
+```bash
+compare_sample() {
+  local dataset="$1" sample="$2" run_tag="$3" mode="$4"
+  local gates="nli,llm-raw" context
+  local -a cached=()
+  if [ "$dataset" != "korquad_v1" ]; then gates="nli,minicheck,llm-raw"; fi
+  if [ "$mode" = "cached" ]; then cached=(--require-cached-generation); fi
+  for context in gold retrieved; do
+    PYTHONPATH=src "$PYTHON" -m eval.external.run_threeway \
+      --dataset "$dataset" --data-root "$DATA_ROOT" --sample "$sample" \
+      --context "$context" --k 3 --evidence-unit passage --gates "$gates" \
+      --llm-base-url "$HCURE_LLM_BASE_URL" --llm-model "$HCURE_LLM_MODEL" \
+      --nli-model-path "$NLI_MODEL_PATH" --nli-threshold 0.5 \
+      --minicheck-model-path "$MINICHECK_MODEL_PATH" --minicheck-threshold 0.5 \
+      --cache "$GENERATION_CACHE" "${cached[@]}" \
+      --output "$RESULT_DIR/${run_tag}_${context}_baselines.json" || return
+    PYTHONPATH=src "$PYTHON" -m eval.external.run_threeway \
+      --dataset "$dataset" --data-root "$DATA_ROOT" --sample "$sample" \
+      --context "$context" --k 3 --evidence-unit passage --gates derivation \
+      --llm-base-url "$HCURE_LLM_BASE_URL" --llm-model "$HCURE_LLM_MODEL" \
+      --gate-llm-base-url "$GATE_LLM_BASE_URL" --gate-llm-model "$GATE_LLM_MODEL" \
+      --derivation-structured-output --cache "$GENERATION_CACHE" \
+      --require-cached-generation --gate-cache "$GATE_CACHE" \
+      --output "$RESULT_DIR/${run_tag}_${context}_derivation.json" || return
+  done
+  PYTHONPATH=src "$PYTHON" -m eval.external.rescore_threeway \
+    --result "$RESULT_DIR/${run_tag}_gold_baselines.json" \
+             "$RESULT_DIR/${run_tag}_retrieved_baselines.json" \
+             "$RESULT_DIR/${run_tag}_gold_derivation.json" \
+             "$RESULT_DIR/${run_tag}_retrieved_derivation.json" \
+    --data-root "$DATA_ROOT" --sample "$sample" --cache "$GENERATION_CACHE" \
+    --grader-base-url "$GRADER_BASE_URL" --grader-model "$GRADER_MODEL" \
+    --grade-cache "$GRADE_CACHE" --tag "$PRIMARY_GRADE_TAG"
+}
+
+for seed in 13 14 15; do
+  compare_sample halueval_qa_full \
+    "$SAMPLE_DIR/halueval_qa_full_data_seed${seed}_n300.json" \
+    "${PRIMARY_MODEL_TAG}_halueval_seed${seed}" cached || break
+done
+compare_sample squad_v2 "$SAMPLE_DIR/squad_v2_validation_seed13_n300.json" \
+  "${PRIMARY_MODEL_TAG}_squad_seed13" cached
+for seed in 13 14; do
+  compare_sample korquad_v1 "$SAMPLE_DIR/korquad_v1_validation_seed${seed}_n300.json" \
+    "${PRIMARY_MODEL_TAG}_korquad_seed${seed}" cached || break
+done
+```
+
+`PRIMARY_MODEL_TAG`와 `ALT_MODEL_TAG`는 서로 다른 생성 모델용 꼬리표다. 개발 표본에 없는 캐시는 이 명령으로 채우지 않는다. 원래 생성 프롬프트·검색·k가 다르거나 요청 실패가 캐시에 남지 않았으면 캐시 필수 모드가 실패한다. 기존 graded 파일도 요약 입력으로 쓸 수 있으나, 해시가 없으면 같은 답인지 사후 증명할 수 없다고 표시한다.
+
+### (나) 시드 16 확인 표본 만들기·생성·관문·채점
+
+확인 표본은 SQuAD v2·KorQuAD v1 각각 300문항이다. 다음 표본 생성은 계획 고정 뒤 **한 번만**, 아직 해당 파일이 없을 때 실행한다. `sample`의 기존 출력 동작은 덮어쓰기를 허용하므로 명령 앞에서 존재를 검사한다. 개발과 확인 결과를 별도 꼬리표로 보존한다.
+
+```bash
+for dataset in squad_v2 korquad_v1; do
+  sample="$SAMPLE_DIR/${dataset}_validation_seed16_n300.json"
+  if [ -e "$sample" ] || [ -L "$sample" ]; then
+    printf '%s\n' 'Confirmation sample already exists; reuse it without resampling.'
+  else
+    PYTHONPATH=src "$PYTHON" -m eval.external.sample \
+      --dataset "$dataset" --split validation --data-root "$DATA_ROOT" \
+      --seed 16 --n 300 --output "$sample" || break
+  fi
+  compare_sample "$dataset" "$sample" "${PRIMARY_MODEL_TAG}_${dataset}_seed16" new || break
+done
+```
+
+### (다) 다른 생성 모델
+
+같은 시드 16 표본과 문맥 조건을 사용하고 생성만 qwen2.5 7b로 바꾼다. 자기 점검도 자동으로 그 생성 모델을 따른다. 재도출·기본 채점 모델은 고정한다. 캐시 키 자체도 생성 모델을 구분하지만 별도 캐시 위치를 쓰면 관리하기 쉽다.
+
+```bash
+for dataset in squad_v2 korquad_v1; do
+  HCURE_LLM_MODEL="$ALT_LLM_MODEL" HCURE_LLM_BASE_URL="$ALT_LLM_BASE_URL" \
+  GENERATION_CACHE="$ALT_GENERATION_CACHE" \
+    compare_sample "$dataset" "$SAMPLE_DIR/${dataset}_validation_seed16_n300.json" \
+      "${ALT_MODEL_TAG}_${dataset}_seed16" new || break
+done
+```
+
+### (라) 다른 채점 모델
+
+다른 채점은 **같은 원본 string-scored 파일**을 읽는다. `_graded` 파일을 다시 채점하지 않는다. `--tag`가 없으면 기존처럼 `_graded.json`, 있으면 `_graded_<tag>.json`이다. 다음 묶음을 두 생성 모델·두 데이터셋에 반복한다. `MODEL_TAG`, `DATASET`, `GENERATION_CACHE`는 채점할 생성 결과에 맞춰 설정한다. 공유 `ALT_GRADE_CACHE`도 키에 채점 모델·실제 입력을 포함하여 혼합을 막는다.
+
+```bash
+RUN_TAG="${MODEL_TAG}_${DATASET}_seed16"
+PYTHONPATH=src "$PYTHON" -m eval.external.rescore_threeway \
+  --result "$RESULT_DIR/${RUN_TAG}_gold_baselines.json" \
+           "$RESULT_DIR/${RUN_TAG}_retrieved_baselines.json" \
+           "$RESULT_DIR/${RUN_TAG}_gold_derivation.json" \
+           "$RESULT_DIR/${RUN_TAG}_retrieved_derivation.json" \
+  --data-root "$DATA_ROOT" --sample "$SAMPLE_DIR/${DATASET}_validation_seed16_n300.json" \
+  --cache "$GENERATION_CACHE" --grader-base-url "$ALT_GRADER_BASE_URL" \
+  --grader-model "$ALT_GRADER_MODEL" --grade-cache "$ALT_GRADE_CACHE" --tag "$ALT_GRADE_TAG"
+```
+
+### (마) 요약과 채점 일치
+
+요약에는 모델 호출이 없다. `--dev`와 `--confirm`은 여러 번 쓸 수 있고 각각 여러 파일을 받는다. 아래처럼 기본 채점 결과 전체를 넘긴다. 입력 파일은 같은 데이터·시드·생성 모델·문맥·k별로 문항 ID를 맞춘다. 그 그룹 안에서 문항 집합·확인 가능한 답 해시·생성 키·기본 채점 결과·중복 관문 판정이 다르면 실패한다. 채점 모델이 다르면 일반 관문 비교로 섞지 않고 별도 일치 도구를 쓴다.
+
+```bash
+PYTHONPATH=src "$PYTHON" -m eval.external.summarize_compare \
+  --dev "$RESULT_DIR/${PRIMARY_MODEL_TAG}_halueval_seed"*"_graded_${PRIMARY_GRADE_TAG}.json" \
+        "$RESULT_DIR/${PRIMARY_MODEL_TAG}_squad_seed13_"*"_graded_${PRIMARY_GRADE_TAG}.json" \
+        "$RESULT_DIR/${PRIMARY_MODEL_TAG}_korquad_seed"*"_graded_${PRIMARY_GRADE_TAG}.json" \
+  --confirm "$RESULT_DIR/${PRIMARY_MODEL_TAG}_squad_v2_seed16_"*"_graded_${PRIMARY_GRADE_TAG}.json" \
+            "$RESULT_DIR/${PRIMARY_MODEL_TAG}_korquad_v1_seed16_"*"_graded_${PRIMARY_GRADE_TAG}.json" \
+            "$RESULT_DIR/${ALT_MODEL_TAG}_squad_v2_seed16_"*"_graded_${PRIMARY_GRADE_TAG}.json" \
+            "$RESULT_DIR/${ALT_MODEL_TAG}_korquad_v1_seed16_"*"_graded_${PRIMARY_GRADE_TAG}.json" \
+  --seed 13 --json-out "$COMPARE_JSON" --markdown-out "$COMPARE_MARKDOWN"
+
+PYTHONPATH=src "$PYTHON" -m eval.external.summarize_compare \
+  --grader-left \
+    "$RESULT_DIR/${RUN_TAG}_retrieved_baselines_graded_${PRIMARY_GRADE_TAG}.json" \
+    "$RESULT_DIR/${RUN_TAG}_retrieved_derivation_graded_${PRIMARY_GRADE_TAG}.json" \
+  --grader-right \
+    "$RESULT_DIR/${RUN_TAG}_retrieved_baselines_graded_${ALT_GRADE_TAG}.json" \
+    "$RESULT_DIR/${RUN_TAG}_retrieved_derivation_graded_${ALT_GRADE_TAG}.json" \
+  --agreement-split confirm --seed 13 \
+  --json-out "$AGREEMENT_JSON" --markdown-out "$AGREEMENT_MARKDOWN"
+```
+
+두 graded 파일에 관문들이 함께 들어 있으면 `--grader-agreement "$LEFT_GRADED" "$RIGHT_GRADED"`로도 같은 계산을 한다. 위처럼 자기 점검과 재도출을 나눠 실행한 결과는 `--grader-left`·`--grader-right`로 각 채점의 파일 묶음을 받아 같은 문항에서 합친 뒤 주 결론을 비교한다. 서로 다른 표본이나 조건을 일치 계산 한 묶음에 넣으면 실패한다. 관문 쌍이 없으면 주 결론 일치는 `null`(비교 불가)이다. 두 생성 모델·두 데이터셋 각각에 실행하고 출력 변수는 매번 새 이름으로 설정한다.
+
+표는 개발·확인 표본, 데이터·생성 모델·문맥별로 나누고 합산 표는 별도로 낸다. 합산은 데이터·생성 모델·채점·관문 설정이 같은 묶음끼리만 한다. 여러 시드에 같은 문항 ID가 있으면 합산 부트스트랩에서 같은 문항을 한 묶음으로 뽑는다. 응답률·오답률·오답 감소율은 0~1 비율이며, 감소율은 악화 시 음수도 유지한다. 보류는 모델 자체 보류와 관문 보류의 합이고 세부 수를 JSON에 남긴다. 분모가 0이면 `null`/미정의다. 10,000회 문항 부트스트랩 중 기준 오답이 0인 반복은 감소율 구간에서 제외하고 유효 반복 수를 공개한다. 무작위 보류 기대값·95% 구간은 기존 `metrics_threeway.random_baseline`을 그대로 사용한다.
+
+관문 쌍의 차이는 왼쪽−오른쪽이다. 확인 표본에서 잔여 오답 차이 구간 전체가 0보다 작고 보류 정답 차이가 0 이하면 `낫다`, 대칭으로 오답 구간 전체가 0보다 크고 보류 정답도 적지 않으면 `못하다`, 나머지는 `구분되지 않는다`로 판정한다. 계획에 `못하다`의 세부 방향 규칙이 없으므로 이 대칭적 보수 해석을 명시한다. 개발·개발과 확인의 합산은 우월성 근거로 쓰지 않는다. 채점 일치는 closed·rag의 맞음/틀림을 각각 계산하고 모델 자체 보류는 제외 수로 공개한다. κ의 기대 일치율이 1이면 κ는 미정의다.
+
+호출 계획은 표본 300문항·조건 2개 기준이다. 신규 생성은 모델 단독 300 + RAG 600 = 최대 900회이며 캐시 전용 실행은 0회다. 영어 관문은 300×2×4 = 최대 2,400 문항-관문 평가, 한국어는 300×2×3 = 최대 1,800 평가다. 여기에는 로컬 NLI·MiniCheck 추론이 포함되며 실제 LLM 서버 호출은 자기 점검 최대 600회, 재도출 기본 1회와 동치 비교 최대 1회로 최대 1,200회다. 모델 자체 보류·관문 캐시 적중은 호출을 줄이며, 실제 `model_calls`를 함께 기록한다. NLI·MiniCheck의 배치 추론 횟수는 문단 수와 배치 크기에 따라 문항-관문 평가 수와 다르다. 채점은 관문마다 반복하지 않고 생성된 문자열 오답마다 한 번, 채점 모델당 최대 900회이며 동일 답·입력은 캐시로 공유한다. 개발 표본 6묶음은 생성 0회·최대 13,200 관문 평가, 확인 표본은 생성 모델당 생성 최대 1,800회·관문 최대 4,200 평가다. 무작위 보류·요약·채점 일치 계산은 호출 0회다.
